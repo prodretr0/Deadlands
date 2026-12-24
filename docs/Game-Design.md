@@ -21,7 +21,7 @@ A fast, third-person arena shooter set in a neon arcade. Players pick two of 24 
 | Free-For-All | None | 25 kills |
 | Team Deathmatch | Red and Blue, no friendly fire | 40 team kills |
 
-Fighters have 100 health and heal 1 a second.
+Fighters have 100 health. Players heal 1 a second, and bots do not heal.
 
 A kill counts for whoever hit the victim last in the past 10 seconds, even if the victim resets or leaves. Helping with 25 damage or more is an assist.
 
