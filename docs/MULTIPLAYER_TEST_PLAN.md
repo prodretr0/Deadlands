@@ -12,6 +12,8 @@ print(game:GetService("StudioTestService"):ExecuteMultiplayerTestAsync(2, { suit
 print(game:GetService("StudioTestService"):ExecuteMultiplayerTestAsync(2, { suite = "deadlands", part = "countdown" }))
 ```
 
+After stopping a playtest, wait about 12 seconds before starting a match test. Started sooner, it can open a normal playtest and return nothing.
+
 Unit tests run on the server during a normal playtest:
 
 ```lua
@@ -22,7 +24,7 @@ print(require(game.ServerStorage.UnitTest.RunUnitTest)())
 
 ## Scenarios
 
-Last run: 2026-12-23. 18 solo checks, 15 pair checks and 3 countdown checks. All passed, the pair checks on the second try. See [Verification](Verification.md).
+Last run: 2026-12-23, with the new guns. All 18 solo and 3 countdown checks passed. The pair test ran three times: all 15 checks passed once, and scenario 6 failed twice while the PC was overloaded. See [Verification](Verification.md).
 
 | # | Scenario | Test | Result |
 |---|---|---|---|
@@ -31,7 +33,7 @@ Last run: 2026-12-23. 18 solo checks, 15 pair checks and 3 countdown checks. All
 | 3 | Someone joins in the middle of a round | pair | Pass |
 | 4 | Someone leaves during the countdown | countdown | Pass |
 | 5 | Someone leaves in combat | pair | Pass. The attacker gets the kill. |
-| 6 | Someone resets in combat | pair | Pass. The attacker gets the kill. |
+| 6 | Someone resets in combat | pair | **Unreliable.** Passes normally. If the server stalls, the death can be undone. |
 | 7 | Everyone dies at once | solo | Pass |
 | 8 | A team loses its only player | pair | Pass. Bots fill in. |
 | 9 | Everyone leaves | pair | Pass. The round ends and the bots go. |

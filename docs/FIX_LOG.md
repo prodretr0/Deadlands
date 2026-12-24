@@ -2,7 +2,7 @@
 
 Every fix from the engineering pass of 2026-12-23, newest group first. IDs such as H1 come from the [first audit](AUDIT.md). How each one was checked is in the [master audit](MASTER_AUDIT.md) and [Verification](Verification.md).
 
-Weapon damage, magazines, fire rates, ranges and movement speeds were not changed.
+The damage, magazines, fire rates and ranges of the six original guns were not changed, and neither were movement speeds.
 
 ## Interface rebuild
 
@@ -30,6 +30,7 @@ Bugs found while testing the new interface, all fixed:
 | The admin button covered loadout stats and a slider on phones | It now shows only on the home screen and during a round |
 | Touch buttons showed through the results board | They are hidden while results are shown |
 | The menu floor cut through the lower buttons | The floor was lowered |
+| Long guns looked tiny on the loadout screen | Their size was measured along the gun instead of along the screen |
 | Stage lights washed out the metal and the text | The lights and plate colour were retuned |
 | The banner and kill feed collided with the scoreboard | They are hidden while it is open |
 
@@ -78,7 +79,8 @@ Bugs found while testing the new interface, all fixed:
 - Touch buttons for aim, sprint and crouch (H3)
 - Bot difficulty: Easy, Normal and Hard. Normal keeps the original balance.
 - A sound volume setting
-- 28 unit tests and 36 match checks
+- 32 unit tests and 36 match checks
+- 18 guns, categories and Blender gun models
 
 ## Removed
 

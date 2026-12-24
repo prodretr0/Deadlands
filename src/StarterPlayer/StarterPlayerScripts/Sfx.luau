@@ -9,12 +9,13 @@ local player = Players.LocalPlayer
 
 local BUNDLED = "rbxasset://sounds/"
 local SOUNDS: { [string]: { File: string, Speed: number, Volume: number, Voices: number? } } = {
-	Cannon = { File = BUNDLED .. "paintball.wav", Speed = 1.15, Volume = 0.5 },
-	Pistol = { File = BUNDLED .. "snap.mp3", Speed = 0.8, Volume = 0.7 },
-	Shotgun = { File = BUNDLED .. "Shoulder fired rocket.wav", Speed = 1.5, Volume = 0.6 },
-	Sniper = { File = BUNDLED .. "Launching rocket.wav", Speed = 1.7, Volume = 0.7 },
-	SMG = { File = BUNDLED .. "paintball.wav", Speed = 1.6, Volume = 0.35 },
-	["Dual Pistols"] = { File = BUNDLED .. "snap.mp3", Speed = 1.15, Volume = 0.5 },
+	-- one shot sound per gun category; each gun has its own Pitch and Loudness in WeaponConfig
+	Rifles = { File = BUNDLED .. "paintball.wav", Speed = 1.15, Volume = 0.5 },
+	Pistols = { File = BUNDLED .. "snap.mp3", Speed = 0.8, Volume = 0.7 },
+	Shotguns = { File = BUNDLED .. "Shoulder fired rocket.wav", Speed = 1.5, Volume = 0.6 },
+	Snipers = { File = BUNDLED .. "Launching rocket.wav", Speed = 1.7, Volume = 0.7 },
+	SMGs = { File = BUNDLED .. "paintball.wav", Speed = 1.6, Volume = 0.35 },
+	Duals = { File = BUNDLED .. "snap.mp3", Speed = 1.15, Volume = 0.5 },
 	Reload = { File = BUNDLED .. "switch3.wav", Speed = 0.9, Volume = 0.6 },
 	Swap = { File = BUNDLED .. "switch.wav", Speed = 1.2, Volume = 0.5 },
 	Explosion = { File = BUNDLED .. "impact_explosion_03.mp3", Speed = 1, Volume = 1 },
@@ -97,7 +98,7 @@ local function voice(name: string, inWorld: boolean): Voice
 end
 
 -- Give a position for a sound in the world, or leave it out for a sound only this player hears.
-function Sfx.play(name: string, position: Vector3?)
+function Sfx.play(name: string, position: Vector3?, pitch: number?, loudness: number?)
 	local sound = SOUNDS[name]
 	local volume = (player:GetAttribute("SoundVolume") or 1) :: number
 	if not sound or volume <= 0 then return end
@@ -105,8 +106,8 @@ function Sfx.play(name: string, position: Vector3?)
 	if position and camera and (camera.CFrame.Position - position).Magnitude > HEARING then return end
 	local using = voice(name, position ~= nil)
 	if position and using.place then using.place.WorldPosition = position end
-	using.player.Volume = sound.Volume * volume
-	using.player.PlaybackSpeed = sound.Speed * (0.97 + math.random() * 0.06)
+	using.player.Volume = sound.Volume * volume * (loudness or 1)
+	using.player.PlaybackSpeed = sound.Speed * (pitch or 1) * (0.97 + math.random() * 0.06)
 	using.player.TimePosition = 0
 	using.player:Play()
 end

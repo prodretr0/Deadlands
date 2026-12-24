@@ -36,7 +36,7 @@ end
 local function root(player) return player.Character.HumanoidRootPart end
 local function hurt(target, player, amount)
 	target:SetAttribute("ProtectedUntil", 0)
-	Damage.deal(target, player.UserId, amount, "Cannon", false)
+	Damage.deal(target, player.UserId, amount, "Ashwrit", false)
 end
 
 local function enemyBot(team)
@@ -128,11 +128,14 @@ function parts.pair(p)
 	check("the second client's request arrives", heard, `{math.round(delay * 10) / 10} s`)
 	check("join mid-match: in, and a bot makes room", wait(10, function() return alive(p[2]) and bots() == 4 end), bots())
 	local kills, deaths = p[1]:GetAttribute("Kills"), p[2]:GetAttribute("Deaths")
+	local body, begun = p[2].Character, os.clock()
 	hurt(root(p[2]), p[1], 10)
 	task.wait(0.2)
-	p[2].Character.Humanoid.Health = 0
+	local health, hitAt = body.Humanoid.Health, os.clock() - begun
+	body.Humanoid.Health = 0
 	task.wait(0.3)
-	check("reset in combat: attacker gets the kill, one death", p[1]:GetAttribute("Kills") == kills + 1 and p[2]:GetAttribute("Deaths") == deaths + 1)
+	check("reset in combat: attacker gets the kill, one death", p[1]:GetAttribute("Kills") == kills + 1 and p[2]:GetAttribute("Deaths") == deaths + 1,
+		`kills {kills} to {p[1]:GetAttribute("Kills")}, deaths {deaths} to {p[2]:GetAttribute("Deaths")}, health {health} after the hit and {body:FindFirstChild("Humanoid") and body.Humanoid.Health} after the reset, same body {p[2].Character == body}, {math.round(hitAt * 100) / 100} s and {math.round((os.clock() - begun) * 100) / 100} s`)
 	check("and comes back", wait(8, function() return alive(p[2]) end))
 	ServerStorage:SetAttribute("EndRound", true)
 	check("round ends early on request", wait(3, phase("Results")), Match:GetAttribute("Message"))

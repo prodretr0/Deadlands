@@ -329,9 +329,9 @@ RunService:BindToRenderStep("RifleRender", Enum.RenderPriority.Camera.Value + 1,
 		if count <= (seen or 0) then continue end
 		local weapon = Weapons[(gunner:GetAttribute("Weapon") or 1) :: number]
 		if shooter == character then recoil = math.min(recoil + weapon.Kick, MAX_KICK) end
-		Sfx.play(weapon.Name, gunner.Position)
+		Sfx.play(weapon.Category, gunner.Position, weapon.Pitch, weapon.Loudness)
 		local rifle = shooter:FindFirstChild("Rifle")
-		-- dual pistols take turns
+		-- two guns take turns
 		local barrel = rifle and ((count % 2 == 0 and rifle:FindFirstChild("BarrelLeft")) or rifle:FindFirstChild("Barrel"))
 		if barrel and barrel:IsA("BasePart") then
 			muzzleFlash(barrel, now)

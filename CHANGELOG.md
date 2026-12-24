@@ -7,6 +7,8 @@ All notable changes to the game and this repo. Newest first. "Place version" is 
 Full list with reasons: [fix log](docs/FIX_LOG.md).
 
 ### Added
+- 18 new guns. There are now 24, in six categories of four: rifles, SMGs, shotguns, snipers, pistols and duals.
+- Blender models with PBR textures for every gun, and a category bar on the loadout screen.
 - An intro when a player joins: a studio card, the logo building itself from blocks, and three camera shots of the hall. It can be skipped, and replayed from Settings.
 - A lobby in a 3D arcade hall, with the player's own avatar holding the chosen gun. Drag to turn it.
 - Models made in Blender for the panels, logo, hall and city. Sources are in `art/blender/`.
@@ -17,10 +19,11 @@ Full list with reasons: [fix log](docs/FIX_LOG.md).
 - Saved settings, loadout, stats, XP and levels.
 - Touch buttons for aim, sprint and crouch.
 - Joining a running round, spawn protection and bot difficulty.
-- 28 unit tests and 36 match checks.
+- 32 unit tests and 36 match checks.
 - Docs: master audit, security, performance, multiplayer test plan, fix log and production readiness.
 
 ### Changed
+- The six original guns have their own names: Ashwrit, Lastcoin, Gutterbloom, Mournline, Buzzgrave and Salt & Cinder.
 - The title is now DEADLANDS instead of BLOCK BLASTERS.
 - Hitboxes follow crouching and sliding.
 - Bots fill empty places and keep teams even.
@@ -33,7 +36,10 @@ Full list with reasons: [fix log](docs/FIX_LOG.md).
 - Rounds that stopped after an error, and rounds with nobody to fight.
 - Overlapping buttons and tiny text on phones.
 
-Weapon and movement numbers did not change.
+### Known issue
+- If the server stalls for seconds just as someone dies, health regeneration can undo the death. See [Verification](docs/Verification.md).
+
+The numbers of the six original guns and of movement did not change.
 
 ## [0.1.1] - 2026-12-23: documentation (place version 26)
 

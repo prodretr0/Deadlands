@@ -23,9 +23,10 @@ A third-person arena shooter with Free-For-All and Team Deathmatch. Bots fill em
 | `Simulation.Hitboxes` | Where a shot lands, using boxes that follow the pose |
 | `Simulation.Damage` | The only code that takes health away. Also keeps kill and assist credit. |
 | `Simulation.Equipment` | Five gadgets, grenade flight and explosions |
-| `WeaponConfig`, `EquipmentConfig` | Tuning for six weapons and five gadgets |
+| `WeaponConfig`, `EquipmentConfig` | Tuning for 24 weapons and five gadgets |
+| `WeaponCategories` | The six weapon categories, and the distance bots like to fight at with each |
 | `Progress` | XP values and level curve |
-| `WeaponModels` | Builds weapon models from parts |
+| `WeaponModels` | Puts a gun from `ReplicatedStorage.GunKit` in a fighter's hand |
 | `Animations.*` | R6 poses written as code. `Pose` is shared by the animator and the hitboxes. |
 | `ServerScriptService.MatchService` | Lobby, rounds, teams, scores, respawns |
 | `ServerScriptService.MatchRules` | Checks requests, picks teams, spawns and winners |
@@ -61,6 +62,17 @@ A third-person arena shooter with Free-For-All and Team Deathmatch. Bots fill em
 - **Player choices:** the `Match.Menu` RemoteEvent. The server checks them and stores them as Player attributes.
 - **Kills:** `MatchService` asks `Damage` who earned each death, then sends `Match.Feed` to every client.
 - **Admin settings:** attributes on `ServerStorage`, which last until the server closes.
+
+## How a gun is put together
+
+`GunKit` has one folder per gun, named by `Model` in `WeaponConfig`. Each holds two meshes:
+
+- `Body` has the shared texture sheet, through a SurfaceAppearance.
+- `Neon` glows in the colour of the folder's `Glow` attribute. The left gun of a pair uses `GlowLeft`.
+
+`Offset` on each mesh places it relative to the grip, and `Muzzle` on the folder says where flashes and tracers start.
+
+To add a gun, model it, add its folder and add a line at the end of `WeaponConfig`. The unit tests expect four guns in every category, so update that number too.
 
 ## How the menu metal lines up
 

@@ -192,6 +192,7 @@ function Stage.show(kind, index)
 			piece:Destroy()
 		end
 	end
+	item.WorldPivot = CFrame.identity -- or the box would be measured along the gun instead of along the world
 	local center, size = item:GetBoundingBox()
 	item.PrimaryPart = nil
 	item.WorldPivot = CFrame.new(center.Position)

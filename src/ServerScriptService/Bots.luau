@@ -5,6 +5,8 @@ local RunService = game:GetService("RunService")
 local PathfindingService = game:GetService("PathfindingService")
 local ServerStorage = game:GetService("ServerStorage")
 local Weapons = require(ReplicatedStorage.WeaponConfig)
+local FIGHT_RANGE = {} -- how far away each kind of gun is used
+for _, kind in require(ReplicatedStorage.WeaponCategories) do FIGHT_RANGE[kind.Name] = kind.BotRange end
 local Hitboxes = require(ReplicatedStorage.Simulation.Hitboxes)
 local CombatRules = require(ReplicatedStorage.Simulation.CombatRules)
 local Damage = require(ReplicatedStorage.Simulation.Damage)
@@ -331,7 +333,7 @@ local function think(model, brain, scene, now, dt)
 		brain.strafe = if math.random() < 0.5 then -1 else 1
 		if math.random() < 0.2 then humanoid.Jump = true end
 	end
-	local ideal = if weapon.Name == "Shotgun" then 14 elseif weapon.Name == "Sniper" then 55 else 28
+	local ideal = FIGHT_RANGE[weapon.Category]
 	local approach = if flat.Magnitude > ideal + 6 then 1 elseif flat.Magnitude < ideal - 6 then -1 else 0
 	local direction = toward:Cross(Vector3.yAxis) * brain.strafe + toward * approach
 	humanoid:MoveTo(root.Position + direction.Unit * 6)

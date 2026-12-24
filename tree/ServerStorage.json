@@ -7382,6 +7382,10 @@
       {
        "class": "ModuleScript",
        "name": "PlayerData_Test"
+      },
+      {
+       "class": "ModuleScript",
+       "name": "Weapons_Test"
       }
      ],
      "class": "Folder",

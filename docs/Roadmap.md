@@ -16,6 +16,8 @@ The order of work suggested by the [audit](AUDIT.md). The ID after an item is it
 - [x] Make menu text readable on phones (M11)
 - [x] Rebuild the menu and HUD
 - [x] Add an intro and a lobby with the player's avatar
+- [x] Replace many-part weapons with meshes (M9)
+- [x] Name the guns, sort them into categories and grow to 24
 
 ## 1. Built, but still needs a real test
 
@@ -23,14 +25,14 @@ The order of work suggested by the [audit](AUDIT.md). The ID after an item is it
 - [ ] The menu and controls with a real controller
 - [ ] How the music and combat sounds sound together (M10)
 - [ ] Memory over a long session (M5)
-- [ ] Rounds with 4 to 12 real players
+- [ ] Rounds with 4 to 12 real players, including the balance of the 18 new guns
 - [ ] A real, weak phone
 
 ## 2. Finish
 
 - [ ] Lower Max Players to about 12 (M7)
 - [ ] Rename the experience to Deadlands on the Creator Dashboard (L9)
-- [ ] Replace many-part weapons with meshes (M9)
+- [ ] Stop health regeneration from undoing a death when the server stalls. See [Verification](Verification.md).
 - [ ] Touch buttons for holster and shoulder swap
 
 ## 3. Ideas

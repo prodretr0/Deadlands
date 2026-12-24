@@ -30,7 +30,7 @@ State of the whole game after the engineering pass of 2026-12-23. The first audi
 | M6 | Unsafe spawns | COMPLETE AND VERIFIED | Unit tests cover spawn choice and protection. The feel in a real match was not judged. |
 | M7 | 60 players allowed in a small arena | PARTIALLY IMPLEMENTED | Rounds are capped at 12 fighters. The owner still has to lower Max Players. |
 | M8 | Nothing was saved | IMPLEMENTED BUT NOT RUNTIME VERIFIED | Logic passes seven tests against a stand-in store. The live DataStore was never touched. |
-| M9 | Weapons built from many parts | PARTIALLY IMPLEMENTED | Built on each client now, so the server no longer builds or sends them. Not merged into meshes. |
+| M9 | Weapons built from many parts | COMPLETE AND VERIFIED | Each gun is two meshes and one invisible muzzle part, twice that for pairs. They are built on each client. |
 | M10 | No combat sounds | IMPLEMENTED BUT NOT RUNTIME VERIFIED | Sounds play without errors. Nobody has listened to the mix. |
 | M11 | Tiny menu text on phones | COMPLETE AND VERIFIED | Small labels grow to at least 11 pixels. No clipped text on three simulated phones. |
 | L1 | Admins matched by username | COMPLETE AND VERIFIED | The experience owner, plus a list of user IDs |

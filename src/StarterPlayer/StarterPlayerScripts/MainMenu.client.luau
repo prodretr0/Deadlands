@@ -7,6 +7,7 @@ local UserInputService = game:GetService("UserInputService")
 local GuiService = game:GetService("GuiService")
 local Match = ReplicatedStorage:WaitForChild("Match")
 local Weapons = require(ReplicatedStorage:WaitForChild("WeaponConfig"))
+local Categories = require(ReplicatedStorage:WaitForChild("WeaponCategories"))
 local Gear = require(ReplicatedStorage:WaitForChild("EquipmentConfig"))
 local Progress = require(ReplicatedStorage:WaitForChild("Progress"))
 local Device = require(script.Parent:WaitForChild("Device"))
@@ -82,12 +83,16 @@ local function goTo(target)
 end
 
 local editing = "Primary"
+local category = Categories[1].Name
 local refresh
+-- starts editing a slot, at the category of the gun that is in it
+local function edit(slot)
+	editing = slot
+	if slot ~= "Equipment" then category = Weapons[player:GetAttribute(slot) or (if slot == "Secondary" then 2 else 1)].Category end
+	refresh()
+end
 local function open(slot)
-	if slot then
-		editing = slot
-		refresh()
-	end
+	if slot then edit(slot) end
 	goTo(if slot then "loadout" else "home")
 end
 
@@ -267,24 +272,30 @@ button(settings, 940, 560, 240, 64, "INTRO", 28, CYAN, function() Intro.start() 
 
 local tabs = {}
 for i, slot in { "Primary", "Secondary", "Equipment" } do
-	tabs[slot] = button(loadout, (i - 1) * 397, 0, 386, 52, slot:upper(), 24, YELLOW, function()
-		editing = slot
-		refresh()
-	end)
+	tabs[slot] = button(loadout, (i - 1) * 397, 0, 386, 52, slot:upper(), 24, YELLOW, function() edit(slot) end)
 end
 firstButton.loadout = tabs.Primary
 
-local function choices(items, onPick)
-	local list = {}
-	for index, item in items do
-		list[index] = button(loadout, 0, 80 + (index - 1) * 76, 250, 64, item.Name:upper(), 20, CYAN, function() onPick(index) end)
-	end
-	return list
+local kinds = {}
+for i, kind in Categories do
+	kinds[kind.Name] = button(loadout, (i - 1) * 198, 64, 190, 42, kind.Name:upper(), 18, PINK, function()
+		category = kind.Name
+		refresh()
+	end)
 end
-local guns = choices(Weapons, function(index) Match.Menu:FireServer("Loadout", editing, index) end)
-local gadgets = choices(Gear, function(index) Match.Menu:FireServer("Equipment", index) end)
 
-local nameLabel = Neon.text(loadout, "", 42, WHITE, { Position = UDim2.fromOffset(270, 76), Size = UDim2.fromOffset(630, 56) })
+-- the guns of one category share the same places in the list
+local guns, gadgets, taken = {}, {}, {}
+for index, weapon in Weapons do
+	local place = taken[weapon.Category] or 0
+	taken[weapon.Category] = place + 1
+	guns[index] = button(loadout, 0, 122 + place * 104, 250, 88, weapon.Name:upper(), 22, CYAN, function() Match.Menu:FireServer("Loadout", editing, index) end)
+end
+for index, item in Gear do
+	gadgets[index] = button(loadout, 0, 80 + (index - 1) * 76, 250, 64, item.Name:upper(), 20, CYAN, function() Match.Menu:FireServer("Equipment", index) end)
+end
+
+local nameLabel = Neon.text(loadout, "", 42, WHITE, { Position = UDim2.fromOffset(270, 118), Size = UDim2.fromOffset(630, 56) })
 make("UIStroke", { Color = PINK, Thickness = 2.5 }, nameLabel)
 
 local STATS = {
@@ -296,11 +307,11 @@ local STATS = {
 	{ "ACCURACY", function(w) return 1 / (w.Spread + 0.5) end },
 	{ "ZOOM", function(w) return 70 - (w.Zoom or 52) end },
 }
-local side = card(loadout, 920, 80, 260, 444, PINK)
+local side = card(loadout, 920, 122, 260, 420, PINK)
 local statPanel = make("Frame", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1 }, side)
 local bars = {}
 for i, stat in STATS do
-	local y = 16 + (i - 1) * 60
+	local y = 14 + (i - 1) * 57
 	text(statPanel, stat[1], 18, WHITE, { Position = UDim2.fromOffset(16, y), Size = UDim2.fromOffset(228, 22), TextXAlignment = LEFT })
 	local track = box(statPanel, 16, y + 28, 228, 12, BG)
 	local fill = box(track, 0, 0, 0, 12, WHITE)
@@ -319,10 +330,7 @@ button(loadout, 0, 560, 240, 64, "BACK", 30, PINK, function() open(nil) end)
 local status = text(loadout, "", 20, YELLOW, { Position = UDim2.fromOffset(250, 560), Size = UDim2.fromOffset(330, 64), TextWrapped = true })
 local slots = {}
 for i, slot in { "Primary", "Secondary", "Equipment" } do
-	slots[slot] = button(loadout, 592 + (i - 1) * 198, 560, 192, 64, "", 16, YELLOW, function()
-		editing = slot
-		refresh()
-	end)
+	slots[slot] = button(loadout, 592 + (i - 1) * 198, 560, 192, 64, "", 16, YELLOW, function() edit(slot) end)
 	slots[slot].face.Name = "Slot" .. slot
 	slots[slot].label.TextWrapped = true
 end
@@ -340,8 +348,12 @@ function refresh()
 		if onLoadout then Neon.pop(nameLabel, 1.25) end
 	end
 	statPanel.Visible, infoPanel.Visible = not gearTab, gearTab
-	for index, item in guns do
+	for name, item in kinds do
 		item.face.Visible = not gearTab
+		item.set(name == category)
+	end
+	for index, item in guns do
+		item.face.Visible = not gearTab and Weapons[index].Category == category
 		item.set(index == chosen)
 	end
 	for index, item in gadgets do
@@ -396,7 +408,7 @@ fit()
 ---------------------------------------------------------------- every frame
 
 -- where the gun or gadget goes on the loadout screen: centre x, centre y and width, in canvas pixels
-local SHOWCASE = { loadout = { 585, 300, 470 } }
+local SHOWCASE = { loadout = { 585, 335, 470 } }
 
 -- back from a round: the hall fades in while its lamps come on
 local dark = make("Frame", { Name = "Dark", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(), BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 0 }, menu)

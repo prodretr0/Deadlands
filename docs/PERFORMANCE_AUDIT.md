@@ -52,5 +52,5 @@ Script times are the highest single-function totals from the script profiler, di
 ## Next steps
 
 1. Play on the weakest phone you want to support, and note the frame rate in the menu and in a round.
-2. If rounds are slow there, turn each weapon into one mesh (M9).
+2. If rounds are slow there, make simpler meshes for distant guns. Each gun is already two meshes (M9).
 3. If the lobby is slow there, remove cabinets and city buildings first.
