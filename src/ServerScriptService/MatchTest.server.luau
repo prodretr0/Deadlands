@@ -252,12 +252,40 @@ function parts.countdown(p)
 	check("disconnect in countdown: round still starts", wait(20, phase("Playing")) and wait(8, function() return alive(p[1]) and bots() == 5 end), bots())
 end
 
+-- Two clients and no bots: what players really get.
+function parts.people(p)
+	check("a small group gets the medium map", Match:GetAttribute("Map") == "Coinfall", Match:GetAttribute("Map"))
+	ServerStorage:SetAttribute("NextMode", 2)
+	order:FireClient(p[1], "Ready")
+	wait(60, function() return p[1]:GetAttribute("Ready") end)
+	task.wait(5)
+	check("one ready player waits for another", Match:GetAttribute("Phase") == "Lobby" and Match:GetAttribute("Message") == "Waiting for 1 more player", Match:GetAttribute("Message"))
+	order:FireClient(p[2], "Ready")
+	wait(60, function() return p[2]:GetAttribute("Ready") end)
+	check("two ready players start", wait(20, phase("Playing")) and wait(15, function() return alive(p[1]) and alive(p[2]) end))
+	check("no bots, one on each team", bots() == 0 and p[1]:GetAttribute("Team") ~= p[2]:GetAttribute("Team"), bots())
+	-- as if two others had just left
+	local old = { p[1].Character, p[2].Character }
+	p[2]:SetAttribute("Team", p[1]:GetAttribute("Team"))
+	check("an empty team gets a player", wait(10, function() return p[1]:GetAttribute("Team") ~= p[2]:GetAttribute("Team") end)
+		and wait(10, function() return alive(p[1]) and alive(p[2]) and (p[1].Character ~= old[1]) ~= (p[2].Character ~= old[2]) end))
+	task.wait(4)
+	local side = 0
+	for _, player in p do if alive(player) and (player:GetAttribute("Team") == "Red") == (root(player).Position.X < 0) then side += 1 end end
+	check("changing sides is not a death, and starts on the new side", side == 2 and p[1]:GetAttribute("Deaths") + p[2]:GetAttribute("Deaths") == 0, side)
+	hurt(root(p[2]), p[1], 1000)
+	check("a kill still counts", wait(4, function() return p[1]:GetAttribute("Kills") == 1 and p[2]:GetAttribute("Deaths") == 1 end))
+	p[2]:Kick("test")
+	check("the last one left goes back to the menu", wait(20, phase("Results")) and wait(12, phase("Lobby")) and not p[1]:GetAttribute("InMatch") and bots() == 0)
+end
+
 local logs = {}
 game:GetService("LogService").MessageOut:Connect(function(message, kind)
 	if (kind == Enum.MessageType.MessageError or kind == Enum.MessageType.MessageWarning) and #logs < 12 then table.insert(logs, "LOG   " .. string.sub(message, 1, 300)) end
 end)
 
 local function run()
+	if args.part ~= "people" then ServerStorage:SetAttribute("Bots", true) end
 	ServerStorage:SetAttribute("BotDamageScale", 0) -- bots move and shoot but do not disturb the counts
 	if args.part ~= "modes" then ServerStorage:SetAttribute("MatchSize", 6) end
 	local want = if args.part == "solo" or args.part == "modes" then 1 else 2

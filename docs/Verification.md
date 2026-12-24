@@ -41,6 +41,14 @@ Everything marked Tested was run in Studio on one PC, with simulated devices.
 
 ## Log
 
+### 2026-12-24: bots only for testing (built on place version 62)
+
+- **Unit tests:** 37 passed, 0 failed.
+- **Match tests with bots on:** solo 19 of 19, modes 15 of 15, pair 15 of 15, countdown 3 of 3.
+- **Match test without bots, two clients (people):** 9 of 9. The first run failed one check: a small server got the big map. Coinfall had a minimum of one person, and the first map is picked before anyone has joined. Its minimum is now 0, and a unit test covers it.
+- **By hand in Studio:** one ready player waits with "WAITING FOR 1 MORE PLAYER". The admin button turned bots on, a round started with seven, and turning it off removed them and ended the round 7 seconds later.
+- **Not checked:** a published server. That bots stay away there was read from the code, not seen. More than two real players was not tried either.
+
 ### 2026-12-23: two maps, team spawns, Gun Game and lighting (built on place version 26)
 
 - **Unit tests:** 36 passed, 0 failed. New ones cover spawn choice, the gun ladder and the map list.

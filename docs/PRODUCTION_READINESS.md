@@ -11,7 +11,7 @@ Date: 2026-12-23.
 | Security | COMPLETE AND VERIFIED | Trying the admin remote from a second account |
 | Combat | COMPLETE AND VERIFIED | A test with real network delay |
 | Match loop | COMPLETE AND VERIFIED | More than two real players |
-| Bots | COMPLETE AND VERIFIED | A play session on Easy and on Hard |
+| Test bots (Studio only) | COMPLETE AND VERIFIED | Off by default and never in a published game |
 | Interface on PC, phone and tablet | COMPLETE AND VERIFIED | Physical devices |
 | Controller | IMPLEMENTED BUT NOT RUNTIME VERIFIED | A real controller |
 | Saving | IMPLEMENTED BUT NOT RUNTIME VERIFIED | One check on a private published server |
@@ -23,6 +23,7 @@ Date: 2026-12-23.
 
 - [ ] In Studio, use **File > Save to File** to keep a copy. Keep the `.rbxl` off GitHub while this repo is public.
 - [ ] Set Max Players to 16. With more than 12 people in the server, the game stays on Hollow Row.
+- [ ] Bring at least one friend. Without bots, a round needs two ready players.
 - [ ] Check that the avatar type is R6. The server prints a warning if it is not.
 - [ ] Publish to a private experience.
 - [ ] Check that the intro, the lobby models, the maps, the skies and the music load there. They were only seen in Studio.
@@ -33,7 +34,7 @@ Date: 2026-12-23.
 - [ ] Finish the "with real people" list in the [test plan](MULTIPLAYER_TEST_PLAN.md)
 - [ ] Try it on the weakest phone you want to support
 - [ ] Play a round and use every menu with a controller
-- [ ] Rename the experience from Arcade Shooter to Deadlands
+- [ ] Check that the experience is called Deadlands on the Creator Dashboard too
 - [ ] Fill in the experience's age and content questionnaire
 - [ ] Decide whether this repo should become private
 

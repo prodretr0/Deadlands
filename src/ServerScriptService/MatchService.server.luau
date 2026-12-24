@@ -26,6 +26,7 @@ local MODES = {
 local ROUND_TIME, RESULTS_TIME, COUNTDOWN, RESPAWN = 240, 8, 10, 2
 local LATE_JOIN = 15 -- seconds that must be left to join a running round
 local PROTECTION = 2 -- seconds of spawn protection, ended by attacking
+local ALONE = 8 -- seconds someone can be the only one left before the round ends
 local AUTOSAVE = 120
 local TEAM_COLORS = { Red = Color3.fromRGB(255, 80, 90), Blue = Color3.fromRGB(70, 150, 255) }
 
@@ -43,6 +44,9 @@ local upcoming -- the mode the lobby is counting down to
 
 local function set(name, value) Match:SetAttribute(name, value) end
 local function option(name, default) return tonumber(ServerStorage:GetAttribute(name)) or default end
+-- Bots are a testing tool: off unless they are switched on, and never in a published game.
+local function botsOn() return RunService:IsStudio() and ServerStorage:GetAttribute("Bots") == true end
+local function needed() return if botsOn() then 1 else 2 end -- players to start a round
 local function bump(item, name, amount) item:SetAttribute(name, (item:GetAttribute(name) or 0) + (amount or 1)) end
 
 ---------------------------------------------------------------- saved data
@@ -272,10 +276,32 @@ local function join(player)
 	task.spawn(spawnFighter, player, round)
 end
 
--- Adds or removes bots so the match stays full and teams stay even as people come and go.
+-- When people leave, the newest player on the bigger team changes sides: while waiting to come back, or right away
+-- if there is nobody left to fight.
+local function evenOut(red, blue)
+	local from = Rules.crowded(red, blue)
+	if not from then return end
+	local mover, newest, living = nil, -math.huge, false
+	for player, entry in fighting do
+		if player:GetAttribute("Team") ~= from or entry.joined <= newest then continue end
+		local alive = player.Character ~= nil and Hitboxes.alive(player.Character)
+		if alive and math.min(red, blue) > 0 then continue end
+		mover, newest, living = player, entry.joined, alive
+	end
+	if not mover then return end
+	mover:SetAttribute("Team", if from == "Red" then "Blue" else "Red")
+	if living then
+		round.scored[mover.Character] = true -- changing sides is not a death
+		removeCharacter(mover)
+		task.spawn(spawnFighter, mover, round)
+	end
+end
+
+-- Keeps teams even as people come and go. With bots on, they fill the empty places.
 local function balance()
 	local players, red, blue = census()
-	local size = math.clamp(option("MatchSize", arena.config.Size), 1, arena.config.Max)
+	if round.mode.Teams and not botsOn() then evenOut(red, blue) end
+	local size = if botsOn() then math.clamp(option("MatchSize", arena.config.Size), 1, arena.config.Max) else 1
 	local free, wantRed, wantBlue = Rules.bots(round.mode.Teams, size, players, red, blue)
 	for _, group in if round.mode.Teams then { { "Red", wantRed }, { "Blue", wantBlue } } else { { nil, free } } do
 		local team, want = group[1], group[2]
@@ -416,6 +442,7 @@ local function choose()
 			if arena and arena.name == name then weight -= 1 end
 			if upcoming == mode then weight -= 0.5 end
 			if #Players:GetPlayers() > config.Max then weight -= 3 end
+			if #Players:GetPlayers() < config.Min and not botsOn() then weight -= 3 end
 			table.insert(picks, { mode = mode, map = name, weight = weight })
 		end
 	end
@@ -439,10 +466,11 @@ local function lobby()
 	local left = COUNTDOWN
 	while true do
 		if asked() then choose() end
-		local ready, everyone = #readyPlayers(), #Players:GetPlayers()
-		if ready == 0 then
+		local ready, everyone, more = #readyPlayers(), #Players:GetPlayers(), needed() - #readyPlayers()
+		set("Needed", needed())
+		if ready == 0 or more > 0 then
 			left = COUNTDOWN
-			set("Message", "Ready up to start")
+			set("Message", if ready == 0 then "Ready up to start" else `Waiting for {more} more player{if more == 1 then "" else "s"}`)
 			set("TimeLeft", 0)
 		else
 			if ready == everyone then left = math.min(left, 3) end
@@ -470,8 +498,11 @@ local function play()
 	Bots.clear()
 	for _, player in readyPlayers() do join(player) end
 	set("Phase", "Playing")
+	local alone -- since when
 	while true do
 		local now = os.clock()
+		alone = if census() < needed() then alone or now else nil
+		if alone and now - alone > ALONE then break end
 		if now >= round.endsAt or round.winner or next(fighting) == nil or ServerStorage:GetAttribute("EndRound") then break end
 		set("TimeLeft", math.ceil(round.endsAt - now))
 		balance()
@@ -527,7 +558,7 @@ local function goHome(keepReady)
 	Bots.clear()
 end
 
-task.spawn(Bots.prepare)
+if RunService:IsStudio() then task.spawn(Bots.prepare) end
 
 task.spawn(function()
 	while true do

@@ -22,6 +22,7 @@ The order of work suggested by the [audit](AUDIT.md). The ID after an item is it
 - [x] Two maps with their own skies and lighting, in place of the grey box arena
 - [x] Team bases and safer team spawns
 - [x] Gun Game
+- [x] Rounds with real players only. Bots are a testing tool in Studio.
 
 ## 1. Built, but still needs a real test
 

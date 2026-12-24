@@ -4,16 +4,16 @@ This page describes the game as it is built today, built on place version 26. Nu
 
 ## 1. The game in one paragraph
 
-A fast, third-person arena shooter set in a neon arcade. Players pick two of 24 original guns and a gadget in a 3D lobby, press DEPLOY, and fight short rounds of Free-For-All, Team Deathmatch or Gun Game on two maps. Bots fill empty places. Kills, assists and finished rounds earn XP toward the next level.
+A fast, third-person arena shooter set in a neon arcade. Players pick two of 24 original guns and a gadget in a 3D lobby, press DEPLOY, and fight short rounds of Free-For-All, Team Deathmatch or Gun Game on two maps. Every fighter is a real player. Kills, assists and finished rounds earn XP toward the next level.
 
 ## 2. A round
 
 | Step | What happens |
 |---|---|
 | 1. Lobby | Players join without a character. A 20-second intro plays, which they can skip. Then they see their avatar, set up a loadout and press DEPLOY. |
-| 2. Countdown | 10 seconds, cut to 3 when everyone is ready. |
-| 3. Map and mode | Picked when the lobby opens and shown on the NEXT ROUND card. The maps take turns, and the same mode rarely comes twice in a row. |
-| 4. Fight | Up to 4 minutes (5 in Gun Game, 6 on Hollow Row), or until the goal is reached. Fighters return about 2 seconds after being killed, with 2 seconds of protection that ends when they attack. Ready players can join until 15 seconds are left. |
+| 2. Countdown | Starts when two players are ready. 10 seconds, cut to 3 when everyone is ready. |
+| 3. Map and mode | Picked when the lobby opens and shown on the NEXT ROUND card. With fewer than 8 people in the server it is always Coinfall. With 8 or more, the maps take turns. The same mode rarely comes twice in a row. |
+| 4. Fight | Up to 4 minutes (5 in Gun Game, 6 on Hollow Row), or until the goal is reached. Fighters return about 2 seconds after being killed, with 2 seconds of protection that ends when they attack. Ready players can join until 15 seconds are left. If only one player is left for 8 seconds, the round ends. |
 | 5. Results | Shown for 8 seconds, then back to the lobby. |
 
 | Mode | Teams | Goal |
@@ -21,6 +21,8 @@ A fast, third-person arena shooter set in a neon arcade. Players pick two of 24 
 | Free-For-All | None | 25 kills |
 | Team Deathmatch | Red and Blue, no friendly fire | 50 team kills on Coinfall, 75 on Hollow Row |
 | Gun Game | None | A kill with the twelfth gun |
+
+Teams stay within one player of each other. When people leave, the newest player on the bigger team changes sides as they come back, or right away if the other team is empty. That does not count as a death.
 
 ### Gun Game
 
@@ -42,7 +44,7 @@ A team only spawns on the other side when its own is overrun. Without teams, onl
 
 Source: `ServerScriptService.MatchRules`.
 
-Fighters have 100 health. Players heal 1 a second, and bots do not heal.
+Fighters have 100 health. They heal 1 a second.
 
 A kill counts for whoever hit the victim last in the past 10 seconds, even if the victim resets or leaves. Helping with 25 damage or more is an assist.
 
@@ -142,9 +144,11 @@ A slide starts by pressing crouch while sprinting on the ground.
 
 Source: `ReplicatedStorage.Simulation.Movement`.
 
-## 6. Bots
+## 6. Test bots
 
-Bots fill Coinfall to 8 fighters and Hollow Row to 16, and keep teams even. On bigger maps they go looking for a fight more often. They leave as players join. They have a vision cone, hear gunfire, remember where they last saw someone, and need a moment to line up a shot. Their damage is 60% of a player's. Difficulty can be Easy, Normal or Hard, and Normal is the default.
+Bots are for testing in Studio only. They are off until you press **Bots on / off** in the admin panel (P), or set the attribute `Bots` on `ServerStorage` to true. A published game never uses them, whatever that attribute says.
+
+When on, one player can start a round. Bots fill Coinfall to 8 fighters and Hollow Row to 16, and keep teams even. On bigger maps they go looking for a fight more often. They leave as players join. They have a vision cone, hear gunfire, remember where they last saw someone, and need a moment to line up a shot. Their damage is 60% of a player's. Difficulty can be Easy, Normal or Hard, and Normal is the default.
 
 Source: `ServerScriptService.Bots` and `BotSettings`.
 
@@ -152,8 +156,8 @@ Source: `ServerScriptService.Bots` and `BotSettings`.
 
 | Map | Size (studs) | Fighters | Modes | Look |
 |---|---|---|---|---|
-| Coinfall | 220 x 160 | 8, up to 12 people | All three | A scrap canyon at sunset, with containers, pipes and arcade machines |
-| Hollow Row | 340 x 260 | 16 | Team Deathmatch | A town on a clear morning, with houses and shops to walk into |
+| Coinfall | 220 x 160 | 2 to 12 | All three | A scrap canyon at sunset, with containers, pipes and arcade machines |
+| Hollow Row | 340 x 260 | Up to 16, picked from 8 people | Team Deathmatch | A town on a clear morning, with houses and shops to walk into |
 
 Both were modelled in Blender in a low-poly style with PBR textures. Each half is the other half turned by 180 degrees, so no side has an advantage.
 
@@ -170,7 +174,7 @@ Source: `ReplicatedStorage.MapConfig` for numbers and lighting, `ServerStorage.M
 | Earned for | XP |
 |---|---|
 | Player kill | 100 (only the first 10 of the same player each round) |
-| Bot kill | 40 |
+| Test bot kill, in Studio only | 40 |
 | Assist | 40 |
 | Finishing a round | 50 |
 | Winning | 150 more |

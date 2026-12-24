@@ -1,13 +1,13 @@
 # Architecture
 
-A third-person arena shooter with 24 guns, five gadgets, two maps, and Free-For-All, Team Deathmatch and Gun Game. Bots fill empty places.
+A third-person arena shooter with 24 guns, five gadgets, two maps, and Free-For-All, Team Deathmatch and Gun Game. Bots exist only for testing in Studio.
 
 ## Game loop
 
 1. The player joins without a character, sees the intro and then the lobby. Their saved settings, loadout and stats load.
-2. DEPLOY marks them ready. A 10-second countdown runs, cut to 3 seconds when everyone is ready.
+2. DEPLOY marks them ready. Once two players are ready, a 10-second countdown runs, cut to 3 seconds when everyone is ready.
 3. The map and mode are picked when the lobby opens, so the menu can show them and the map can load early. The map is copied from `ServerStorage.Maps` to `Workspace.Map`. The mode's own goal and time apply unless `MapConfig` replaces them.
-4. Ready players can join while 15 seconds or more are left. Bots make room, and teams stay even.
+4. Ready players can join while 15 seconds or more are left. Players change sides if a team gets two short. The round ends when one player is left alone for 8 seconds.
 5. Dead fighters return after about 2 seconds, with 2 seconds of protection.
 6. Results show for 8 seconds, then everyone returns to the menu. If a round fails, everyone goes back to the menu and the loop starts again.
 
@@ -34,7 +34,7 @@ A third-person arena shooter with 24 guns, five gadgets, two maps, and Free-For-
 | `ServerScriptService.MatchRules` | Checks requests, scores spawn points, picks teams and winners, and moves Gun Game fighters up |
 | `ServerScriptService.PlayerData` | Saving and loading. Uses memory only in Studio. |
 | `ServerScriptService.RateLimiter` | Limits how often a client can call a remote |
-| `ServerScriptService.Bots`, `BotSettings` | Bot sight, hearing, pathfinding and shooting |
+| `ServerScriptService.Bots`, `BotSettings` | Test bots: sight, hearing, pathfinding and shooting. `MatchService` only uses them in Studio, with the `Bots` attribute on. |
 | `ServerScriptService.AdminService`, `AdminConfig` | Server-checked admin commands |
 | `StarterCharacterScripts.Health` | Slow healing. Replaces Roblox's default script of the same name, which could revive the dead. |
 | `StarterPlayerScripts.RifleClient` | Aim point, crosshair, touch buttons, recoil, tracers |

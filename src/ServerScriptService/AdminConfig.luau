@@ -75,6 +75,15 @@ Config.Commands = {
 		ServerStorage:SetAttribute("NextMap", new)
 		return "Next map is " .. maps[new].Name
 	end },
+}
+
+-- Bots are only for testing, so these buttons exist only in Studio. Bots start switched off.
+local BOTS = {
+	{ Name = "Bots on / off", Run = function()
+		local on = not ServerStorage:GetAttribute("Bots")
+		ServerStorage:SetAttribute("Bots", on)
+		return if on then "Bots ON: you can play alone" else "Bots OFF"
+	end },
 	-- until one of these is used, each map fills up to its own size (MapConfig)
 	{ Name = "More fighters", Run = function() return adjust("MatchSize", 6, 1, 1, 16) .. " (next round)" end },
 	{ Name = "Fewer fighters", Run = function() return adjust("MatchSize", 6, -1, 1, 16) .. " (next round)" end },
@@ -90,5 +99,6 @@ Config.Commands = {
 	{ Name = "Bots hit harder", Run = function() return adjust("BotDamageScale", 0.6, 0.1, 0, 2) end },
 	{ Name = "Bots hit softer", Run = function() return adjust("BotDamageScale", 0.6, -0.1, 0, 2) end },
 }
+if game:GetService("RunService"):IsStudio() then table.move(BOTS, 1, #BOTS, #Config.Commands + 1, Config.Commands) end
 
 return Config

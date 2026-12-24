@@ -27,6 +27,12 @@ return function(t)
 		expect.deepEqual({ Rules.bots(true, 6, 9, 5, 4) }, { 0, 0, 1 })
 		expect.deepEqual({ Rules.bots(true, 1, 2, 1, 1) }, { 0, 0, 0 })
 	end)
+	t.test("without bots, the bigger team gives a player away", function()
+		expect.equal(Rules.crowded(1, 1), nil)
+		expect.equal(Rules.crowded(3, 2), nil)
+		expect.equal(Rules.crowded(2, 0), "Red")
+		expect.equal(Rules.crowded(1, 4), "Blue")
+	end)
 	t.test("spawns avoid enemies", function()
 		local spots = {}
 		for x = 1, 10 do spots[x] = { position = Vector3.new(x * 10, 0, 0) } end
@@ -80,11 +86,12 @@ return function(t)
 		end
 	end)
 	t.test("every map is ready to play", function()
-		local modes = {}
+		local modes, always = {}, false -- one map has to suit an empty server, which is when the first is picked
 		for name, config in require(game:GetService("ReplicatedStorage").MapConfig) do
 			local model = game:GetService("ServerStorage").Maps[name]
 			for mode in config.Modes do modes[mode] = true end
-			expect.truthy(model:GetAttribute("SizeX") and model:GetAttribute("SizeZ") and config.Look and config.Size <= config.Max)
+			always = always or config.Min == 0
+			expect.truthy(model:GetAttribute("SizeX") and model:GetAttribute("SizeZ") and config.Look and config.Min <= config.Max and config.Size <= config.Max)
 			local sides = { Red = 0, Blue = 0 }
 			for _, item in model:GetDescendants() do
 				local side = item:GetAttribute("Kind") and item:GetAttribute("Side")
@@ -93,6 +100,7 @@ return function(t)
 			expect.equal(sides.Red, sides.Blue)
 			expect.truthy(sides.Red >= 4)
 		end
+		expect.truthy(always)
 		for _, mode in { "Free-For-All", "Team Deathmatch", "Gun Game" } do expect.truthy(modes[mode]) end
 	end)
 	t.test("winners and draws", function()

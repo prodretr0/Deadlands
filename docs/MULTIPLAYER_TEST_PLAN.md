@@ -11,6 +11,7 @@ print(game:GetService("StudioTestService"):ExecutePlayModeAsync({ suite = "deadl
 print(game:GetService("StudioTestService"):ExecutePlayModeAsync({ suite = "deadlands", part = "modes" }))
 print(game:GetService("StudioTestService"):ExecuteMultiplayerTestAsync(2, { suite = "deadlands", part = "pair" }))
 print(game:GetService("StudioTestService"):ExecuteMultiplayerTestAsync(2, { suite = "deadlands", part = "countdown" }))
+print(game:GetService("StudioTestService"):ExecuteMultiplayerTestAsync(2, { suite = "deadlands", part = "people" }))
 ```
 
 After stopping a playtest, wait about 12 seconds before starting a match test. Started sooner, it can open a normal playtest and return nothing.
@@ -25,7 +26,7 @@ print(require(game.ServerStorage.UnitTest.RunUnitTest)())
 
 ## Scenarios
 
-Last run: 2026-12-23, on the new maps. All 19 solo, 15 modes, 15 pair and 3 countdown checks passed. See [Verification](Verification.md).
+Last run: 2026-12-24, after bots became a testing tool. All 19 solo, 15 modes, 15 pair, 3 countdown and 9 people checks passed. The people test runs without bots, like a published game. The others turn bots on. See [Verification](Verification.md).
 
 | # | Scenario | Test | Result |
 |---|---|---|---|
@@ -47,6 +48,8 @@ Last run: 2026-12-23, on the new maps. All 19 solo, 15 modes, 15 pair and 3 coun
 | 16 | 8 against 8 on Hollow Row | modes | Pass. Each team starts at its own base, and nobody spawns inside anyone. |
 | 17 | Respawning in Team Deathmatch | modes | Pass. On your own side, away from enemies. |
 | 18 | A whole Gun Game round | modes | Pass. Grenades and late hits do not count, dying keeps the gun, and the last gun wins. |
+| 19 | Two players, no bots | people | Pass. One ready player waits, two start, no bots appear, and an empty team gets a player. |
+| 20 | Everyone but one leaves | people | Pass. The round ends and the last one goes back to the menu. |
 
 The solo test removes the map on purpose for scenario 14, so one red error in the Output window is expected.
 

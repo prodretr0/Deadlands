@@ -1,23 +1,23 @@
 # Deadlands
 
-Deadlands is a fast, third-person arena shooter for Roblox, set in a neon arcade. Pick two of 24 original guns and a gadget, press DEPLOY, and fight short rounds of Free-For-All, Team Deathmatch or Gun Game on two low-poly maps. Sprint, slide and dash between cover, earn XP and level up. Playing alone? Bots fill the match.
+Deadlands is a fast, third-person arena shooter for Roblox, set in a neon arcade. Pick two of 24 original guns and a gadget, press DEPLOY, and fight short rounds of Free-For-All, Team Deathmatch or Gun Game on two low-poly maps. Sprint, slide and dash between cover, earn XP and level up.
 
 - **24 guns in six categories**, from the quiet Hushpenny pistol to the slow, heavy Coldparish sniper
 - **Five gadgets:** Damage Boost, Grenade, Shield, Light Dash and Cloak
 - **Two maps:** Coinfall, a scrap canyon at sunset, and Hollow Row, a whole town for 8 against 8
-- **Three modes**, with bots that keep every match full and the teams even
+- **Three modes** for 2 to 16 real players, with teams that stay even. Bots are only a testing tool in Studio.
 - **A 3D arcade lobby** where your own avatar holds the gun you picked
 - **Keyboard, touch and gamepad** controls
 
 ![The lobby, with the player's own avatar in a neon arcade](art/game/menu.jpg)
 
-**Status:** early development. Rounds are tested in Studio with one and two players. It has not been tested on a published server or on real phones and controllers. See [production readiness](docs/PRODUCTION_READINESS.md). In Studio the place is still called "Arcade Shooter".
+**Status:** early development. Rounds are tested in Studio with one and two players. It has not been tested on a published server or on real phones and controllers. See [production readiness](docs/PRODUCTION_READINESS.md).
 
 ## How a round plays
 
 1. **Arrive.** A short intro plays, then the lobby opens with your own avatar on the platform. Any key, click or tap skips the intro.
 2. **Set up.** Open LOADOUT, pick a category, then choose a primary, a secondary and a gadget.
-3. **Deploy.** A short countdown starts when someone is ready. You can also join a round that is already running.
+3. **Deploy.** A short countdown starts when two players are ready. You can also join a round that is already running.
 4. **Fight.** The game picks a map and a mode. The menu shows the next map and mode. First to 25 kills wins Free-For-All. Team Deathmatch goes to 50 on Coinfall and 75 on Hollow Row. In Gun Game, each kill gives you the next of 12 guns. Rounds last 4 to 6 minutes.
 5. **Results.** See who won, earn XP toward your next level, then return to the menu.
 
