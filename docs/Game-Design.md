@@ -1,10 +1,10 @@
 # Game design
 
-This page describes the game as it is built today, in place version 26. Numbers come from the scripts named in each section, so change them there first. Ideas and fixes that are not built yet are in the [roadmap](Roadmap.md).
+This page describes the game as it is built today, built on place version 26. Numbers come from the scripts named in each section, so change them there first. Ideas and fixes that are not built yet are in the [roadmap](Roadmap.md).
 
 ## 1. The game in one paragraph
 
-An arcade-style, third-person arena shooter with a neon menu and blocky weapons. Players pick two guns and a gadget, press DEPLOY, and fight short rounds of Free-For-All or Team Deathmatch. A player alone in a server fights bots.
+An arcade-style, third-person arena shooter with a 3D neon arcade menu and blocky weapons. Players pick two guns and a gadget, press DEPLOY, and fight short rounds of Free-For-All or Team Deathmatch. Bots fill empty places.
 
 ## 2. A round
 
@@ -13,13 +13,15 @@ An arcade-style, third-person arena shooter with a neon menu and blocky weapons.
 | 1. Menu | Players join without a character. They set up a loadout and press DEPLOY. |
 | 2. Countdown | 10 seconds, cut to 3 when everyone is ready. |
 | 3. Mode | Free-For-All or Team Deathmatch, picked at random. |
-| 4. Fight | Up to 4 minutes, or until the kill goal is reached. Fighters return about 2 seconds after being killed. |
+| 4. Fight | Up to 4 minutes, or until the kill goal is reached. Fighters return about 2 seconds after being killed, far from enemies, with 2 seconds of protection that ends when they attack. Ready players can join until 15 seconds are left. |
 | 5. Results | Shown for 8 seconds, then back to the menu. |
 
 | Mode | Teams | Goal |
 |---|---|---|
 | Free-For-All | None | 25 kills |
 | Team Deathmatch | Red and Blue, no friendly fire | 40 team kills |
+
+A kill counts for whoever hit the victim last in the past 10 seconds, even if the victim resets or leaves. Helping with 25 damage or more is an assist.
 
 Source: `ServerScriptService.MatchService`.
 
@@ -68,7 +70,7 @@ Source: `ReplicatedStorage.Simulation.Movement`.
 
 ## 6. Bots
 
-When one player is in the server, bots fill the match to six fighters. They have a vision cone, hear gunfire, remember where they last saw someone, and need a moment to line up a shot. Their damage is 60% of a player's.
+Bots fill the match to six fighters and keep teams even. They leave as players join. They have a vision cone, hear gunfire, remember where they last saw someone, and need a moment to line up a shot. Their damage is 60% of a player's. Difficulty can be Easy, Normal or Hard, and Normal is the default.
 
 Source: `ServerScriptService.Bots` and `BotSettings`.
 
@@ -76,6 +78,20 @@ Source: `ServerScriptService.Bots` and `BotSettings`.
 
 One map, `Workspace.TestArena`: a walled square of 160 x 160 studs. It has a raised platform with two ramps in the middle, low and tall cover, crates, and 10 spawn points.
 
-## 8. Not in the game yet
+## 8. Progress
 
-There is no saved progress, currency, shop, combat sound or second map.
+| Earned for | XP |
+|---|---|
+| Player kill | 100 (only the first 10 of the same player each round) |
+| Bot kill | 40 |
+| Assist | 40 |
+| Finishing a round | 50 |
+| Winning | 150 more |
+
+Level 2 needs 250 XP, level 3 needs 750 and level 4 needs 1,500. Levels do not unlock anything yet. Settings, loadout and stats are saved.
+
+Source: `ReplicatedStorage.Progress`.
+
+## 9. Not in the game yet
+
+There are no unlocks, currency, shop, spectating or second map.

@@ -25,6 +25,34 @@
     {
      "class": "LocalScript",
      "name": "AdminPanel"
+    },
+    {
+     "class": "ModuleScript",
+     "name": "Sfx"
+    },
+    {
+     "class": "LocalScript",
+     "name": "BattleHud"
+    },
+    {
+     "class": "LocalScript",
+     "name": "MatchTestClient"
+    },
+    {
+     "class": "ModuleScript",
+     "name": "Device"
+    },
+    {
+     "class": "ModuleScript",
+     "name": "Neon"
+    },
+    {
+     "class": "ModuleScript",
+     "name": "Plates"
+    },
+    {
+     "class": "ModuleScript",
+     "name": "ArcadeStage"
     }
    ],
    "class": "StarterPlayerScripts",

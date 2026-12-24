@@ -1,23 +1,9 @@
--- Shield bubble, boost glow, cloak fading and the gadget readout.
+-- Shield bubble, boost glow, cloak fading and gadget sounds.
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local Gear = require(game:GetService("ReplicatedStorage"):WaitForChild("EquipmentConfig"))
+local Sfx = require(script.Parent:WaitForChild("Sfx"))
 local player = Players.LocalPlayer
-
-local gui = Instance.new("ScreenGui")
-gui.Name = "GearHud"
-gui.ResetOnSpawn = false
-gui.IgnoreGuiInset = true
-local label = Instance.new("TextLabel")
-label.AnchorPoint = Vector2.new(0.5, 0.5)
-label.Position = UDim2.new(0.5, 0, 1, -72)
-label.Size = UDim2.fromOffset(360, 28)
-label.BackgroundTransparency = 1
-label.Font = Enum.Font.Arcade
-label.TextSize = 20
-label.TextStrokeTransparency = 0.3
-label.Parent = gui
-gui.Parent = player:WaitForChild("PlayerGui")
 
 local states = {}
 
@@ -32,12 +18,17 @@ local function update(other, character)
 	end
 
 	local shielded = humanoid:GetAttribute("Shielded") == true
+	-- a white bubble means just spawned and cannot be hurt yet
+	local protected = time() < (root:GetAttribute("ProtectedUntil") or 0) and humanoid.Health > 0
+	local bubbleColor = if shielded then Gear[3].Color else Color3.new(1, 1, 1)
+	shielded = shielded or protected
+	if state.bubble then state.bubble.Color = bubbleColor end
 	if shielded and not state.bubble then
 		local bubble = Instance.new("Part")
 		bubble.Shape = Enum.PartType.Ball
 		bubble.Size = Vector3.one * 8
 		bubble.Material = Enum.Material.ForceField
-		bubble.Color = Gear[3].Color
+		bubble.Color = bubbleColor
 		bubble.Anchored = true
 		bubble.CanCollide = false
 		bubble.CanQuery = false
@@ -63,6 +54,11 @@ local function update(other, character)
 		state.glow = nil
 	end
 
+	-- a gadget was used when its ready time moves later
+	local readyAt = humanoid:GetAttribute("EquipReadyAt") or 0
+	if state.readyAt and readyAt > state.readyAt + 0.5 then Sfx.play("Gadget", root.Position) end
+	state.readyAt = readyAt
+
 	local cloaked = humanoid:GetAttribute("Cloaked") == true
 	if cloaked or state.cloaked then
 		-- you can still faintly see yourself
@@ -79,24 +75,20 @@ local function update(other, character)
 	end
 end
 
+workspace.ChildAdded:Connect(function(item)
+	if item.Name == "Blast" and item:IsA("BasePart") then Sfx.play("Explosion", item.Position) end
+end)
+
 RunService:BindToRenderStep("GearEffects", Enum.RenderPriority.Last.Value, function()
 	for _, other in Players:GetPlayers() do
 		if other.Character then update(other, other.Character) end
 	end
+	local bots = workspace:FindFirstChild("Bots")
+	for _, bot in if bots then bots:GetChildren() else {} do update(nil, bot) end
 	for character, state in states do
 		if not character.Parent then
 			if state.bubble then state.bubble:Destroy() end
 			states[character] = nil
 		end
-	end
-
-	local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
-	label.Visible = root ~= nil and player:GetAttribute("InMatch") == true
-	if root then
-		local gear = Gear[player:GetAttribute("Equipment") or 1]
-		local humanoid = player.Character:FindFirstChildOfClass("Humanoid")
-		local wait = humanoid and humanoid:GetAttribute("EquipCooldown") or 0
-		label.Text = `[E] {gear.Name:upper()}  {if wait > 0 then wait .. "s" else "READY"}`
-		label.TextColor3 = if wait > 0 then Color3.fromRGB(160, 160, 180) else gear.Color
 	end
 end)

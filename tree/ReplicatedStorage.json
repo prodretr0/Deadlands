@@ -33,6 +33,18 @@
     {
      "class": "ModuleScript",
      "name": "Equipment"
+    },
+    {
+     "class": "ModuleScript",
+     "name": "Hitboxes"
+    },
+    {
+     "class": "ModuleScript",
+     "name": "CombatRules"
+    },
+    {
+     "class": "ModuleScript",
+     "name": "Damage"
     }
    ],
    "class": "ModuleScript",
@@ -91,6 +103,10 @@
      ],
      "class": "Folder",
      "name": "Armed"
+    },
+    {
+     "class": "ModuleScript",
+     "name": "Pose"
     }
    ],
    "class": "Folder",
@@ -109,10 +125,18 @@
     {
      "class": "RemoteEvent",
      "name": "Menu"
+    },
+    {
+     "class": "RemoteEvent",
+     "name": "Feed"
     }
    ],
    "class": "Folder",
    "name": "Match"
+  },
+  {
+   "class": "ModuleScript",
+   "name": "Progress"
   }
  ],
  "class": "ReplicatedStorage",

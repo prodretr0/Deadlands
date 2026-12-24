@@ -1,10 +1,12 @@
 # What is in this backup, and how to restore it
 
-Source: Studio place "Arcade Shooter", place 78504500204643, version 26, exported 2026-12-23.
+Source: Studio place "Arcade Shooter", place 78504500204643, built on version 26, exported 2026-12-23.
+
+**The changes in this export were made in Studio but not saved or published when it was taken.** The code of version 26 itself is on the branch `backup/2026-12-23`.
 
 ## What is here
 
-- `src/`: all 59 scripts with full source (27 active, 32 archived), in folders that match the game tree
+- `src/`: all 81 scripts with full source (49 active, 32 archived), in folders that match the game tree
 - `manifest.json`: each script's place in the game, class, enabled state, size and SHA-256 hash
 - `tree/`: one file per service, listing instances, attributes, tags, asset ids and property values that differ from the default. Services list all readable values.
 - `docs/`: the audit, architecture, game design, workflow and this guide
@@ -28,7 +30,7 @@ File endings show the script type:
 - **Asset contents.** Only the ids of images are listed. The place has no meshes or painted terrain.
 - **Creator Dashboard settings**, such as name, icon, access, server size and avatar type (R6).
 - **Some hidden properties** that scripts cannot read.
-- **Live data.** The game has no DataStore code, so there is none to back up.
+- **Live data.** Saved player data lives in the DataStore `DeadlandsPlayers` and is not copied here.
 
 The tree leaves out the player who was signed in to Studio during the export.
 

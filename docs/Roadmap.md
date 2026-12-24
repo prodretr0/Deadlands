@@ -1,38 +1,42 @@
 # Roadmap
 
-The order of work suggested by the [audit](AUDIT.md). The ID after an item is its finding in the audit. Tick an item only when it has been playtested and logged in [Verification](Verification.md).
+The order of work suggested by the [audit](AUDIT.md). The ID after an item is its finding in the audit. An item is ticked only when it was tested in Studio and logged in [Verification](Verification.md).
 
-## 1. Fair fights
+## Done
 
-- [ ] Lock loadout and gadget choices during a round (H4)
-- [ ] Keep the fire delay when swapping weapons (M1)
-- [ ] Make the hitbox follow crouch and slide (H1)
-- [ ] Count kills when a hurt player resets (M2)
-- [ ] Choose safer spawns and add short spawn protection (M6)
+- [x] Lock loadout and gadget choices during a round (H4)
+- [x] Keep the fire delay when swapping weapons (M1)
+- [x] Make the hitbox follow crouch and slide (H1)
+- [x] Count kills when a hurt player resets (M2)
+- [x] Choose safer spawns and add short spawn protection (M6)
+- [x] Add bots based on how many players are ready (H2)
+- [x] Keep rounds running after an error (M3)
+- [x] Let late players join (M4)
+- [x] Add phone buttons for aim, sprint and crouch, and fix overlaps (H3)
+- [x] Make menu text readable on phones (M11)
+- [x] Rebuild the menu and HUD
 
-## 2. Rounds that always work
+## 1. Built, but still needs a real test
 
-- [ ] Add bots based on how many players are ready (H2)
-- [ ] Keep rounds running after an error (M3)
-- [ ] Let late players join or spectate (M4)
-- [ ] Set a server size that suits the arena (M7)
-- [ ] Test with two or more real players
+- [ ] Saving, on a private published server (M8)
+- [ ] The menu and controls with a real controller
+- [ ] How the combat sounds sound together (M10)
+- [ ] Memory over a long session (M5)
+- [ ] Rounds with 4 to 12 real players
+- [ ] A real, weak phone
 
-## 3. Every device
+## 2. Finish
 
-- [ ] Add phone buttons for aim, sprint and crouch, and fix overlaps (H3)
-- [ ] Make menu text readable on phones (M11)
-- [ ] Test the menu and controls with a gamepad
-
-## 4. Performance
-
-- [ ] Fix the memory leak in `RifleClient` (M5)
+- [ ] Lower Max Players to about 12 (M7)
 - [ ] Replace many-part weapons with meshes (M9)
+- [ ] Touch buttons for holster and shoulder swap
 
-## 5. Reasons to come back
+## 3. Ideas
 
-- [ ] Add combat sounds (M10)
-- [ ] Save settings and loadout (M8)
+- [ ] Something to unlock with levels
+- [ ] Spectating
+- [ ] Lag compensation, if real players report missed shots
+- [ ] A second map
 
 ## Decisions for the owner
 

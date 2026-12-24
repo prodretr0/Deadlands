@@ -1,5 +1,7 @@
 # Audit: Deadlands (Studio place "Arcade Shooter")
 
+> This is the first audit, from before the fixes. For where each finding stands now, see the [master audit](MASTER_AUDIT.md).
+
 Date: 2026-12-23. Place 78504500204643, universe 10792953636, place version 26.
 
 All 27 active scripts were read in full. The 32 archived scripts were scanned for secrets and suspicious code, but not reviewed for bugs. One solo playtest was run on desktop and on a simulated iPhone 17 Pro. No game code was changed.

@@ -6,9 +6,9 @@ local RUN, SPRINT, CROUCH, AIM = 17, 27, 9, 11
 local SLIDE_START, SLIDE_END, SLIDE_TIME, SLIDE_COOLDOWN = 46, 18, 0.65, 0.9
 
 group.Actions = {
-	{ Name = "SprintAction", Type = Enum.InputActionType.Bool, Keys = { Enum.KeyCode.LeftShift, Enum.KeyCode.ButtonL3 } },
-	{ Name = "CrouchAction", Type = Enum.InputActionType.Bool, Keys = { Enum.KeyCode.C, Enum.KeyCode.ButtonB } },
-	{ Name = "AimDownAction", Type = Enum.InputActionType.Bool, Keys = { Enum.KeyCode.MouseRightButton, Enum.KeyCode.ButtonL2 } },
+	{ Name = "SprintAction", Type = Enum.InputActionType.Bool, Keys = { Enum.KeyCode.LeftShift, Enum.KeyCode.ButtonL3 }, Scriptable = true },
+	{ Name = "CrouchAction", Type = Enum.InputActionType.Bool, Keys = { Enum.KeyCode.C, Enum.KeyCode.ButtonB }, Scriptable = true },
+	{ Name = "AimDownAction", Type = Enum.InputActionType.Bool, Keys = { Enum.KeyCode.MouseRightButton, Enum.KeyCode.ButtonL2 }, Scriptable = true },
 }
 
 local function held(context: Instance, name: string): boolean

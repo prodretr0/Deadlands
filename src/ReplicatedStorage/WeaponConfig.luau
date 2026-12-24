@@ -1,4 +1,4 @@
--- Tuning for every weapon, in slot order (keys 1, 2, 3).
+-- Tuning for every weapon, in menu order. Players carry two: a primary and a secondary.
 return {
 	{ Name = "Cannon", Auto = true, MagazineSize = 30, FireInterval = 0.12, ReloadTime = 1.4,
 		Damage = 14, HeadshotMultiplier = 1.5, Pellets = 1, Spread = 1, Range = 500, Kick = 0.6 },

@@ -1,233 +1,236 @@
--- Neon arcade main menu: loadout screen, ready up, and the in-round scoreboard.
+-- Neon arcade main menu: home, loadout and settings. Text and input live here; the metal and the
+-- 3D arcade behind it come from Plates and ArcadeStage.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
-local TweenService = game:GetService("TweenService")
+local GuiService = game:GetService("GuiService")
 local Match = ReplicatedStorage:WaitForChild("Match")
 local Weapons = require(ReplicatedStorage:WaitForChild("WeaponConfig"))
-local buildWeapon = require(ReplicatedStorage:WaitForChild("WeaponModels"))
 local Gear = require(ReplicatedStorage:WaitForChild("EquipmentConfig"))
+local Progress = require(ReplicatedStorage:WaitForChild("Progress"))
+local Device = require(script.Parent:WaitForChild("Device"))
+local Neon = require(script.Parent:WaitForChild("Neon"))
+local Plates = require(script.Parent:WaitForChild("Plates"))
+local Stage = require(script.Parent:WaitForChild("ArcadeStage"))
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
 
-local BG, PANEL = Color3.fromRGB(12, 10, 30), Color3.fromRGB(24, 20, 54)
-local CYAN, PINK = Color3.fromRGB(40, 235, 255), Color3.fromRGB(255, 45, 170)
-local YELLOW, LIME = Color3.fromRGB(255, 225, 60), Color3.fromRGB(120, 255, 120)
-local WHITE = Color3.fromRGB(240, 244, 255)
+local make, box = Neon.make, Neon.box
+local BG, CYAN, PINK, YELLOW, LIME, WHITE = Neon.BG, Neon.CYAN, Neon.PINK, Neon.YELLOW, Neon.LIME, Neon.WHITE
+local LEFT, RIGHT = Enum.TextXAlignment.Left, Enum.TextXAlignment.Right
 
-local function make(class, props, parent)
-	local item = Instance.new(class)
-	for key, value in props do item[key] = value end
-	item.Parent = parent
-	return item
-end
-
-local function box(parent, x, y, w, h, color, transparency)
-	return make("Frame", { Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(w, h), BackgroundColor3 = color, BackgroundTransparency = transparency or 0, BorderSizePixel = 0 }, parent)
-end
-
-local function neon(item, color, thickness)
-	return make("UIStroke", { Color = color, Thickness = thickness or 2, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, item)
-end
-
+local smallText = {} -- labels that need to grow on small screens
 local function text(parent, value, size, color, props)
-	local label = make("TextLabel", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Font = Enum.Font.Arcade, Text = value, TextSize = size, TextColor3 = color or WHITE }, parent)
-	for key, v in props or {} do label[key] = v end
+	local label = Neon.text(parent, value, size, color, props)
+	if size < 24 then smallText[label] = size end
 	return label
 end
 
-local function button(parent, x, y, w, h, value, textSize, color, onClick)
-	local face = box(parent, x, y, w, h, PANEL)
-	local stroke = neon(face, color)
-	local label = text(face, value, textSize)
-	local hit = make("TextButton", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Text = "" }, face)
-	hit.Activated:Connect(onClick)
-	hit.MouseEnter:Connect(function() stroke.Thickness = 4 end)
-	hit.MouseLeave:Connect(function() stroke.Thickness = 2 end)
-	return { face = face, label = label, stroke = stroke, color = color }
-end
-
-local function highlight(item, on)
-	item.face.BackgroundColor3 = if on then item.color else PANEL
-	item.label.TextColor3 = if on then BG else WHITE
-end
-
-local function line(parent, a, b, color, thickness, transparency)
-	local mid, delta = (a + b) / 2, b - a
-	local bar = box(parent, mid.X, mid.Y, delta.Magnitude, thickness, color, transparency)
-	bar.AnchorPoint = Vector2.new(0.5, 0.5)
-	bar.Rotation = math.deg(math.atan2(delta.Y, delta.X))
-	return bar
-end
-
-local menu = make("ScreenGui", { Name = "MainMenu", ResetOnSpawn = false, DisplayOrder = 5, IgnoreGuiInset = true }, playerGui)
-local backdrop = make("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = BG, BorderSizePixel = 0, Active = true }, menu)
-make("UIGradient", { Rotation = 90, Color = ColorSequence.new(Color3.new(1, 1, 1), Color3.fromRGB(255, 160, 255)) }, backdrop)
--- synthwave floor grid
-local floor = make("Frame", { Position = UDim2.fromScale(0, 0.68), Size = UDim2.fromScale(1, 0.32), BackgroundTransparency = 1, ClipsDescendants = true }, backdrop)
-local gridLines = {}
-for i = 1, 8 do
-	gridLines[i] = make("Frame", { Size = UDim2.new(1, 0, 0, 2), BackgroundColor3 = PINK, BackgroundTransparency = 0.7, BorderSizePixel = 0 }, floor)
-end
-
-local canvas = make("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.52), Size = UDim2.fromOffset(1180, 640), BackgroundTransparency = 1 }, menu)
+local menu = make("ScreenGui", { Name = "MainMenu", ResetOnSpawn = false, DisplayOrder = 5, ScreenInsets = Enum.ScreenInsets.None }, playerGui)
+-- measures the part of the screen that is clear of notches and rounded corners
+local safe = make("ScreenGui", { Name = "SafeArea", ResetOnSpawn = false, ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets }, playerGui)
+local canvas = make("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(1180, 640), BackgroundTransparency = 1, Name = "Canvas" }, menu)
 local scale = make("UIScale", {}, canvas)
+
+local function button(parent, x, y, w, h, value, textSize, color, onClick)
+	local item = Neon.button(parent, x, y, w, h, value, textSize, color, onClick, Plates, { layer = 1 })
+	if textSize < 24 then smallText[item.label] = textSize end
+	return item
+end
+local function card(parent, x, y, w, h, color)
+	local frame = make("Frame", { Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(w, h), BackgroundTransparency = 1 }, parent)
+	Plates.add(frame, color)
+	return frame
+end
+
+---------------------------------------------------------------- moving between screens
+
+local AWAY = 2600
+local screens, firstButton = {}, {}
+for _, name in { "home", "loadout", "settings" } do
+	screens[name] = make("Frame", { Name = name, Position = UDim2.fromOffset(if name == "home" then 0 else AWAY, 0), Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Visible = name == "home" }, canvas)
+end
+local home, loadout, settings = screens.home, screens.loadout, screens.settings
+local current = "home"
+
+local function focusScreen()
+	if menu.Enabled and Device.mode() == "Gamepad" and firstButton[current] then
+		GuiService.SelectedObject = firstButton[current].hit
+	elseif GuiService.SelectedObject and GuiService.SelectedObject:IsDescendantOf(menu) then
+		GuiService.SelectedObject = nil
+	end
+end
+
+local function goTo(target)
+	current = target
+	player:SetAttribute("MenuScreen", target) -- the admin button only shows on the home screen
+	for name, item in screens do
+		item.Visible = item.Visible or name == target
+		Neon.tween(item, 0.55, { Position = UDim2.fromOffset(if name == target then 0 elseif name == "home" then -AWAY else AWAY, 0) })
+	end
+	-- hidden screens are switched off so a gamepad cannot wander onto them
+	task.delay(0.55, function()
+		for name, item in screens do item.Visible = name == current end
+	end)
+	focusScreen()
+end
 
 local editing = "Primary"
 local refresh
-
--- two screens side by side; opening the loadout slides across
-local AWAY = 2600
-local function screen(x)
-	return make("Frame", { Position = UDim2.fromOffset(x, 0), Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1 }, canvas)
-end
-local home, loadout, settings = screen(0), screen(AWAY), screen(AWAY)
-
-local function showSettings(on)
-	local info = TweenInfo.new(0.45, Enum.EasingStyle.Quint, Enum.EasingDirection.Out)
-	TweenService:Create(home, info, { Position = UDim2.fromOffset(if on then -AWAY else 0, 0) }):Play()
-	TweenService:Create(settings, info, { Position = UDim2.fromOffset(if on then 0 else AWAY, 0) }):Play()
-end
-
 local function open(slot)
-	if slot then editing = slot refresh() end
-	local info = TweenInfo.new(0.45, Enum.EasingStyle.Quint, Enum.EasingDirection.Out)
-	TweenService:Create(home, info, { Position = UDim2.fromOffset(if slot then -AWAY else 0, 0) }):Play()
-	TweenService:Create(loadout, info, { Position = UDim2.fromOffset(if slot then 0 else AWAY, 0) }):Play()
-	TweenService:Create(settings, info, { Position = UDim2.fromOffset(AWAY, 0) }):Play()
+	if slot then
+		editing = slot
+		refresh()
+	end
+	goTo(if slot then "loadout" else "home")
 end
 
--- home: player card
-local card = box(home, 0, 0, 390, 110, PANEL, 0.2)
-neon(card, CYAN)
-local portrait = make("ImageLabel", { Position = UDim2.fromOffset(12, 12), Size = UDim2.fromOffset(86, 86), BackgroundColor3 = BG, BorderSizePixel = 0 }, card)
-neon(portrait, PINK)
+---------------------------------------------------------------- home
+
+local profile = card(home, 0, 0, 390, 124, CYAN)
+local portrait = make("ImageLabel", { Position = UDim2.fromOffset(14, 14), Size = UDim2.fromOffset(96, 96), BackgroundColor3 = BG, BorderSizePixel = 0 }, profile)
+Neon.edge(portrait, PINK)
 task.spawn(function()
 	local ok, image = pcall(Players.GetUserThumbnailAsync, Players, player.UserId, Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size150x150)
 	if ok then portrait.Image = image end
 end)
-text(card, player.DisplayName, 26, WHITE, { Position = UDim2.fromOffset(116, 26), Size = UDim2.fromOffset(260, 30), TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd })
-local readiness = text(card, "", 18, YELLOW, { Position = UDim2.fromOffset(116, 62), Size = UDim2.fromOffset(260, 24), TextXAlignment = Enum.TextXAlignment.Left })
+text(profile, player.DisplayName, 26, WHITE, { Position = UDim2.fromOffset(126, 14), Size = UDim2.fromOffset(250, 30), TextXAlignment = LEFT, TextTruncate = Enum.TextTruncate.AtEnd })
+local readiness = text(profile, "", 18, YELLOW, { Position = UDim2.fromOffset(126, 45), Size = UDim2.fromOffset(250, 22), TextXAlignment = LEFT })
+local level = text(profile, "", 18, CYAN, { Position = UDim2.fromOffset(126, 70), Size = UDim2.fromOffset(120, 22), TextXAlignment = LEFT })
+local xpText = text(profile, "", 16, WHITE, { Position = UDim2.fromOffset(220, 70), Size = UDim2.fromOffset(156, 22), TextXAlignment = RIGHT })
+local xpTrack = box(profile, 126, 98, 250, 10, BG)
+local xpFill = box(xpTrack, 0, 0, 0, 10, WHITE)
+Neon.flow(xpFill, PINK, CYAN)
 
--- home: next round card
-local nextCard = box(home, 790, 0, 390, 170, PANEL, 0.2)
-neon(nextCard, PINK)
+local nextCard = card(home, 790, 0, 390, 170, PINK)
 text(nextCard, "NEXT ROUND", 18, CYAN, { Position = UDim2.fromOffset(0, 12), Size = UDim2.fromOffset(390, 22) })
 text(nextCard, "FFA  /  TDM", 30, WHITE, { Position = UDim2.fromOffset(0, 40), Size = UDim2.fromOffset(390, 36) })
-local message = text(nextCard, "", 18, WHITE, { Position = UDim2.fromOffset(0, 86), Size = UDim2.fromOffset(390, 24) })
-local timer = text(nextCard, "", 36, YELLOW, { Position = UDim2.fromOffset(0, 118), Size = UDim2.fromOffset(390, 40) })
+local message = text(nextCard, "", 18, WHITE, { Position = UDim2.fromOffset(0, 84), Size = UDim2.fromOffset(390, 24) })
+local timer = text(nextCard, "", 40, YELLOW, { Position = UDim2.fromOffset(0, 116), Size = UDim2.fromOffset(390, 44) })
 
-local title = text(home, "BLOCK\nBLASTERS", 76, CYAN, { Position = UDim2.fromOffset(0, 180), Size = UDim2.fromOffset(1180, 180) })
-make("UIStroke", { Color = PINK, Thickness = 4 }, title)
+-- the logo: a pink shadow that drifts, and a shine that sweeps across the letters
+local LOGO = { Position = UDim2.fromOffset(0, 150), Size = UDim2.fromOffset(1180, 180) }
+local ghost = Neon.text(home, "BLOCK\nBLASTERS", 80, PINK, LOGO)
+ghost.TextTransparency = 0.45
+ghost.TextStrokeTransparency = 1
+make("UIStroke", { Color = PINK, Thickness = 4 }, Neon.text(home, "BLOCK\nBLASTERS", 80, PINK, LOGO))
+local title = Neon.text(home, "BLOCK\nBLASTERS", 80, WHITE, LOGO) -- on its own, so the shine does not tint the outline
+title.TextStrokeTransparency = 1
+local shine = make("UIGradient", { Rotation = 15, Color = ColorSequence.new({ ColorSequenceKeypoint.new(0, CYAN), ColorSequenceKeypoint.new(0.42, CYAN), ColorSequenceKeypoint.new(0.5, WHITE), ColorSequenceKeypoint.new(0.58, CYAN), ColorSequenceKeypoint.new(1, CYAN) }) }, title)
+Neon.onFrame(title, function(now)
+	shine.Offset = Vector2.new((now % 3.5) / 3.5 * 2.4 - 1.2, 0)
+	ghost.Position = UDim2.fromOffset(math.sin(now * 1.7) * 7, 156 + math.cos(now * 1.3) * 4)
+end)
 
--- home: main buttons
 local ready = button(home, 0, 380, 300, 90, "DEPLOY", 38, LIME, function()
 	Match.Menu:FireServer("Ready", not player:GetAttribute("Ready"))
 end)
+firstButton.home = ready
 button(home, 0, 484, 300, 70, "LOADOUT", 30, CYAN, function() open("Primary") end)
-button(home, 0, 564, 300, 70, "SETTINGS", 30, PINK, function() showSettings(true) end)
+button(home, 0, 568, 300, 70, "SETTINGS", 30, PINK, function() goTo("settings") end)
 
--- home: what you are taking in
 local summary = {}
 for i, slot in { "Primary", "Secondary", "Equipment" } do
-	local y = 432 + (i - 1) * 66
-	text(home, slot:upper(), 20, WHITE, { Position = UDim2.fromOffset(620, y), Size = UDim2.fromOffset(245, 56), TextXAlignment = Enum.TextXAlignment.Right })
-	summary[slot] = button(home, 880, y, 300, 56, "", 22, YELLOW, function() open(slot) end)
+	local y = 414 + (i - 1) * 78
+	summary[slot] = button(home, 880, y, 300, 68, "", 22, YELLOW, function() open(slot) end)
+	summary[slot].label.Position, summary[slot].label.Size = UDim2.fromScale(0, 0.36), UDim2.fromScale(1, 0.6)
+	summary[slot].face.Name = slot
+	text(summary[slot].face, slot:upper(), 15, YELLOW, { Position = UDim2.fromScale(0, 0.06), Size = UDim2.fromScale(1, 0.32) })
 end
 
--- settings screen
-text(settings, "SETTINGS", 48, CYAN, { Size = UDim2.fromOffset(1180, 60) })
-box(settings, 0, 76, 1180, 3, CYAN)
-local dragging
+---------------------------------------------------------------- settings
+
+Neon.text(settings, "SETTINGS", 48, CYAN, { Size = UDim2.fromOffset(1180, 60) })
+local settingsCard = card(settings, 150, 84, 880, 440, CYAN)
+local dragging, pending = nil, {}
+-- tells the server once a slider has settled, so it can be saved
+local function saveSoon(attribute)
+	local ticket = {}
+	pending[attribute] = ticket
+	task.delay(0.6, function()
+		if pending[attribute] == ticket then Match.Menu:FireServer("Setting", attribute, player:GetAttribute(attribute)) end
+	end)
+end
+local sliders = {}
 local function slider(y, label, attribute, low, high)
-	text(settings, label, 24, WHITE, { Position = UDim2.fromOffset(190, y), Size = UDim2.fromOffset(500, 30), TextXAlignment = Enum.TextXAlignment.Left })
-	local readout = text(settings, "", 24, YELLOW, { Position = UDim2.fromOffset(690, y), Size = UDim2.fromOffset(300, 30), TextXAlignment = Enum.TextXAlignment.Right })
-	local track = box(settings, 190, y + 48, 800, 16, PANEL)
-	neon(track, PINK)
-	local fill = box(track, 0, 0, 0, 16, CYAN)
+	Neon.text(settingsCard, label, 24, WHITE, { Position = UDim2.fromOffset(40, y), Size = UDim2.fromOffset(500, 30), TextXAlignment = LEFT })
+	local readout = Neon.text(settingsCard, "", 24, YELLOW, { Position = UDim2.fromOffset(540, y), Size = UDim2.fromOffset(300, 30), TextXAlignment = RIGHT })
+	local track = box(settingsCard, 40, y + 44, 800, 16, BG)
+	local _, paint = Neon.edge(track, PINK)
+	local fill = box(track, 0, 0, 0, 16, WHITE)
+	Neon.flow(fill, PINK, CYAN)
 	local knob = box(track, 0, 8, 22, 36, WHITE)
 	knob.AnchorPoint = Vector2.new(0.5, 0.5)
-	local hit = make("TextButton", { Position = UDim2.fromOffset(-12, -16), Size = UDim2.new(1, 24, 1, 32), BackgroundTransparency = 1, Text = "" }, track)
+	make("UICorner", { CornerRadius = UDim.new(0, 4) }, knob)
+	Neon.edge(knob, CYAN)
+	local hit = make("TextButton", { Position = UDim2.fromOffset(-12, -20), Size = UDim2.new(1, 24, 1, 40), BackgroundTransparency = 1, Text = "", SelectionImageObject = make("Frame", { BackgroundTransparency = 1 }) }, track)
+	hit.SelectionGained:Connect(function() paint(YELLOW) end)
+	hit.SelectionLost:Connect(function() paint(PINK) end)
+	hit.NextSelectionLeft, hit.NextSelectionRight = hit, hit
 	local function show()
 		local value = player:GetAttribute(attribute) or 1
-		local alpha = (value - low) / (high - low)
-		fill.Size = UDim2.new(alpha, 0, 1, 0)
-		knob.Position = UDim2.new(alpha, 0, 0.5, 0)
+		local alpha = math.clamp((value - low) / (high - low), 0, 1)
+		fill.Size, knob.Position = UDim2.fromScale(alpha, 1), UDim2.fromScale(alpha, 0.5)
 		readout.Text = `{math.round(value * 100)}%`
 	end
-	local function set(x)
-		local alpha = math.clamp((x - track.AbsolutePosition.X) / track.AbsoluteSize.X, 0, 1)
-		player:SetAttribute(attribute, math.round((low + (high - low) * alpha) * 20) / 20)
+	local function set(value)
+		player:SetAttribute(attribute, math.clamp(math.round(value * 20) / 20, low, high))
+		saveSoon(attribute)
 	end
+	sliders[hit] = function(step) set((player:GetAttribute(attribute) or 1) + step) end
 	hit.InputBegan:Connect(function(input)
 		if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
-			dragging = set
-			set(input.Position.X)
+			dragging = function(x) set(low + (high - low) * math.clamp((x - track.AbsolutePosition.X) / track.AbsoluteSize.X, 0, 1)) end
+			dragging(input.Position.X)
 		end
 	end)
 	player:GetAttributeChangedSignal(attribute):Connect(show)
 	show()
 end
-slider(130, "BASE SENSITIVITY", "Sensitivity", 0.2, 3)
-slider(240, "ZOOM SENSITIVITY", "ZoomSensitivity", 0.2, 2)
-slider(350, "FIELD OF VIEW", "FovScale", 0.7, 1.3)
+slider(26, "BASE SENSITIVITY", "Sensitivity", 0.2, 3)
+slider(128, "ZOOM SENSITIVITY", "ZoomSensitivity", 0.2, 2)
+slider(230, "FIELD OF VIEW", "FovScale", 0.7, 1.3)
+slider(332, "SOUND VOLUME", "SoundVolume", 0, 1)
 UserInputService.InputChanged:Connect(function(input)
-	if dragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
-		dragging(input.Position.X)
-	end
+	if dragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then dragging(input.Position.X) end
 end)
 UserInputService.InputEnded:Connect(function(input)
 	if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then dragging = nil end
 end)
-text(settings, "PRESS L IN A ROUND TO FREE YOUR MOUSE", 20, CYAN, { Position = UDim2.fromOffset(0, 470), Size = UDim2.fromOffset(1180, 30) })
-button(settings, 0, 560, 240, 64, "BACK", 30, PINK, function() showSettings(false) end)
+UserInputService.InputBegan:Connect(function(input)
+	if not menu.Enabled then return end
+	if input.KeyCode == Enum.KeyCode.ButtonB and current ~= "home" then open(nil) end
+	local step = sliders[GuiService.SelectedObject]
+	if step and input.KeyCode == Enum.KeyCode.DPadLeft then step(-0.05) elseif step and input.KeyCode == Enum.KeyCode.DPadRight then step(0.05) end
+end)
+firstButton.settings = button(settings, 0, 560, 240, 64, "BACK", 30, PINK, function() open(nil) end)
+local settingsHint = text(settings, "", 18, CYAN, { Position = UDim2.fromOffset(260, 560), Size = UDim2.fromOffset(900, 64), TextWrapped = true })
 
--- loadout: tabs
+---------------------------------------------------------------- loadout
+
 local tabs = {}
 for i, slot in { "Primary", "Secondary", "Equipment" } do
-	tabs[slot] = button(loadout, (i - 1) * 397, 0, 386, 48, slot:upper(), 24, YELLOW, function()
+	tabs[slot] = button(loadout, (i - 1) * 397, 0, 386, 52, slot:upper(), 24, YELLOW, function()
 		editing = slot
 		refresh()
 	end)
 end
-box(loadout, 0, 60, 1180, 3, CYAN)
+firstButton.loadout = tabs.Primary
 
--- loadout: weapon list
-local list = {}
-for index, weapon in Weapons do
-	list[index] = button(loadout, 0, 86 + (index - 1) * 58, 240, 48, weapon.Name:upper(), 20, CYAN, function()
-		Match.Menu:FireServer("Loadout", editing, index)
-	end)
-end
-
-local gearList = {}
-for index, gear in Gear do
-	gearList[index] = button(loadout, 0, 86 + (index - 1) * 58, 240, 48, gear.Name:upper(), 18, CYAN, function()
-		Match.Menu:FireServer("Equipment", index)
-	end)
-end
-
--- hexagon stage behind the gun
-local stage = box(loadout, 260, 80, 640, 440, BG, 1)
-local center = Vector2.new(320, 225)
-for ring, radius in { 215, 180 } do
-	local points = {}
-	for i = 0, 5 do
-		local angle = math.rad(60 * i)
-		points[i] = center + Vector2.new(math.cos(angle) * radius * 1.3, math.sin(angle) * radius)
+local function choices(items, onPick)
+	local list = {}
+	for index, item in items do
+		list[index] = button(loadout, 0, 80 + (index - 1) * 76, 250, 64, item.Name:upper(), 20, CYAN, function() onPick(index) end)
 	end
-	for i = 0, 5 do
-		line(stage, points[i], points[(i + 1) % 6], if ring == 1 then PINK else CYAN, if ring == 1 then 3 else 1, if ring == 1 then 0.25 else 0.7)
-	end
+	return list
 end
-local nameLabel = text(stage, "", 40, WHITE, { Size = UDim2.fromOffset(640, 60), ZIndex = 3 })
-make("UIStroke", { Color = CYAN, Thickness = 1.5 }, nameLabel)
-local view = make("ViewportFrame", { Position = UDim2.fromOffset(20, 60), Size = UDim2.fromOffset(600, 370), BackgroundTransparency = 1, Ambient = Color3.fromRGB(170, 165, 200), LightColor = Color3.fromRGB(255, 255, 255), LightDirection = Vector3.new(-1, -1, -0.5) }, stage)
-local camera = make("Camera", { FieldOfView = 30 }, view)
-view.CurrentCamera = camera
+local guns = choices(Weapons, function(index) Match.Menu:FireServer("Loadout", editing, index) end)
+local gadgets = choices(Gear, function(index) Match.Menu:FireServer("Equipment", index) end)
 
--- stats
+local nameLabel = Neon.text(loadout, "", 42, WHITE, { Position = UDim2.fromOffset(270, 76), Size = UDim2.fromOffset(630, 56) })
+make("UIStroke", { Color = PINK, Thickness = 2.5 }, nameLabel)
+
 local STATS = {
 	{ "DAMAGE", function(w) return w.Damage * w.Pellets end },
 	{ "FIRE RATE", function(w) return 1 / w.FireInterval end },
@@ -237,202 +240,148 @@ local STATS = {
 	{ "ACCURACY", function(w) return 1 / (w.Spread + 0.5) end },
 	{ "ZOOM", function(w) return 70 - (w.Zoom or 52) end },
 }
-local statPanel = box(loadout, 920, 100, 260, 416, PANEL, 0.25)
-neon(statPanel, PINK)
+local side = card(loadout, 920, 80, 260, 444, PINK)
+local statPanel = make("Frame", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1 }, side)
 local bars = {}
 for i, stat in STATS do
-	local y = 14 + (i - 1) * 56
-	text(statPanel, stat[1], 18, WHITE, { Position = UDim2.fromOffset(16, y), Size = UDim2.fromOffset(228, 20), TextXAlignment = Enum.TextXAlignment.Right })
-	local track = box(statPanel, 16, y + 26, 228, 12, BG)
-	local fill = box(track, 0, 0, 0, 12, CYAN)
-	fill.AnchorPoint, fill.Position = Vector2.new(1, 0), UDim2.fromScale(1, 0)
-	make("UIGradient", { Color = ColorSequence.new(PINK, CYAN) }, fill)
-	fill.BackgroundColor3 = WHITE
+	local y = 16 + (i - 1) * 60
+	text(statPanel, stat[1], 18, WHITE, { Position = UDim2.fromOffset(16, y), Size = UDim2.fromOffset(228, 22), TextXAlignment = LEFT })
+	local track = box(statPanel, 16, y + 28, 228, 12, BG)
+	local fill = box(track, 0, 0, 0, 12, WHITE)
+	Neon.flow(fill, PINK, CYAN)
 	local best = 0
 	for _, weapon in Weapons do best = math.max(best, stat[2](weapon)) end
 	bars[i] = { fill = fill, value = stat[2], best = best }
 end
-
-local infoPanel = box(loadout, 920, 100, 260, 416, PANEL, 0.25)
-neon(infoPanel, PINK)
+local infoPanel = make("Frame", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1 }, side)
 local function info(y, height, size, color)
-	return text(infoPanel, "", size, color, { Position = UDim2.fromOffset(16, y), Size = UDim2.fromOffset(228, height), TextWrapped = true, TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top })
+	return text(infoPanel, "", size, color, { Position = UDim2.fromOffset(16, y), Size = UDim2.fromOffset(228, height), TextWrapped = true, TextXAlignment = LEFT, TextYAlignment = Enum.TextYAlignment.Top })
 end
-local infoText = info(20, 200, 20, WHITE)
-local infoCooldown = info(240, 30, 22, YELLOW)
-info(300, 90, 18, CYAN).Text = "PRESS E IN A ROUND TO USE IT"
+local infoText, infoCooldown, infoKey = info(20, 230, 20, WHITE), info(262, 50, 22, YELLOW), info(330, 100, 18, CYAN)
 
 button(loadout, 0, 560, 240, 64, "BACK", 30, PINK, function() open(nil) end)
-local status = text(loadout, "", 22, YELLOW, { Position = UDim2.fromOffset(260, 560), Size = UDim2.fromOffset(340, 64) })
-
--- loadout: the two slots
+local status = text(loadout, "", 20, YELLOW, { Position = UDim2.fromOffset(250, 560), Size = UDim2.fromOffset(330, 64), TextWrapped = true })
 local slots = {}
 for i, slot in { "Primary", "Secondary", "Equipment" } do
-	slots[slot] = button(loadout, 620 + (i - 1) * 189, 560, 182, 64, "", 14, YELLOW, function()
+	slots[slot] = button(loadout, 592 + (i - 1) * 198, 560, 192, 64, "", 16, YELLOW, function()
 		editing = slot
 		refresh()
 	end)
+	slots[slot].face.Name = "Slot" .. slot
+	slots[slot].label.TextWrapped = true
 end
 
-local gun, shown, focus, distance
-local function preview(index)
-	if shown == index then return end
-	shown = index
-	if gun then gun:Destroy() end
-	local hand = make("Part", { Size = Vector3.new(1, 2, 1), CFrame = CFrame.new(), Anchored = true }, nil)
-	gun = buildWeapon(index, hand)
-	gun.Parent = view
-	local box3, size = gun:GetBoundingBox()
-	focus, distance = box3.Position, size.Magnitude * 1.55
-end
-
--- gadget icons built from blocks; on screen, up is -Z and across is Y
-local function gadgetModel(index)
-	local model = Instance.new("Model")
-	local color, black, pale = Gear[index].Color, Color3.fromRGB(20, 28, 38), Color3.fromRGB(168, 164, 150)
-	local function add(size, position, tint, glow, roll)
-		make("Part", { Size = size, CFrame = CFrame.new(position) * CFrame.Angles(math.rad(roll or 0), 0, 0), Color = tint, Anchored = true,
-			Material = if glow then Enum.Material.Neon else Enum.Material.SmoothPlastic }, model)
-	end
-	local name = Gear[index].Name
-	if name == "Grenade" then
-		add(Vector3.new(1, 1.3, 1.3), Vector3.zero, black)
-		add(Vector3.new(1.1, 1.4, 0.3), Vector3.zero, color, true)
-		add(Vector3.new(0.6, 0.6, 0.35), Vector3.new(0, 0, -0.8), pale)
-		add(Vector3.new(0.2, 0.9, 0.2), Vector3.new(0, 0.35, -1), pale, false, 20)
-	elseif name == "Damage Boost" then
-		add(Vector3.new(0.7, 0.9, 1.8), Vector3.zero, black)
-		add(Vector3.new(0.8, 0.45, 1.3), Vector3.zero, color, true)
-		add(Vector3.new(0.6, 0.6, 0.35), Vector3.new(0, 0, -1.05), pale)
-		add(Vector3.new(0.6, 0.6, 0.35), Vector3.new(0, 0, 1.05), pale)
-	elseif name == "Shield" then
-		for _, roll in { 0, 60, 120 } do
-			add(Vector3.new(0.3, 2.3, 1.3), Vector3.zero, black, false, roll)
-		end
-		add(Vector3.new(0.5, 1, 1), Vector3.zero, color, true)
-	elseif name == "Light Dash" then
-		for i = -1, 1 do
-			add(Vector3.new(0.4, 0.3, 1.1), Vector3.new(0, i * 0.75, -0.33), color, true, 40)
-			add(Vector3.new(0.4, 0.3, 1.1), Vector3.new(0, i * 0.75, 0.33), color, true, -40)
-		end
-	else
-		add(Vector3.new(0.8, 1.2, 2), Vector3.zero, black)
-		add(Vector3.new(0.9, 0.35, 1.5), Vector3.zero, color, true)
-		for i = -2, 2 do
-			add(Vector3.new(0.95, 1.4, 0.12), Vector3.new(0, 0, i * 0.42), pale)
-		end
-	end
-	return model
-end
-
-local function previewGear(index)
-	local key = "gear" .. index
-	if shown == key then return end
-	shown = key
-	if gun then gun:Destroy() end
-	gun = gadgetModel(index)
-	gun.Parent = view
-	local box3, size = gun:GetBoundingBox()
-	focus, distance = box3.Position, size.Magnitude * 2
-end
+---------------------------------------------------------------- showing the player's choices
 
 function refresh()
 	local chosen = player:GetAttribute(editing) or 1
 	local gearTab = editing == "Equipment"
-	if gearTab then previewGear(chosen) else preview(chosen) end
-	nameLabel.Text = if gearTab then Gear[chosen].Name:upper() else Weapons[chosen].Name:upper()
-	statPanel.Visible, infoPanel.Visible = not gearTab, gearTab
-	for index, item in list do
-		item.face.Visible = not gearTab
-		highlight(item, index == chosen)
+	local onLoadout = current == "loadout"
+	if gearTab then Stage.show("gear", chosen) else Stage.show("gun", chosen) end
+	local name = if gearTab then Gear[chosen].Name:upper() else Weapons[chosen].Name:upper()
+	if nameLabel.Text ~= name then
+		nameLabel.Text = name
+		if onLoadout then Neon.pop(nameLabel, 1.25) end
 	end
-	for index, item in gearList do
+	statPanel.Visible, infoPanel.Visible = not gearTab, gearTab
+	for index, item in guns do
+		item.face.Visible = not gearTab
+		item.set(index == chosen)
+	end
+	for index, item in gadgets do
 		item.face.Visible = gearTab
-		highlight(item, index == chosen)
+		item.set(index == chosen)
 	end
 	if gearTab then
 		infoText.Text = Gear[chosen].Description
 		infoCooldown.Text = `COOLDOWN {Gear[chosen].Cooldown}s`
+	else
+		for _, bar in bars do Neon.tween(bar.fill, 0.5, { Size = UDim2.fromScale(bar.value(Weapons[chosen]) / bar.best, 1) }) end
 	end
-	for slot, item in tabs do highlight(item, slot == editing) end
+	for slot, item in tabs do item.set(slot == editing) end
 	for i, slot in { "Primary", "Secondary", "Equipment" } do
-		local name = if slot == "Equipment" then Gear[player:GetAttribute(slot) or 1].Name:upper() else Weapons[player:GetAttribute(slot) or i].Name:upper()
-		slots[slot].label.Text = if slot == "Equipment" then `E  {name}` else `{i}  {name}`
-		summary[slot].label.Text = name
-		highlight(slots[slot], slot == editing)
+		local index = player:GetAttribute(slot) or (if slot == "Secondary" then 2 else 1)
+		local label = if slot == "Equipment" then Gear[index].Name:upper() else Weapons[index].Name:upper()
+		slots[slot].label.Text = label
+		slots[slot].set(slot == editing)
+		summary[slot].label.Text = label
 	end
-	for _, bar in bars do
-		if gearTab then break end
-		bar.fill.Size = UDim2.new(bar.value(Weapons[chosen]) / bar.best, 0, 1, 0)
-	end
-	local isReady = player:GetAttribute("Ready")
+	local isReady = player:GetAttribute("Ready") == true
 	ready.label.Text = if isReady then "READY!" else "DEPLOY"
+	ready.set(isReady)
 	readiness.Text = if isReady then "WAITING TO DEPLOY" else "NOT READY"
-	highlight(ready, isReady == true)
+	local now, xp = player:GetAttribute("Level") or 1, player:GetAttribute("TotalXP") or 0
+	local from, to = Progress.needed(now), Progress.needed(now + 1)
+	level.Text = `LEVEL {now}`
+	xpText.Text = `{xp - from} / {to - from} XP`
+	Neon.tween(xpFill, 0.6, { Size = UDim2.fromScale(math.clamp((xp - from) / (to - from), 0, 1), 1) })
 end
-for _, name in { "Primary", "Secondary", "Equipment", "Ready" } do
-	player:GetAttributeChangedSignal(name):Connect(refresh)
-end
+for _, name in { "Primary", "Secondary", "Equipment", "Ready", "TotalXP", "Level" } do player:GetAttributeChangedSignal(name):Connect(refresh) end
 refresh()
 
--- in-round banner
-local hud = make("ScreenGui", { Name = "MatchHud", ResetOnSpawn = false, DisplayOrder = 4 }, playerGui)
-local banner = box(hud, 0, 0, 360, 64, BG, 0.15)
-banner.AnchorPoint, banner.Position = Vector2.new(0.5, 0), UDim2.new(0.5, 0, 0, 8)
-neon(banner, CYAN)
-local modeText = text(banner, "", 20, WHITE, { Size = UDim2.fromScale(1, 0.5) })
-local scoreText = text(banner, "", 22, YELLOW, { Position = UDim2.fromScale(0, 0.48), Size = UDim2.fromScale(1, 0.5), RichText = true })
+Device.watch(function()
+	local mode = Device.mode()
+	infoKey.Text = if mode == "Touch" then "TAP GEAR IN A ROUND TO USE IT" elseif mode == "Gamepad" then "PRESS L1 IN A ROUND TO USE IT" else "PRESS E IN A ROUND TO USE IT"
+	settingsHint.Text = if mode == "Keyboard" then "L FREES YOUR MOUSE IN A ROUND.  HOLD TAB FOR SCORES." elseif mode == "Gamepad" then "HOLD D-PAD UP FOR SCORES.  D-PAD LEFT AND RIGHT MOVE A SLIDER." else ""
+	focusScreen()
+end)
 
-local wasMenu = false
-RunService:BindToRenderStep("MainMenu", Enum.RenderPriority.Camera.Value + 3, function()
-	local phase = Match:GetAttribute("Phase")
-	local inMatch = player:GetAttribute("InMatch") == true
-	local showMenu = not inMatch
-	local worldCamera = workspace.CurrentCamera
-	menu.Enabled = showMenu
-	local rifleHud = playerGui:FindFirstChild("RifleHud")
-	if rifleHud then rifleHud.Enabled = not showMenu end
-	scale.Scale = math.min(worldCamera.ViewportSize.X / 1220, worldCamera.ViewportSize.Y / 720)
+-- Phones shrink the whole menu, so small labels are made bigger to stay readable.
+local MIN_PIXELS = 11
+local function fit()
+	local area = safe.AbsoluteSize
+	if area.X < 2 or area.Y < 2 then return end
+	scale.Scale = math.min(area.X / 1220, area.Y / 676)
+	for label, size in smallText do label.TextSize = math.max(size, math.ceil(MIN_PIXELS / scale.Scale)) end
+end
+safe:GetPropertyChangedSignal("AbsoluteSize"):Connect(fit)
+fit()
 
-	local seconds = Match:GetAttribute("TimeLeft")
-	local clock = string.format("%d:%02d", seconds // 60, seconds % 60)
-	message.Text = if phase == "Playing" then "ROUND IN PROGRESS" else string.upper(Match:GetAttribute("Message"))
-	timer.Text = if seconds > 0 then clock else ""
-	status.Text = `{message.Text}  {timer.Text}`
+---------------------------------------------------------------- every frame
 
-	banner.Visible = inMatch
-	if inMatch then
-		modeText.Text = if phase == "Results" then Match:GetAttribute("Message") else `{Match:GetAttribute("Mode")}   {clock}`
-		if player:GetAttribute("Team") then
-			scoreText.Text = `<font color="#ff505a">RED {Match:GetAttribute("RedScore")}</font>   -   <font color="#4696ff">{Match:GetAttribute("BlueScore")} BLUE</font>`
+-- where the 3D showcase goes on each screen: centre x, centre y and width, in canvas pixels
+local SHOWCASE = { home = { 590, 470, 330 }, loadout = { 585, 292, 490 } }
+
+local wasMenu
+RunService:BindToRenderStep("MainMenu", Enum.RenderPriority.Camera.Value + 3, function(dt)
+	local showMenu = player:GetAttribute("InMatch") ~= true
+	local camera = workspace.CurrentCamera
+	if showMenu ~= wasMenu then
+		menu.Enabled = showMenu
+		if showMenu then
+			editing = "Primary"
+			refresh()
+			goTo("home")
 		else
-			local top = 0
-			for _, other in Players:GetPlayers() do top = math.max(top, other:GetAttribute("Kills") or 0) end
-			local bots = workspace:FindFirstChild("Bots")
-			if bots then
-				for _, bot in bots:GetChildren() do top = math.max(top, bot:GetAttribute("Kills") or 0) end
-			end
-			scoreText.Text = `You {player:GetAttribute("Kills") or 0}   -   Leader {top}`
+			if GuiService.SelectedObject and GuiService.SelectedObject:IsDescendantOf(menu) then GuiService.SelectedObject = nil end
+			dragging = nil
+			Stage.hide()
+			Plates.hide()
+			camera.CameraType = Enum.CameraType.Custom
 		end
+		wasMenu = showMenu
+	end
+	if not showMenu then
+		local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+		if humanoid and camera.CameraSubject ~= humanoid then camera.CameraSubject = humanoid end
+		return
 	end
 
-	if showMenu and wasMenu == false then open(nil) end
-	if showMenu then
-		-- slowly turn the gun, swinging around its side profile
-		local swing = math.sin(os.clock() * 0.6) * 0.75
-		local direction = Vector3.new(math.cos(swing), 0.18, math.sin(swing)).Unit
-		-- the preview gun is built pointing down, so its "up" is -Z
-		camera.CFrame = CFrame.lookAt(focus + Vector3.new(direction.X, direction.Z, -direction.Y) * distance, focus, Vector3.new(0, 0, -1))
-		for i, gridLine in gridLines do
-			local depth = ((i + os.clock() * 0.5) % 8) / 8
-			gridLine.Position = UDim2.fromScale(0, depth * depth)
-		end
-		UserInputService.MouseBehavior = Enum.MouseBehavior.Default
-		UserInputService.MouseIconEnabled = true
-	elseif wasMenu then
-		local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
-		worldCamera.CameraType = Enum.CameraType.Custom
-		if humanoid then worldCamera.CameraSubject = humanoid end
+	local seconds = Match:GetAttribute("TimeLeft") or 0
+	local clock = if seconds > 0 then string.format("%d:%02d", seconds // 60, seconds % 60) else ""
+	local say = if Match:GetAttribute("Phase") == "Playing" then (if player:GetAttribute("Ready") then "ROUND FULL OR ENDING" else "DEPLOY TO JOIN") else string.upper(Match:GetAttribute("Message") or "")
+	if message.Text ~= say then message.Text = say end
+	if timer.Text ~= clock then
+		timer.Text = clock
+		if clock ~= "" and Match:GetAttribute("Phase") == "Lobby" then Neon.pop(timer, 1.3) end
 	end
-	wasMenu = showMenu
+	status.Text = `{say}  {clock}`
+
+	local still = Neon.still()
+	local place = SHOWCASE[current]
+	local showcase = place and { (place[1] - 590) * scale.Scale, (place[2] - 320) * scale.Scale, place[3] * scale.Scale }
+	Stage.update(camera, current, showcase, dt, still)
+	Plates.update(menu, safe, camera, scale.Scale, dt, still)
+	UserInputService.MouseBehavior = Enum.MouseBehavior.Default
+	UserInputService.MouseIconEnabled = Device.mode() ~= "Gamepad"
 end)

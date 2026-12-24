@@ -7360,8 +7360,40 @@
    "name": "Archive"
   },
   {
-   "class": "BindableEvent",
-   "name": "Eliminated"
+   "children": [
+    {
+     "children": [
+      {
+       "class": "ModuleScript",
+       "name": "CombatRules_Test"
+      },
+      {
+       "class": "ModuleScript",
+       "name": "Hitboxes_Test"
+      },
+      {
+       "class": "ModuleScript",
+       "name": "Damage_Test"
+      },
+      {
+       "class": "ModuleScript",
+       "name": "MatchRules_Test"
+      },
+      {
+       "class": "ModuleScript",
+       "name": "PlayerData_Test"
+      }
+     ],
+     "class": "Folder",
+     "name": "Cases"
+    },
+    {
+     "class": "ModuleScript",
+     "name": "RunUnitTest"
+    }
+   ],
+   "class": "Folder",
+   "name": "UnitTest"
   }
  ],
  "class": "ServerStorage",

@@ -1,0 +1,105 @@
+--!strict
+-- Every sound in the game. These files ship with Roblox, so there is nothing to upload or license.
+-- To use your own sound, replace a File with "rbxassetid://<your audio ID>".
+local Players = game:GetService("Players")
+local SoundService = game:GetService("SoundService")
+local player = Players.LocalPlayer
+
+local BUNDLED = "rbxasset://sounds/"
+local SOUNDS: { [string]: { File: string, Speed: number, Volume: number, Voices: number? } } = {
+	Cannon = { File = BUNDLED .. "paintball.wav", Speed = 1.15, Volume = 0.5 },
+	Pistol = { File = BUNDLED .. "snap.mp3", Speed = 0.8, Volume = 0.7 },
+	Shotgun = { File = BUNDLED .. "Shoulder fired rocket.wav", Speed = 1.5, Volume = 0.6 },
+	Sniper = { File = BUNDLED .. "Launching rocket.wav", Speed = 1.7, Volume = 0.7 },
+	SMG = { File = BUNDLED .. "paintball.wav", Speed = 1.6, Volume = 0.35 },
+	["Dual Pistols"] = { File = BUNDLED .. "snap.mp3", Speed = 1.15, Volume = 0.5 },
+	Reload = { File = BUNDLED .. "switch3.wav", Speed = 0.9, Volume = 0.6 },
+	Swap = { File = BUNDLED .. "switch.wav", Speed = 1.2, Volume = 0.5 },
+	Explosion = { File = BUNDLED .. "impact_explosion_03.mp3", Speed = 1, Volume = 1 },
+	Gadget = { File = BUNDLED .. "short spring sound.wav", Speed = 1.2, Volume = 0.5 },
+	Hit = { File = BUNDLED .. "clickfast.wav", Speed = 1.6, Volume = 0.6 },
+	Headshot = { File = BUNDLED .. "electronicpingshort.wav", Speed = 1.8, Volume = 0.5 },
+	Kill = { File = BUNDLED .. "electronicpingshort.wav", Speed = 1.1, Volume = 0.7 },
+	Hurt = { File = BUNDLED .. "collide.wav", Speed = 1.3, Volume = 0.5 },
+	Click = { File = BUNDLED .. "clickfast.wav", Speed = 1, Volume = 0.4 },
+	Countdown = { File = BUNDLED .. "button.wav", Speed = 1, Volume = 0.4 },
+	Win = { File = BUNDLED .. "victory.wav", Speed = 1, Volume = 0.6 },
+	Lose = { File = BUNDLED .. "bass.wav", Speed = 0.8, Volume = 0.6 },
+}
+local HEARING = 160 -- studs
+
+local Sfx = {}
+type Voice = { player: AudioPlayer, place: Attachment? }
+local voices: { [string]: { list: { Voice }, next: number } } = {}
+
+local output = SoundService:FindFirstChildOfClass("AudioDeviceOutput")
+if not output then
+	output = Instance.new("AudioDeviceOutput")
+	output.Parent = SoundService
+end
+
+local function wire(from: Instance, to: Instance)
+	local link = Instance.new("Wire")
+	link.SourceInstance, link.TargetInstance = from, to
+	link.Parent = from
+end
+
+-- the listener follows the camera, which Roblox can replace
+local function listen()
+	local camera = workspace.CurrentCamera
+	if not camera or camera:FindFirstChildOfClass("AudioListener") then return end
+	local listener = Instance.new("AudioListener")
+	listener.Parent = camera
+	wire(listener, output :: Instance)
+end
+listen()
+workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(listen)
+
+local function voice(name: string, inWorld: boolean): Voice
+	local key = name .. (if inWorld then "3D" else "2D")
+	local set = voices[key]
+	if not set then
+		set = { list = {}, next = 0 }
+		voices[key] = set
+	end
+	-- a few of each, reused in turn, so fast guns cannot pile up instances
+	set.next = set.next % 6 + 1
+	local found = set.list[set.next]
+	if found then return found end
+	local source = Instance.new("AudioPlayer")
+	source.Asset = SOUNDS[name].File
+	local place: Attachment? = nil
+	if inWorld then
+		local attachment = Instance.new("Attachment")
+		local emitter = Instance.new("AudioEmitter")
+		emitter:SetDistanceAttenuation({ [0] = 1, [25] = 0.8, [80] = 0.25, [HEARING] = 0 })
+		emitter.Parent = attachment
+		source.Parent = attachment
+		wire(source, emitter)
+		attachment.Parent = workspace.Terrain
+		place = attachment
+	else
+		source.Parent = SoundService
+		wire(source, output :: Instance)
+	end
+	local new: Voice = { player = source, place = place }
+	set.list[set.next] = new
+	return new
+end
+
+-- Give a position for a sound in the world, or leave it out for a sound only this player hears.
+function Sfx.play(name: string, position: Vector3?)
+	local sound = SOUNDS[name]
+	local volume = (player:GetAttribute("SoundVolume") or 1) :: number
+	if not sound or volume <= 0 then return end
+	local camera = workspace.CurrentCamera
+	if position and camera and (camera.CFrame.Position - position).Magnitude > HEARING then return end
+	local using = voice(name, position ~= nil)
+	if position and using.place then using.place.WorldPosition = position end
+	using.player.Volume = sound.Volume * volume
+	using.player.PlaybackSpeed = sound.Speed * (0.97 + math.random() * 0.06)
+	using.player.TimePosition = 0
+	using.player:Play()
+end
+
+return Sfx
