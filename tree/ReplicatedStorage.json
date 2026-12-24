@@ -137,6 +137,3047 @@
   {
    "class": "ModuleScript",
    "name": "Progress"
+  },
+  {
+   "children": [
+    {
+     "children": [
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "0, 21.170000076293945, -2.1500000953674316"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Neon",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "-0.0000012425850854924647, 1.8560388088226318, -0.019239306449890137"
+        },
+        "AssemblyMass": 11.90565013885498,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "-0.0000012425850854924647, 1.8560388088226318, -0.019239306449890137"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsCFrame": {
+         "type": "CFrame",
+         "value": "0, 9.53674316e-07, -5.96046448e-08, 1, 0, 0, 0, 1, 0, 0, 0, 1"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "128, 31.96000099182129, 0.700011134147644"
+        },
+        "Mass": 11.90565013885498,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://77573585618313}"
+        },
+        "MeshId": "rbxassetid://77573585618313",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "128, 31.96000099182129, 0.700011134147644"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "128, 31.96000099182129, 0.700011134147644"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "128, 31.96000099182129, 0.700011134147644"
+        }
+       }
+      },
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "0, 21.549999237060547, 0"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Metal",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "1.0790625282197652e-08, 2.456425666809082, 0.005727765616029501"
+        },
+        "AssemblyMass": 1956.2347412109375,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "1.0790625282197652e-08, 2.456425666809082, 0.005727765616029501"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsCFrame": {
+         "type": "CFrame",
+         "value": "0, -1.90734863e-06, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "132, 33.29999923706055, 4.600010871887207"
+        },
+        "Mass": 1956.2347412109375,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://132198852115272}"
+        },
+        "MeshId": "rbxassetid://132198852115272",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "132, 33.29999542236328, 4.600011348724365"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "132, 33.29999542236328, 4.600011348724365"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "132, 33.29999542236328, 4.600011348724365"
+        }
+       }
+      },
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "-0, 24, -0.02500000037252903"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Dark",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "5.125133650807356e-09, 7.93990421295166, 0.012423682026565075"
+        },
+        "AssemblyMass": 5081.66943359375,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "5.125133650807356e-09, 7.93990421295166, 0.012423682026565075"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsCFrame": {
+         "type": "CFrame",
+         "value": "0, 0, -7.15255737e-07, 1, 0, 0, 0, 1, 0, 0, 0, 1"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "132, 48, 4.05000638961792"
+        },
+        "Mass": 5081.66943359375,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://80246820767834}"
+        },
+        "MeshId": "rbxassetid://80246820767834",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "132, 48, 4.050010681152344"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "132, 48, 4.050010681152344"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "132, 48, 4.050010681152344"
+        }
+       }
+      }
+     ],
+     "class": "Folder",
+     "name": "Window"
+    },
+    {
+     "children": [
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "0, 1.5, 0"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Metal",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "1.0100853496447428e-14, 6.052892587149472e-08, -4.667719051445855e-16"
+        },
+        "AssemblyMass": 59.7462043762207,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "1.0100853496447428e-14, 6.052892587149472e-08, -4.667719051445855e-16"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "90, 3.5, 3.1000077724456787"
+        },
+        "Mass": 59.7462043762207,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://138741410782310}"
+        },
+        "MeshId": "rbxassetid://138741410782310",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "90, 3.5, 3.1000077724456787"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "90, 3.5, 3.1000077724456787"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "90, 3.5, 3.1000077724456787"
+        }
+       }
+      },
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "0, 0.7369999885559082, 0"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Dark",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "2.860794268144673e-08, -1.1946427822113037, 0.005409587640315294"
+        },
+        "AssemblyMass": 54.16825485229492,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "2.860794268144673e-08, -1.1946427822113037, 0.005409587640315294"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "90.14662170410156, 4.673312187194824, 3.0000057220458984"
+        },
+        "Mass": 54.16825485229492,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://103603620712693}"
+        },
+        "MeshId": "rbxassetid://103603620712693",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "90.14662170410156, 4.673312187194824, 3.0000057220458984"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "90.14662170410156, 4.673312187194824, 3.0000057220458984"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "90.14662170410156, 4.673312187194824, 3.0000057220458984"
+        }
+       }
+      },
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "0, -1.659999966621399, 0"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Neon",
+       "properties": {
+        "Anchored": true,
+        "AssemblyMass": 2.3940014839172363,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "63, 0.15000009536743164, 1.9000054597854614"
+        },
+        "Mass": 2.3940014839172363,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://134314815047607}"
+        },
+        "MeshId": "rbxassetid://134314815047607",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "63, 0.15000009536743164, 1.9000054597854614"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "63, 0.15000009536743164, 1.9000054597854614"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "63, 0.15000009536743164, 1.9000054597854614"
+        }
+       }
+      }
+     ],
+     "class": "Folder",
+     "name": "Truss"
+    },
+    {
+     "children": [
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "0, 0.6650000214576721, 0"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Neon",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "-1.4736375675283853e-08, 0.032663777470588684, -2.763071327294142e-09"
+        },
+        "AssemblyMass": 0.8969619274139404,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "-1.4736375675283853e-08, 0.032663777470588684, -2.763071327294142e-09"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "13.399999618530273, 0.7900000810623169, 12.5"
+        },
+        "Mass": 0.8969619274139404,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://128216719175457}"
+        },
+        "MeshId": "rbxassetid://128216719175457",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "13.399999618530273, 0.7900000810623169, 12.5"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "13.399999618530273, 0.7900000810623169, 12.5"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "13.399999618530273, 0.7900000810623169, 12.5"
+        }
+       }
+      },
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "0, 0.5770000219345093, 0"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Metal",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "-6.825199960758255e-09, 0.11898057162761688, -9.296896030797086e-10"
+        },
+        "AssemblyMass": 40.51637268066406,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "-6.825199960758255e-09, 0.11898057162761688, -9.296896030797086e-10"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsCFrame": {
+         "type": "CFrame",
+         "value": "0, -2.98023224e-08, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "13.19999885559082, 1.1549999713897705, 13.19999885559082"
+        },
+        "Mass": 40.51637268066406,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://82889064655064}"
+        },
+        "MeshId": "rbxassetid://82889064655064",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "13.199999809265137, 1.1549999713897705, 13.199999809265137"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "13.199999809265137, 1.1549999713897705, 13.199999809265137"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "13.199999809265137, 1.1549999713897705, 13.199999809265137"
+        }
+       }
+      },
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "0, 0.550000011920929, 0"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Dark",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "6.574950316251657e-17, -0.21968074142932892, -5.0769000880107674e-17"
+        },
+        "AssemblyMass": 51.79106521606445,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "6.574950316251657e-17, -0.21968074142932892, -5.0769000880107674e-17"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsCFrame": {
+         "type": "CFrame",
+         "value": "0, 0, -8.05854797e-05, 1, 0, 0, 0, 1, 0, 0, 0, 1"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "13.19999885559082, 1.0999999046325684, 13.199837684631348"
+        },
+        "Mass": 51.79106521606445,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://96116991991789}"
+        },
+        "MeshId": "rbxassetid://96116991991789",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "13.199999809265137, 1.0999999046325684, 13.199999809265137"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "13.199999809265137, 1.0999999046325684, 13.199999809265137"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "13.199999809265137, 1.0999999046325684, 13.199999809265137"
+        }
+       }
+      }
+     ],
+     "class": "Folder",
+     "name": "Platform"
+    },
+    {
+     "children": [
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "-0, 0, -0.029999999329447746"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Metal",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "-4.267770137289517e-08, -1.8047158434342236e-08, 0.07932690531015396"
+        },
+        "AssemblyMass": 41.58169174194336,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "-4.267770137289517e-08, -1.8047158434342236e-08, 0.07932690531015396"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsCFrame": {
+         "type": "CFrame",
+         "value": "0, 0, -1.49011612e-08, 1, 0, 0, 0, 1, 0, 0, 0, 1"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "30, 4, 0.660002589225769"
+        },
+        "Mass": 41.58169174194336,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://98153112116975}"
+        },
+        "MeshId": "rbxassetid://98153112116975",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "30, 4, 0.660002589225769"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "30, 4, 0.660002589225769"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "30, 4, 0.660002589225769"
+        }
+       }
+      },
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "0, 0, 0"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Neon",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "1.8470691615402892e-16, 6.295224551020009e-18, -4.493237229172227e-18"
+        },
+        "AssemblyMass": 25.053504943847656,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "1.8470691615402892e-16, 6.295224551020009e-18, -4.493237229172227e-18"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "30, 4, 0.3000026345252991"
+        },
+        "Mass": 25.053504943847656,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://92102600408123}"
+        },
+        "MeshId": "rbxassetid://92102600408123",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "30, 4, 0.3000026345252991"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "30, 4, 0.3000026345252991"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "30, 4, 0.3000026345252991"
+        }
+       }
+      }
+     ],
+     "class": "Folder",
+     "name": "PlateA75"
+    },
+    {
+     "children": [
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "0, 0, 0"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Neon",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "-9.418560357681531e-17, 3.2438802789819617e-19, 8.722639411706378e-18"
+        },
+        "AssemblyMass": 14.973504066467285,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "-9.418560357681531e-17, 3.2438802789819617e-19, 8.722639411706378e-18"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsCFrame": {
+         "type": "CFrame",
+         "value": "0.000220298767, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "17.99955940246582, 4, 0.3000016212463379"
+        },
+        "Mass": 14.973504066467285,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://113694431904494}"
+        },
+        "MeshId": "rbxassetid://113694431904494",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "18, 4, 0.3000015914440155"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "18, 4, 0.3000015914440155"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "18, 4, 0.3000015914440155"
+        }
+       }
+      },
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "-0, 0, -0.029999999329447746"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Metal",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "-2.331227832996774e-08, 1.0744629186376642e-08, 0.07819486409425735"
+        },
+        "AssemblyMass": 24.94708251953125,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "-2.331227832996774e-08, 1.0744629186376642e-08, 0.07819486409425735"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "17.999780654907227, 4, 0.6600015163421631"
+        },
+        "Mass": 24.94708251953125,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://98025036913501}"
+        },
+        "MeshId": "rbxassetid://98025036913501",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "18, 4, 0.6600015163421631"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "18, 4, 0.6600015163421631"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "18, 4, 0.6600015163421631"
+        }
+       }
+      }
+     ],
+     "class": "Folder",
+     "name": "PlateA45"
+    },
+    {
+     "children": [
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "0, 0, 0"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Neon",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "4.013643782996331e-17, -1.7834061983118805e-17, 9.029531483974524e-19"
+        },
+        "AssemblyMass": 10.605504035949707,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "4.013643782996331e-17, -1.7834061983118805e-17, 9.029531483974524e-19"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "12.799999237060547, 4, 0.29994240403175354"
+        },
+        "Mass": 10.605504035949707,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://74793137424382}"
+        },
+        "MeshId": "rbxassetid://74793137424382",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "12.800000190734863, 4, 0.3000011444091797"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "12.800000190734863, 4, 0.3000011444091797"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "12.800000190734863, 4, 0.3000011444091797"
+        }
+       }
+      },
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "-0, 0, -0.029999999329447746"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Metal",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "3.465985543016359e-08, 6.4948619815652364e-09, 0.07704496383666992"
+        },
+        "AssemblyMass": 17.738750457763672,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "3.465985543016359e-08, 6.4948619815652364e-09, 0.07704496383666992"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "12.80000114440918, 4, 0.6600011587142944"
+        },
+        "Mass": 17.738750457763672,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://110605461715358}"
+        },
+        "MeshId": "rbxassetid://110605461715358",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "12.800000190734863, 4, 0.6600010991096497"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "12.800000190734863, 4, 0.6600010991096497"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "12.800000190734863, 4, 0.6600010991096497"
+        }
+       }
+      }
+     ],
+     "class": "Folder",
+     "name": "PlateA32"
+    },
+    {
+     "children": [
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "0, 0, 0"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Neon",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "6.523248880989133e-17, -1.4133963989160904e-17, 3.577845662506238e-18"
+        },
+        "AssemblyMass": 6.690334796905518,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "6.523248880989133e-17, -1.4133963989160904e-17, 3.577845662506238e-18"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "8, 4, 0.30000069737434387"
+        },
+        "Mass": 6.690334796905518,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://83395158014856}"
+        },
+        "MeshId": "rbxassetid://83395158014856",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "8, 4, 0.30000069737434387"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "8, 4, 0.30000069737434387"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "8, 4, 0.30000069737434387"
+        }
+       }
+      },
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "-0, 0, -0.029999999329447746"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Metal",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "1.3282730471075865e-08, -1.1186297221854602e-08, 0.07827197760343552"
+        },
+        "AssemblyMass": 11.15080738067627,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "1.3282730471075865e-08, -1.1186297221854602e-08, 0.07827197760343552"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "8, 4, 0.6600006818771362"
+        },
+        "Mass": 11.15080738067627,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://96408349307848}"
+        },
+        "MeshId": "rbxassetid://96408349307848",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "8, 4, 0.6600006818771362"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "8, 4, 0.6600006818771362"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "8, 4, 0.6600006818771362"
+        }
+       }
+      }
+     ],
+     "class": "Folder",
+     "name": "PlateA20"
+    },
+    {
+     "children": [
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "0, 0, 0.699999988079071"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Metal",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "-2.6167414901578923e-08, 6.635990867920327e-09, 0.020324431359767914"
+        },
+        "AssemblyMass": 12.344878196716309,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "-2.6167414901578923e-08, 6.635990867920327e-09, 0.020324431359767914"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsCFrame": {
+         "type": "CFrame",
+         "value": "0, 0, 2.98023224e-08, 1, 0, 0, 0, 1, 0, 0, 0, 1"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "5, 5, 1.4000003337860107"
+        },
+        "Mass": 12.344878196716309,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://136946293079099}"
+        },
+        "MeshId": "rbxassetid://136946293079099",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "5, 5, 1.4000003337860107"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "5, 5, 1.4000003337860107"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "5, 5, 1.4000003337860107"
+        }
+       }
+      },
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "0, 0, 1.25"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Neon",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "4.0177461357870925e-08, 7.671100199502234e-09, -4.468180936356703e-09"
+        },
+        "AssemblyMass": 8.905555725097656,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "4.0177461357870925e-08, 7.671100199502234e-09, -4.468180936356703e-09"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "5.6666669845581055, 5.6666669845581055, 0.5000004768371582"
+        },
+        "Mass": 8.905555725097656,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://131285590944072}"
+        },
+        "MeshId": "rbxassetid://131285590944072",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "5.6666669845581055, 5.6666669845581055, 0.5000004768371582"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "5.6666669845581055, 5.6666669845581055, 0.5000004768371582"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "5.6666669845581055, 5.6666669845581055, 0.5000004768371582"
+        }
+       }
+      }
+     ],
+     "class": "Folder",
+     "name": "LetterS"
+    },
+    {
+     "children": [
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "-0, 0, -0.029999999329447746"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Metal",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "-1.362948953698151e-08, 4.921845597749552e-09, 0.07421150803565979"
+        },
+        "AssemblyMass": 5.6392130851745605,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "-1.362948953698151e-08, 4.921845597749552e-09, 0.07421150803565979"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "4, 4, 0.6600003242492676"
+        },
+        "Mass": 5.6392130851745605,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://136970258962710}"
+        },
+        "MeshId": "rbxassetid://136970258962710",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "4, 4, 0.6600003242492676"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "4, 4, 0.6600003242492676"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "4, 4, 0.6600003242492676"
+        }
+       }
+      },
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "0, 0, 0"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Neon",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "2.6656944104538034e-17, -1.941940160355221e-17, -5.8483894423346824e-18"
+        },
+        "AssemblyMass": 3.3365607261657715,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "2.6656944104538034e-17, -1.941940160355221e-17, -5.8483894423346824e-18"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "4, 4, 0.29994165897369385"
+        },
+        "Mass": 3.3365607261657715,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://133142746672484}"
+        },
+        "MeshId": "rbxassetid://133142746672484",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "4, 4, 0.3000003695487976"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "4, 4, 0.3000003695487976"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "4, 4, 0.3000003695487976"
+        }
+       }
+      }
+     ],
+     "class": "Folder",
+     "name": "PlateA10"
+    },
+    {
+     "children": [
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "-0.10000000149011612, 0.7250000238418579, 0"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Metal",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "0.37324094772338867, -0.09316041320562363, 0.008062989450991154"
+        },
+        "AssemblyMass": 12.196013450622559,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "0.37324094772338867, -0.09316041320562363, 0.008062989450991154"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsCFrame": {
+         "type": "CFrame",
+         "value": "0, -5.96046448e-08, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "6.199999809265137, 1.5500000715255737, 3.1000001430511475"
+        },
+        "Mass": 12.196013450622559,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://97940826485372}"
+        },
+        "MeshId": "rbxassetid://97940826485372",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "6.199999809265137, 1.5499999523162842, 3.1000001430511475"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "6.199999809265137, 1.5499999523162842, 3.1000001430511475"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "6.199999809265137, 1.5499999523162842, 3.1000001430511475"
+        }
+       }
+      },
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "0.05000000074505806, 0.4749999940395355, 0"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Neon",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "0.8571429252624512, 0.003571412991732359, 1.9158635211624642e-07"
+        },
+        "AssemblyMass": 0.13719986379146576,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "0.8571429252624512, 0.003571412991732359, 1.9158635211624642e-07"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsCFrame": {
+         "type": "CFrame",
+         "value": "0, -1.71512365e-05, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "6.199999809265137, 0.49996575713157654, 1.7999999523162842"
+        },
+        "Mass": 0.13719986379146576,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://103789852509462}"
+        },
+        "MeshId": "rbxassetid://103789852509462",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "6.199999809265137, 0.5, 1.7999999523162842"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "6.199999809265137, 0.5, 1.7999999523162842"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "6.199999809265137, 0.5, 1.7999999523162842"
+        }
+       }
+      }
+     ],
+     "class": "Folder",
+     "name": "Flyer"
+    },
+    {
+     "children": [
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "0, 0, 0"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Neon",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "-1.3219601021586625e-17, 4.646440922066337e-17, 7.540786086367151e-18"
+        },
+        "AssemblyMass": 8.030247688293457,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "-1.3219601021586625e-17, 4.646440922066337e-17, 7.540786086367151e-18"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "4.800000190734863, 8, 0.3000004291534424"
+        },
+        "Mass": 8.030247688293457,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://71794898396165}"
+        },
+        "MeshId": "rbxassetid://71794898396165",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "4.800000190734863, 8, 0.3000004291534424"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "4.800000190734863, 8, 0.3000004291534424"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "4.800000190734863, 8, 0.3000004291534424"
+        }
+       }
+      },
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "-0, 0, -0.029999999329447746"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Metal",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "3.007126103682367e-09, -3.6366376576779658e-09, 0.07727275043725967"
+        },
+        "AssemblyMass": 13.421412467956543,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "3.007126103682367e-09, -3.6366376576779658e-09, 0.07727275043725967"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "4.800000190734863, 8, 0.6600004434585571"
+        },
+        "Mass": 13.421412467956543,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://83004107541155}"
+        },
+        "MeshId": "rbxassetid://83004107541155",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "4.800000190734863, 8, 0.6600003838539124"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "4.800000190734863, 8, 0.6600003838539124"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "4.800000190734863, 8, 0.6600003838539124"
+        }
+       }
+      }
+     ],
+     "class": "Folder",
+     "name": "PlateA06"
+    },
+    {
+     "children": [
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "0, 2.5350000858306885, 0"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Neon",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "8.022808085190666e-15, -1.0353045463562012, -2.4575333240438703e-15"
+        },
+        "AssemblyMass": 3.611111879348755,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "8.022808085190666e-15, -1.0353045463562012, -2.4575333240438703e-15"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsCFrame": {
+         "type": "CFrame",
+         "value": "0, 1.1920929e-07, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "15.14000129699707, 5.070000648498535, 15.14000129699707"
+        },
+        "Mass": 3.611111879348755,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://120325136609226}"
+        },
+        "MeshId": "rbxassetid://120325136609226",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "15.14000129699707, 5.070000171661377, 15.14000129699707"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "15.14000129699707, 5.070000171661377, 15.14000129699707"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "15.14000129699707, 5.070000171661377, 15.14000129699707"
+        }
+       }
+      }
+     ],
+     "class": "Folder",
+     "name": "HologramMap"
+    },
+    {
+     "children": [
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "0, 0, 1.25"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Neon",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "0.2199999988079071, -1.2159346418627592e-08, -2.8967853893391293e-08"
+        },
+        "AssemblyMass": 9.722223281860352,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "0.2199999988079071, -1.2159346418627592e-08, -2.8967853893391293e-08"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "5.6666669845581055, 5.6666669845581055, 0.5000004768371582"
+        },
+        "Mass": 9.722223281860352,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://99869805541415}"
+        },
+        "MeshId": "rbxassetid://99869805541415",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "5.6666669845581055, 5.6666669845581055, 0.5000004768371582"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "5.6666669845581055, 5.6666669845581055, 0.5000004768371582"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "5.6666669845581055, 5.6666669845581055, 0.5000004768371582"
+        }
+       }
+      },
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "0, 0, 0.699999988079071"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Metal",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "0.37943896651268005, -5.768355570978656e-09, 0.0164553951472044"
+        },
+        "AssemblyMass": 15.283931732177734,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "0.37943896651268005, -5.768355570978656e-09, 0.0164553951472044"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsCFrame": {
+         "type": "CFrame",
+         "value": "0, 0, 2.98023224e-08, 1, 0, 0, 0, 1, 0, 0, 0, 1"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "5, 5, 1.4000003337860107"
+        },
+        "Mass": 15.283931732177734,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://121744899963724}"
+        },
+        "MeshId": "rbxassetid://121744899963724",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "5, 5, 1.4000003337860107"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "5, 5, 1.4000003337860107"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "5, 5, 1.4000003337860107"
+        }
+       }
+      }
+     ],
+     "class": "Folder",
+     "name": "LetterE"
+    },
+    {
+     "children": [
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "0, -0.25, 0"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Metal",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "-2.4688532841092136e-15, -9.842207691281587e-18, -3.0673588237052217e-16"
+        },
+        "AssemblyMass": 3439.299560546875,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "-2.4688532841092136e-15, -9.842207691281587e-18, -3.0673588237052217e-16"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "131.39999389648438, 0.5, 83.40001678466797"
+        },
+        "Mass": 3439.299560546875,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://134131052477672}"
+        },
+        "MeshId": "rbxassetid://134131052477672",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "131.39999389648438, 0.5, 83.40001678466797"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "131.39999389648438, 0.5, 83.40001678466797"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "131.39999389648438, 0.5, 83.40001678466797"
+        }
+       }
+      },
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "0, -0.6000000238418579, 0"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Dark",
+       "properties": {
+        "Anchored": true,
+        "AssemblyMass": 4656.9599609375,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "132, 0.6000000238418579, 84.00001525878906"
+        },
+        "Mass": 4656.9599609375,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://108822675565572}"
+        },
+        "MeshId": "rbxassetid://108822675565572",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "132, 0.6000000238418579, 84.00001525878906"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "132, 0.6000000238418579, 84.00001525878906"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "132, 0.6000000238418579, 84.00001525878906"
+        }
+       }
+      },
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "0, -0.30000001192092896, 0"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Neon",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "3.827818121607436e-14, 0, 0"
+        },
+        "AssemblyMass": 5.544031143188477,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "3.827818121607436e-14, 0, 0"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsCFrame": {
+         "type": "CFrame",
+         "value": "0, 0, -0.00102615356, 1, 0, 0, 0, 1, 0, 0, 0, 1"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "132, 0.06000000238418579, 83.9979476928711"
+        },
+        "Mass": 5.544031143188477,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://98171680900868}"
+        },
+        "MeshId": "rbxassetid://98171680900868",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "132, 0.06000000238418579, 84.00000762939453"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "132, 0.06000000238418579, 84.00000762939453"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "132, 0.06000000238418579, 84.00000762939453"
+        }
+       }
+      }
+     ],
+     "class": "Folder",
+     "name": "Floor"
+    },
+    {
+     "children": [
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "0, 0, 1.25"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Neon",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "-8.778183513413751e-09, -2.047860370169019e-08, 1.0758185453596525e-09"
+        },
+        "AssemblyMass": 8.438889503479004,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "-8.778183513413751e-09, -2.047860370169019e-08, 1.0758185453596525e-09"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "5.6666669845581055, 5.6666669845581055, 0.5000004768371582"
+        },
+        "Mass": 8.438889503479004,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://73105352255805}"
+        },
+        "MeshId": "rbxassetid://73105352255805",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "5.6666669845581055, 5.6666669845581055, 0.5000004768371582"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "5.6666669845581055, 5.6666669845581055, 0.5000004768371582"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "5.6666669845581055, 5.6666669845581055, 0.5000004768371582"
+        }
+       }
+      },
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "0, 0, 0.699999988079071"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Metal",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "4.483737470195592e-08, 1.3207948068583164e-09, 0.018470831215381622"
+        },
+        "AssemblyMass": 12.379894256591797,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "4.483737470195592e-08, 1.3207948068583164e-09, 0.018470831215381622"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsCFrame": {
+         "type": "CFrame",
+         "value": "0, 0, 2.98023224e-08, 1, 0, 0, 0, 1, 0, 0, 0, 1"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "5, 5, 1.4000003337860107"
+        },
+        "Mass": 12.379894256591797,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://124221503276808}"
+        },
+        "MeshId": "rbxassetid://124221503276808",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "5, 5, 1.4000003337860107"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "5, 5, 1.4000003337860107"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "5, 5, 1.4000003337860107"
+        }
+       }
+      }
+     ],
+     "class": "Folder",
+     "name": "LetterN"
+    },
+    {
+     "children": [
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "0, 0, 0.699999988079071"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Metal",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "0.8907007575035095, -0.8907006978988647, 0.01703629270195961"
+        },
+        "AssemblyMass": 8.58955192565918,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "0.8907007575035095, -0.8907006978988647, 0.01703629270195961"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsCFrame": {
+         "type": "CFrame",
+         "value": "0, 0, 2.98023224e-08, 1, 0, 0, 0, 1, 0, 0, 0, 1"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "5, 5, 1.4000003337860107"
+        },
+        "Mass": 8.58955192565918,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://136160034861587}"
+        },
+        "MeshId": "rbxassetid://136160034861587",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "5, 5, 1.4000003337860107"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "5, 5, 1.4000003337860107"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "5, 5, 1.4000003337860107"
+        }
+       }
+      },
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "0, 0, 1.25"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Neon",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "0.8275862336158752, -0.82758629322052, -7.563623682926846e-08"
+        },
+        "AssemblyMass": 5.638889312744141,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "0.8275862336158752, -0.82758629322052, -7.563623682926846e-08"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "5.6666669845581055, 5.6666669845581055, 0.5000004768371582"
+        },
+        "Mass": 5.638889312744141,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://86355762074161}"
+        },
+        "MeshId": "rbxassetid://86355762074161",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "5.6666669845581055, 5.6666669845581055, 0.5000004768371582"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "5.6666669845581055, 5.6666669845581055, 0.5000004768371582"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "5.6666669845581055, 5.6666669845581055, 0.5000004768371582"
+        }
+       }
+      }
+     ],
+     "class": "Folder",
+     "name": "LetterL"
+    },
+    {
+     "children": [
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "0, 0, 0"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Neon",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "1.3841078327914147e-07, 5.904933786382571e-08, 0.05720384418964386"
+        },
+        "AssemblyMass": 3.025724411010742,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "1.3841078327914147e-07, 5.904933786382571e-08, 0.05720384418964386"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "10.04929256439209, 11.5, 1.2999999523162842"
+        },
+        "Mass": 3.025724411010742,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://81082344911216}"
+        },
+        "MeshId": "rbxassetid://81082344911216",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "10.04929256439209, 11.5, 1.3000000715255737"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "10.04929256439209, 11.5, 1.3000000715255737"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "10.04929256439209, 11.5, 1.3000000715255737"
+        }
+       }
+      },
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "0, 0, 0"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Metal",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "-1.1769452967769212e-08, 3.1980210479787274e-08, -4.936923439502472e-11"
+        },
+        "AssemblyMass": 25.533002853393555,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "-1.1769452967769212e-08, 3.1980210479787274e-08, -4.936923439502472e-11"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsCFrame": {
+         "type": "CFrame",
+         "value": "0, 0.000121831894, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "9.063077926635742, 9.96170425415039, 1.2000012397766113"
+        },
+        "Mass": 25.533002853393555,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://73939788517575}"
+        },
+        "MeshId": "rbxassetid://73939788517575",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "9.063077926635742, 9.961947441101074, 1.2000012397766113"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "9.063077926635742, 9.961947441101074, 1.2000012397766113"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "9.063077926635742, 9.961947441101074, 1.2000012397766113"
+        }
+       }
+      }
+     ],
+     "class": "Folder",
+     "name": "Emblem"
+    },
+    {
+     "children": [
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "0, 0.05999999865889549, 0"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Neon",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "9.806870171553852e-16, 2.321733438445982e-18, -1.0910811388083934e-15"
+        },
+        "AssemblyMass": 10.511687278747559,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "9.806870171553852e-16, 2.321733438445982e-18, -1.0910811388083934e-15"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "33, 0.12000000476837158, 33"
+        },
+        "Mass": 10.511687278747559,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://128063279938993}"
+        },
+        "MeshId": "rbxassetid://128063279938993",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "33, 0.11999999731779099, 33"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "33, 0.11999999731779099, 33"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "33, 0.11999999731779099, 33"
+        }
+       }
+      }
+     ],
+     "class": "Folder",
+     "name": "Hologram"
+    },
+    {
+     "children": [
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "0, 0, 1.25"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Neon",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "0.18918919563293457, 6.876315072901207e-09, -2.5327496544491623e-08"
+        },
+        "AssemblyMass": 8.633333206176758,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "0.18918919563293457, 6.876315072901207e-09, -2.5327496544491623e-08"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "5.6666669845581055, 5.6666669845581055, 0.5000004768371582"
+        },
+        "Mass": 8.633333206176758,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://118113885127546}"
+        },
+        "MeshId": "rbxassetid://118113885127546",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "5.6666669845581055, 5.6666669845581055, 0.5000004768371582"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "5.6666669845581055, 5.6666669845581055, 0.5000004768371582"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "5.6666669845581055, 5.6666669845581055, 0.5000004768371582"
+        }
+       }
+      },
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "0, 0, 0.699999988079071"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Metal",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "0.29039686918258667, -3.887003607871975e-09, 0.01741630584001541"
+        },
+        "AssemblyMass": 13.353741645812988,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "0.29039686918258667, -3.887003607871975e-09, 0.01741630584001541"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "5, 5, 1.4000003337860107"
+        },
+        "Mass": 13.353741645812988,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://72104527977211}"
+        },
+        "MeshId": "rbxassetid://72104527977211",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "5, 5, 1.4000003337860107"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "5, 5, 1.4000003337860107"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "5, 5, 1.4000003337860107"
+        }
+       }
+      }
+     ],
+     "class": "Folder",
+     "name": "LetterD"
+    },
+    {
+     "children": [
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "0, 7.7230000495910645, -2.4809999465942383"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Neon",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "-0.006231759674847126, -0.20289047062397003, -0.003620481351390481"
+        },
+        "AssemblyMass": 0.7182929515838623,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "-0.006231759674847126, -0.20289047062397003, -0.003620481351390481"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsCFrame": {
+         "type": "CFrame",
+         "value": "-1.1920929e-07, 0, 4.76837158e-07, 1, 0, 0, 0, 1, 0, 0, 0, 1"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "7.359999656677246, 15.44685173034668, 3.218940258026123"
+        },
+        "Mass": 0.7182929515838623,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://76989891856915}"
+        },
+        "MeshId": "rbxassetid://76989891856915",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "7.359999656677246, 15.44685173034668, 3.2189412117004395"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "7.359999656677246, 15.44685173034668, 3.2189412117004395"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "7.359999656677246, 15.44685173034668, 3.2189412117004395"
+        }
+       }
+      },
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "0, 7.724999904632568, -0.5"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Metal",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "-3.110300994535464e-08, 1.0369867086410522, 0.18142299354076385"
+        },
+        "AssemblyMass": 78.97327423095703,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "-3.110300994535464e-08, 1.0369867086410522, 0.18142299354076385"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsCFrame": {
+         "type": "CFrame",
+         "value": "0, 4.76837158e-07, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "7.600000381469727, 15.449999809265137, 7.000000953674316"
+        },
+        "Mass": 78.97327423095703,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://77791964351943}"
+        },
+        "MeshId": "rbxassetid://77791964351943",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "7.599999904632568, 15.449999809265137, 7.000000953674316"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "7.599999904632568, 15.449999809265137, 7.000000953674316"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "7.599999904632568, 15.449999809265137, 7.000000953674316"
+        }
+       }
+      },
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "-0, 7.574999809265137, -0.02500000037252903"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Dark",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "0.00019939981575589627, 0.0013464424991980195, 0.6151934266090393"
+        },
+        "AssemblyMass": 348.9933776855469,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "0.00019939981575589627, 0.0013464424991980195, 0.6151934266090393"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsCFrame": {
+         "type": "CFrame",
+         "value": "0, -4.76837158e-07, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "6.90000057220459, 15.050000190734863, 5.950000762939453"
+        },
+        "Mass": 348.9933776855469,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://108040266997172}"
+        },
+        "MeshId": "rbxassetid://108040266997172",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "6.90000057220459, 15.05000114440918, 5.950000762939453"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "6.90000057220459, 15.05000114440918, 5.950000762939453"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "6.90000057220459, 15.05000114440918, 5.950000762939453"
+        }
+       }
+      },
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "0, 11.01099967956543, -2.1389999389648438"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Screen",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "6.96081698947637e-08, 0.10742554068565369, -0.03151432052254677"
+        },
+        "AssemblyMass": 4.999806880950928,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "6.96081698947637e-08, 0.10742554068565369, -0.03151432052254677"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsCFrame": {
+         "type": "CFrame",
+         "value": "-1.1920929e-07, 4.76837158e-07, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "6.699999809265137, 6.978133201599121, 1.9713497161865234"
+        },
+        "Mass": 4.999806880950928,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://72935151156059}"
+        },
+        "MeshId": "rbxassetid://72935151156059",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "6.699999809265137, 6.978133201599121, 1.9713497161865234"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "6.699999809265137, 6.978133201599121, 1.9713497161865234"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "6.699999809265137, 6.978133201599121, 1.9713497161865234"
+        }
+       }
+      }
+     ],
+     "class": "Folder",
+     "name": "Cabinet"
+    },
+    {
+     "children": [
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "-1.8930000066757202, 47, 19.32200050354004"
+        }
+       },
+       "class": "MeshPart",
+       "name": "NeonB",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "14.863511085510254, 1.6647169589996338, 7.59071159362793"
+        },
+        "AssemblyMass": 407.890869140625,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "14.863511085510254, 1.6647169589996338, 7.59071159362793"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsCFrame": {
+         "type": "CFrame",
+         "value": "0, -0.00110435486, -0.000507354736, 1, 0, 0, 0, 1, 0, 0, 0, 1"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "330.0350341796875, 90.59779357910156, 65.85952758789062"
+        },
+        "Mass": 407.890869140625,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://110617856173407}"
+        },
+        "MeshId": "rbxassetid://110617856173407",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "330.0350341796875, 90.60000610351562, 65.86058044433594"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "330.0350341796875, 90.60000610351562, 65.86058044433594"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "330.0350341796875, 90.60000610351562, 65.86058044433594"
+        }
+       }
+      },
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "-0.8330000042915344, 50.707000732421875, 18.118000030517578"
+        }
+       },
+       "class": "MeshPart",
+       "name": "NeonA",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "-26.772525787353516, -9.176583290100098, 0.7021605372428894"
+        },
+        "AssemblyMass": 352.18023681640625,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "-26.772525787353516, -9.176583290100098, 0.7021605372428894"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsCFrame": {
+         "type": "CFrame",
+         "value": "0, 1.90734863e-06, 9.53674316e-07, 1, 0, 0, 0, 1, 0, 0, 0, 1"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "442.26080322265625, 98.01419067382812, 58.94579315185547"
+        },
+        "Mass": 352.18023681640625,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://123885301176593}"
+        },
+        "MeshId": "rbxassetid://123885301176593",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "442.26080322265625, 98.01419067382812, 58.94579315185547"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "442.26080322265625, 98.01419067382812, 58.94579315185547"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "442.26080322265625, 98.01419067382812, 58.94579315185547"
+        }
+       }
+      },
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "-1.2669999599456787, 70.90399932861328, 22.43400001525879"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Dark",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "0.9907386302947998, -37.71223449707031, 6.653303146362305"
+        },
+        "AssemblyMass": 250774.234375,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "0.9907386302947998, -37.71223449707031, 6.653303146362305"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "444.40777587890625, 141.80772399902344, 71.6463394165039"
+        },
+        "Mass": 250774.234375,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://84282344414714}"
+        },
+        "MeshId": "rbxassetid://84282344414714",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "444.40777587890625, 141.80772399902344, 71.6463394165039"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "444.40777587890625, 141.80772399902344, 71.6463394165039"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "444.40777587890625, 141.80772399902344, 71.6463394165039"
+        }
+       }
+      }
+     ],
+     "class": "Folder",
+     "name": "City"
+    },
+    {
+     "children": [
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "0, 0, 0.699999988079071"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Metal",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "1.556460027529738e-08, 0.14192062616348267, 0.01741633377969265"
+        },
+        "AssemblyMass": 13.353741645812988,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "1.556460027529738e-08, 0.14192062616348267, 0.01741633377969265"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsCFrame": {
+         "type": "CFrame",
+         "value": "0, 0, 2.98023224e-08, 1, 0, 0, 0, 1, 0, 0, 0, 1"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "5, 5, 1.4000003337860107"
+        },
+        "Mass": 13.353741645812988,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://73831306310013}"
+        },
+        "MeshId": "rbxassetid://73831306310013",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "5, 5, 1.4000003337860107"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "5, 5, 1.4000003337860107"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "5, 5, 1.4000003337860107"
+        }
+       }
+      },
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "0, 0, 1.25"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Neon",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "-7.159717263505172e-09, 0.12612614035606384, -8.94960938691014e-10"
+        },
+        "AssemblyMass": 8.633333206176758,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "-7.159717263505172e-09, 0.12612614035606384, -8.94960938691014e-10"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "5.6666669845581055, 5.6666669845581055, 0.5000004768371582"
+        },
+        "Mass": 8.633333206176758,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://116738203180889}"
+        },
+        "MeshId": "rbxassetid://116738203180889",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "5.6666669845581055, 5.6666669845581055, 0.5000004768371582"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "5.6666669845581055, 5.6666669845581055, 0.5000004768371582"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "5.6666669845581055, 5.6666669845581055, 0.5000004768371582"
+        }
+       }
+      }
+     ],
+     "class": "Folder",
+     "name": "LetterA"
+    },
+    {
+     "children": [
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "-0, 2.75, -0.0560000017285347"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Dark",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "-0.0014708139933645725, -2.2596538066864014, 0.08373657613992691"
+        },
+        "AssemblyMass": 23.459054946899414,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "-0.0014708139933645725, -2.2596538066864014, 0.08373657613992691"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsCFrame": {
+         "type": "CFrame",
+         "value": "0, 0, -5.96046448e-08, 1, 0, 0, 0, 1, 0, 0, 0, 1"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "15, 5.5, 3.712132453918457"
+        },
+        "Mass": 23.459054946899414,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://83526435984392}"
+        },
+        "MeshId": "rbxassetid://83526435984392",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "15, 5.5, 3.712132453918457"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "15, 5.5, 3.712132453918457"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "15, 5.5, 3.712132453918457"
+        }
+       }
+      },
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "0, 3.9719998836517334, -1.7039999961853027"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Neon",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "0.26403969526290894, -0.09141263365745544, -0.3657728433609009"
+        },
+        "AssemblyMass": 0.18668155372142792,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "0.26403969526290894, -0.09141263365745544, -0.3657728433609009"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsCFrame": {
+         "type": "CFrame",
+         "value": "-4.38690186e-05, -1.1920929e-07, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "14.399911880493164, 0.5844671726226807, 1.5321323871612549"
+        },
+        "Mass": 0.18668155372142792,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://92552787708505}"
+        },
+        "MeshId": "rbxassetid://92552787708505",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "14.399999618530273, 0.5844671726226807, 1.5321323871612549"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "14.399999618530273, 0.5844671726226807, 1.5321323871612549"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "14.399999618530273, 0.5844671726226807, 1.5321323871612549"
+        }
+       }
+      },
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "-0.007000000216066837, 5.947999954223633, 0.7120000123977661"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Screen",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "0.007315932307392359, -6.080978209865862e-08, -0.0019210545578971505"
+        },
+        "AssemblyMass": 2.423609495162964,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "0.007315932307392359, -6.080978209865862e-08, -0.0019210545578971505"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsCFrame": {
+         "type": "CFrame",
+         "value": "0, 0, -2.44677067e-05, 1, 0, 0, 0, 1, 0, 0, 0, 1"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "13.638406753540039, 2.454770088195801, 1.5963163375854492"
+        },
+        "Mass": 2.423609495162964,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://129817778318176}"
+        },
+        "MeshId": "rbxassetid://129817778318176",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "13.638406753540039, 2.454770088195801, 1.5963653326034546"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "13.638406753540039, 2.454770088195801, 1.5963653326034546"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "13.638406753540039, 2.454770088195801, 1.5963653326034546"
+        }
+       }
+      },
+      {
+       "attributes": {
+        "Offset": {
+         "type": "Vector3",
+         "value": "0, 3.865999937057495, -0.20000000298023224"
+        }
+       },
+       "class": "MeshPart",
+       "name": "Metal",
+       "properties": {
+        "Anchored": true,
+        "AssemblyCenterOfMass": {
+         "type": "Vector3",
+         "value": "8.689855945931413e-09, -0.4023703336715698, 0.31996950507164"
+        },
+        "AssemblyMass": 59.44865036010742,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "CenterOfMass": {
+         "type": "Vector3",
+         "value": "8.689855945931413e-09, -0.4023703336715698, 0.31996950507164"
+        },
+        "CollisionFidelity": {
+         "type": "EnumItem",
+         "value": "Enum.CollisionFidelity.Default"
+        },
+        "ExtentsCFrame": {
+         "type": "CFrame",
+         "value": "2.38418579e-07, 1.1920929e-07, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1"
+        },
+        "ExtentsSize": {
+         "type": "Vector3",
+         "value": "15, 7.131779670715332, 4.393365859985352"
+        },
+        "Mass": 59.44865036010742,
+        "Massless": true,
+        "MeshContent": {
+         "type": "Content",
+         "value": "Content{SourceType=Uri, Uri=rbxassetid://131481656255387}"
+        },
+        "MeshId": "rbxassetid://131481656255387",
+        "MeshSize": {
+         "type": "Vector3",
+         "value": "15, 7.131779670715332, 4.393365859985352"
+        },
+        "Size": {
+         "type": "Vector3",
+         "value": "15, 7.131779670715332, 4.393365859985352"
+        },
+        "size": {
+         "type": "Vector3",
+         "value": "15, 7.131779670715332, 4.393365859985352"
+        }
+       }
+      }
+     ],
+     "class": "Folder",
+     "name": "Console"
+    }
+   ],
+   "class": "Folder",
+   "name": "MenuKit"
   }
  ],
  "class": "ReplicatedStorage",

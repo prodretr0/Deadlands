@@ -25,6 +25,7 @@ Date: 2026-12-23.
 - [ ] Set Max Players to about 12.
 - [ ] Check that the avatar type is R6. The server prints a warning if it is not.
 - [ ] Publish to a private experience.
+- [ ] Check that the intro, the lobby models and the music load there. They were only seen in Studio.
 - [ ] Join, change a setting and your loadout, play a round, leave and rejoin. All of it should still be there.
 
 ## Before a public launch
@@ -32,7 +33,7 @@ Date: 2026-12-23.
 - [ ] Finish the "with real people" list in the [test plan](MULTIPLAYER_TEST_PLAN.md)
 - [ ] Try it on the weakest phone you want to support
 - [ ] Play a round and use every menu with a controller
-- [ ] Choose one name: Deadlands, Arcade Shooter or BLOCK BLASTERS
+- [ ] Rename the experience from Arcade Shooter to Deadlands
 - [ ] Fill in the experience's age and content questionnaire
 - [ ] Decide whether this repo should become private
 

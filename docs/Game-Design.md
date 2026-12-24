@@ -4,17 +4,17 @@ This page describes the game as it is built today, built on place version 26. Nu
 
 ## 1. The game in one paragraph
 
-An arcade-style, third-person arena shooter with a 3D neon arcade menu and blocky weapons. Players pick two guns and a gadget, press DEPLOY, and fight short rounds of Free-For-All or Team Deathmatch. Bots fill empty places.
+An arcade-style, third-person arena shooter with a 3D neon arcade lobby and blocky weapons. Players pick two guns and a gadget, press DEPLOY, and fight short rounds of Free-For-All or Team Deathmatch. Bots fill empty places.
 
 ## 2. A round
 
 | Step | What happens |
 |---|---|
-| 1. Menu | Players join without a character. They set up a loadout and press DEPLOY. |
+| 1. Lobby | Players join without a character. A 20-second intro plays, which they can skip. Then they see their avatar, set up a loadout and press DEPLOY. |
 | 2. Countdown | 10 seconds, cut to 3 when everyone is ready. |
 | 3. Mode | Free-For-All or Team Deathmatch, picked at random. |
 | 4. Fight | Up to 4 minutes, or until the kill goal is reached. Fighters return about 2 seconds after being killed, far from enemies, with 2 seconds of protection that ends when they attack. Ready players can join until 15 seconds are left. |
-| 5. Results | Shown for 8 seconds, then back to the menu. |
+| 5. Results | Shown for 8 seconds, then back to the lobby. |
 
 | Mode | Teams | Goal |
 |---|---|---|
@@ -92,6 +92,17 @@ Level 2 needs 250 XP, level 3 needs 750 and level 4 needs 1,500. Levels do not u
 
 Source: `ReplicatedStorage.Progress`.
 
-## 9. Not in the game yet
+## 9. Music
+
+| Where | Track | Asset ID |
+|---|---|---|
+| Intro | Heavy Drone 44 | 1843732582 |
+| Lobby | Infinite Void | 1842960025 |
+
+Both come from the Roblox audio library. They follow the Sound Volume setting and stop during a round.
+
+Source: `StarterPlayerScripts.Sfx`.
+
+## 10. Not in the game yet
 
 There are no unlocks, currency, shop, spectating or second map.

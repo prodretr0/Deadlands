@@ -125,7 +125,7 @@ Neon.flow(deathFill, PINK, CYAN)
 ---------------------------------------------------------------- scoreboard: hold Tab or D-pad up; everyone sees it at the end
 
 local board = make("Frame", { Name = "Board", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.54), Size = UDim2.fromOffset(620, 470), Visible = false, ZIndex = 5 }, gui)
-local _, boardColor = Neon.metal(board, CYAN, Enum.Material.Metal)
+local _, boardColor = Neon.metal(board, CYAN)
 local boardScale = make("UIScale", {}, board)
 local boardTitle = text(board, "", 32, YELLOW, { Position = UDim2.fromOffset(0, 10), Size = UDim2.new(1, 0, 0, 38), ZIndex = 6 })
 local COLUMNS = { { "PLAYER", 28, 290, LEFT }, { "KILLS", 330, 80 }, { "DEATHS", 415, 90 }, { "ASSISTS", 505, 95 } }
@@ -216,10 +216,10 @@ RunService:BindToRenderStep("BattleHud", Enum.RenderPriority.Camera.Value + 4, f
 	if inMatch ~= wasPlaying then
 		wasPlaying = inMatch
 		gui.Enabled = inMatch
-		-- this HUD replaces Roblox's health bar and player list during a round
+		-- this HUD and the lobby replace Roblox's health bar and player list
 		pcall(function()
-			StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Health, not inMatch)
-			StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.PlayerList, not inMatch)
+			StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Health, false)
+			StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.PlayerList, false)
 		end)
 	end
 

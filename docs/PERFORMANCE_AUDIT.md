@@ -9,6 +9,10 @@ Date: 2026-12-23. All numbers come from Roblox Studio on one PC with 8 GB of mem
 | Match, before this pass | 17.2 ms | | | 92 ms | 120 frames |
 | Menu, new UI | 16.8 ms | 16.6 ms | 18.0 ms | 85.0 ms | 717 frames |
 | Match with six fighters, new UI | 18.9 ms | 17.9 ms | 25.6 ms | 90.4 ms | 636 frames |
+| Lobby with the Blender models | | 22 to 27 ms | | | Several short runs |
+| Match, same day | | 26.4 ms | | | One short run |
+
+The last two rows were measured while the PC was much busier. Turning off lamps, shadows, effects or models one at a time did not change the lobby's time, so none of them stood out as the cause. Measure it again on an idle PC and on a phone.
 
 16.7 ms is 60 frames a second. The before and after runs were made under different load, and the new match has more in it, so this does not prove a gain or a loss. An earlier run of the new menu, straight after switching simulated devices, averaged 23.9 ms.
 
@@ -31,6 +35,7 @@ Script times are the highest single-function totals from the script profiler, di
 - Weapon models are built on each client instead of being built, welded and sent by the server.
 - Tracers and muzzle flashes come from a small pool instead of new parts for every shot.
 - Hits use plain maths on boxes. Fighters far from the shot are skipped.
+- The menu models total about 30,000 triangles and leave the world during a round.
 - Bots think about ten times a second, on different frames, and reuse paths.
 - Fighters behind the camera are not animated.
 - The 3D menu leaves the world during a round.
@@ -48,4 +53,4 @@ Script times are the highest single-function totals from the script profiler, di
 
 1. Play on the weakest phone you want to support, and note the frame rate in the menu and in a round.
 2. If rounds are slow there, turn each weapon into one mesh (M9).
-3. If the menu is slow there, remove cabinets first. They are the largest part of the scene.
+3. If the lobby is slow there, remove cabinets and city buildings first.

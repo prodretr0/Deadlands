@@ -22,7 +22,7 @@ print(require(game.ServerStorage.UnitTest.RunUnitTest)())
 
 ## Scenarios
 
-Last run: 2026-12-23. 18 solo checks, 15 pair checks and 3 countdown checks. All passed.
+Last run: 2026-12-23. 18 solo checks, 15 pair checks and 3 countdown checks. All passed, the pair checks on the second try. See [Verification](Verification.md).
 
 | # | Scenario | Test | Result |
 |---|---|---|---|

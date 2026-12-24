@@ -41,7 +41,7 @@ State of the whole game after the engineering pass of 2026-12-23. The first audi
 | L6 | Server wrote hit counts to predicted parts | COMPLETE AND VERIFIED | Feedback moved to the Player, which is not predicted |
 | L7 | Unused practice-dummy code | COMPLETE AND VERIFIED | Removed |
 | L8 | 32 old scripts in `ServerStorage.Archive` | NOT IMPLEMENTED | Kept on purpose. Deleting them is the owner's call. |
-| L9 | Three names in use | NOT IMPLEMENTED | The owner needs to pick one |
+| L9 | Three names in use | PARTIALLY IMPLEMENTED | The owner chose Deadlands, and the title now says it. The place itself is still called Arcade Shooter. |
 | L10 | Two harmless leftover objects | NOT IMPLEMENTED | Left alone |
 
 ## System by system
@@ -58,13 +58,17 @@ State of the whole game after the engineering pass of 2026-12-23. The first audi
 | Menus and HUD | COMPLETE AND VERIFIED | Desktop, three simulated phones, two simulated tablets |
 | Keyboard and mouse | COMPLETE AND VERIFIED | |
 | Gamepad | IMPLEMENTED BUT NOT RUNTIME VERIFIED | Buttons are bound and the menu puts focus on DEPLOY. Studio did not deliver simulated button presses, so a real controller is needed. |
-| Reduced Motion | IMPLEMENTED BUT NOT RUNTIME VERIFIED | The setting cannot be changed from a script |
+| Intro and lobby | COMPLETE AND VERIFIED | Desktop, simulated phones and an iPad. Music and sounds were not judged by ear. |
+| Reduced Motion | PARTIALLY IMPLEMENTED | Seen working in the intro and lobby by forcing it in code. The real device setting was not tried. |
 | Saving, XP and levels | IMPLEMENTED BUT NOT RUNTIME VERIFIED | Needs one check on a private published server |
 | Unlocks and shop | NOT IMPLEMENTED | A design decision for the owner |
 
 ## The new interface
 
-- The menu is a real 3D arcade with a synthwave sun, cabinets, a rolling neon grid and moving lights. Every menu panel is a real metal plate in that room, so the lights travel across it.
+- Joining plays an intro: a studio card, the title building itself from blocks, then three camera shots of the hall.
+- The lobby is a 3D arcade hall over a neon city, with cabinets, a striped sun and moving lights. The player's own avatar stands in the middle.
+- The hall, the title and the panels are models made in Blender. See the [Blender sources](../art/blender/README.md).
+- Every menu panel is a real metal plate in that room, so the lights travel across it.
 - PBR surfaces only exist on 3D parts in Roblox. HUD panels therefore show a small 3D view of the same metal, with a moving light.
-- The metals are Roblox's built-in PBR materials. No new asset IDs were added. Generating custom materials was tried three times and failed inside Studio.
-- The colours, the arcade font, the layout and the BLOCK BLASTERS title were kept.
+- The metals are Roblox's built-in PBR materials. The models are two private uploads on the owner's account. Generating custom materials was tried three times and failed inside Studio.
+- The colours and the arcade font were kept. The title is now DEADLANDS.

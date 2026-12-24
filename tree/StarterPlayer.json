@@ -53,6 +53,22 @@
     {
      "class": "ModuleScript",
      "name": "ArcadeStage"
+    },
+    {
+     "class": "ModuleScript",
+     "name": "Kit"
+    },
+    {
+     "class": "ModuleScript",
+     "name": "Logo"
+    },
+    {
+     "class": "ModuleScript",
+     "name": "LobbyAvatar"
+    },
+    {
+     "class": "ModuleScript",
+     "name": "Intro"
     }
    ],
    "class": "StarterPlayerScripts",

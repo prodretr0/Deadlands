@@ -4,7 +4,7 @@ A third-person arena shooter with Free-For-All and Team Deathmatch. Bots fill em
 
 ## Game loop
 
-1. The player joins without a character and sees the main menu. Their saved settings, loadout and stats load.
+1. The player joins without a character, sees the intro and then the lobby. Their saved settings, loadout and stats load.
 2. DEPLOY marks them ready. A 10-second countdown runs, cut to 3 seconds when everyone is ready.
 3. A random mode starts. It lasts up to 240 seconds, or until 25 kills (Free-For-All) or 40 team kills (Team Deathmatch).
 4. Ready players can join while 15 seconds or more are left. Bots make room, and teams stay even.
@@ -38,12 +38,17 @@ A third-person arena shooter with Free-For-All and Team Deathmatch. Bots fill em
 | `StarterPlayerScripts.CharacterAnimator` | Plays the poses and builds weapons on every fighter |
 | `StarterPlayerScripts.EquipmentEffects` | Shield, boost and cloak visuals |
 | `StarterPlayerScripts.BattleHud` | Score, health, ammo, gadget, kill feed, death screen, scoreboard |
-| `StarterPlayerScripts.MainMenu` | Menu, loadout, settings |
+| `ReplicatedFirst.Loading` | Covers the screen in black until the intro starts |
+| `StarterPlayerScripts.MainMenu` | Lobby, loadout, settings. Starts the intro. |
+| `StarterPlayerScripts.Intro` | The opening: card, logo, camera shots, skipping |
+| `StarterPlayerScripts.Logo` | The 3D title, one mesh per letter |
+| `StarterPlayerScripts.LobbyAvatar` | The player's avatar in the lobby and intro |
+| `StarterPlayerScripts.Kit` | Builds things from the Blender models in `ReplicatedStorage.MenuKit` |
 | `StarterPlayerScripts.Neon` | Shared colours, buttons, panels and animation |
 | `StarterPlayerScripts.Plates` | Puts a metal plate behind each menu panel |
-| `StarterPlayerScripts.ArcadeStage` | The 3D room behind the menu |
+| `StarterPlayerScripts.ArcadeStage` | The 3D hall behind the menu, its lights and its camera views |
 | `StarterPlayerScripts.Device` | Keyboard, touch or gamepad, and screen size |
-| `StarterPlayerScripts.Sfx` | All sounds |
+| `StarterPlayerScripts.Sfx` | All sounds and music |
 | `StarterPlayerScripts.AdminPanel` | Admin buttons, drawn only if the server allows it |
 | `MatchTest`, `MatchTestClient`, `ServerStorage.UnitTest` | Tests. They do nothing in a normal game. |
 
@@ -59,7 +64,11 @@ A third-person arena shooter with Free-For-All and Team Deathmatch. Bots fill em
 
 ## How the menu metal lines up
 
-`Plates` reads each panel's position on screen and places a real part in front of the camera to match. The camera's viewport starts at the safe area, not at the edge of the glass, so positions are measured from a ScreenGui with `DeviceSafeInsets`. Measuring from the edge puts the plates out of line on phones with a notch.
+`Plates` reads each panel's position on screen and places a real part in front of the camera to match. The 3D picture fills the whole display, but `Camera.ViewportSize` only gives the safe area. So positions are measured from a ScreenGui with `ScreenInsets.None`. Using the safe area puts the plates out of line on phones where it is shorter than the display, such as the Galaxy A06.
+
+## Testing the intro
+
+In Studio only, setting the attribute `IntroTime` on the player holds the intro at that second. 30 ends it, and removing the attribute lets it run. Published games ignore it.
 
 ## Settings the game depends on
 

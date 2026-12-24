@@ -2,6 +2,7 @@
 local GuiService = game:GetService("GuiService")
 local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
+local Kit = require(script.Parent:WaitForChild("Kit"))
 local Sfx = require(script.Parent:WaitForChild("Sfx"))
 
 local Neon = {
@@ -80,21 +81,45 @@ function Neon.edge(item, color, thickness)
 	return stroke, paint
 end
 
--- A flat metal panel for the HUD. The surface is a real PBR part seen through a small viewport,
--- and a light passes slowly over it.
-function Neon.metal(item, color, material)
-	item.BackgroundColor3, item.BackgroundTransparency = Neon.BG, 0.1
-	local view = make("ViewportFrame", { Name = "Metal", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, ImageTransparency = 0.1, ZIndex = 0,
-		Ambient = Color3.fromRGB(62, 56, 96), LightColor = Color3.fromRGB(150, 145, 190), LightDirection = Vector3.new(-0.3, -0.5, -1) }, item)
-	make("Part", { Anchored = true, Size = Vector3.new(40, 40, 1), CFrame = CFrame.new(0, 0, -9), Color = Color3.fromRGB(62, 54, 122), Material = material or Enum.Material.DiamondPlate }, view)
-	view.CurrentCamera = make("Camera", { FieldOfView = 34, CFrame = CFrame.new() }, view)
+-- A metal panel for the HUD: a Blender plate with a glowing rim, while a light passes slowly over it.
+-- Neon parts do not glow inside a viewport, so the rim has its own evenly lit one, coloured through the image.
+-- Returns nil and a function that changes the rim colour.
+function Neon.metal(item, color)
+	item.BackgroundTransparency = 1
+	local lens = make("Camera", { FieldOfView = 20, CFrame = CFrame.new() }, item)
+	local function window(name, layer, props)
+		local view = make("ViewportFrame", { Name = name, Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, ZIndex = layer, CurrentCamera = lens }, item)
+		for key, value in props do view[key] = value end
+		return view
+	end
+	local glow = window("Rim", -1, { Ambient = Color3.new(1, 1, 1), LightColor = Color3.new(), ImageColor3 = color })
+	local view = window("Metal", 0, { Ambient = Color3.fromRGB(120, 112, 170), LightColor = Color3.fromRGB(74, 68, 110), LightDirection = Vector3.new(-0.3, -0.5, -1), ImageTransparency = 0.05, ImageColor3 = Color3.fromRGB(135, 130, 150) }) -- dimmed, so words stay readable
+	local shape = Kit.plate(item.Size.X.Offset, item.Size.Y.Offset)
+	local rim, plate = Kit.part(shape, "Neon", Color3.new(1, 1, 1), glow), Kit.part(shape, "Metal", Color3.fromRGB(44, 36, 104), view)
+	rim.Material = Enum.Material.SmoothPlastic
+	local TALL = 4
+	local away = TALL / 2 / math.tan(math.rad(10))
+	local function fit()
+		local size = item.AbsoluteSize
+		if size.X < 1 or size.Y < 1 then return end
+		local wide = TALL * size.X / size.Y
+		local border = 6 * TALL / size.Y -- a rim of about 3 pixels
+		plate.Size, plate.CFrame = Vector3.new(wide - border, TALL - border, 0.4), CFrame.new(0, 0, -away - 0.2) * Kit.FLIP
+		rim.Size, rim.CFrame = Vector3.new(wide, TALL, 0.1), CFrame.new(0, 0, -away - 0.05) * Kit.FLIP
+	end
+	item:GetPropertyChangedSignal("AbsoluteSize"):Connect(fit)
+	fit()
 	local start, nextAt = math.random() * 5, 0
 	drive(view, function(now)
 		if now < nextAt then return end
 		nextAt = now + 1 / 15 -- moving the light redraws the panel, so not every frame
 		view.LightDirection = Vector3.new(math.sin((now + start) * 0.9) * 0.55, -0.12 + math.cos((now + start) * 0.7) * 0.15, -1)
+		glow.ImageColor3 = color:Lerp(Color3.new(1, 1, 1), 0.18 + 0.18 * math.sin((now + start) * 2.2))
 	end)
-	return Neon.edge(item, color)
+	return nil, function(tint)
+		color = tint
+		glow.ImageColor3 = tint
+	end
 end
 
 -- colour flowing along a bar
@@ -118,9 +143,11 @@ function Neon.onFrame(item, update) drive(item, update) end
 function Neon.button(parent, x, y, w, h, value, textSize, color, onClick, Plates, options)
 	local face = make("Frame", { Name = if value ~= "" then value else "Slot", Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(w, h), BackgroundTransparency = 1 }, parent)
 	local plate = Plates.add(face, color, options)
+	-- the colour of a lit button; the hall's lamps can take seconds to come on, and this does not need them
+	local wash = make("Frame", { Name = "Wash", Position = UDim2.fromOffset(12, 7), Size = UDim2.new(1, -24, 1, -14), BackgroundColor3 = color, BackgroundTransparency = 1, BorderSizePixel = 0 }, face)
 	local label = Neon.text(face, value, textSize)
 	local hit = make("TextButton", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Text = "", SelectionImageObject = make("Frame", { BackgroundTransparency = 1 }) }, face)
-	local item = { face = face, label = label, hit = hit, color = color, plate = plate, on = false }
+	local item = { face = face, label = label, hit = hit, wash = wash, color = color, plate = plate, on = false }
 	local inside = false
 	local function show() plate.hover = inside end
 	hit.Activated:Connect(function()
@@ -135,6 +162,7 @@ function Neon.button(parent, x, y, w, h, value, textSize, color, onClick, Plates
 	function item.set(on)
 		item.on = on
 		plate.lit = on
+		wash.BackgroundTransparency = if on then 0.45 else 1
 		label.TextColor3 = if on then Neon.BG else Neon.WHITE
 		label.TextStrokeTransparency = if on then 1 else 0.35
 	end

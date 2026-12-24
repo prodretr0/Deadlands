@@ -1,5 +1,5 @@
--- Neon arcade main menu: home, loadout and settings. Text and input live here; the metal and the
--- 3D arcade behind it come from Plates and ArcadeStage.
+-- The lobby: home, loadout and settings. Text and input live here; the metal panels, the logo and the 3D hall
+-- with the player's avatar come from Plates, Logo and ArcadeStage. Intro plays once before it.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -13,10 +13,15 @@ local Device = require(script.Parent:WaitForChild("Device"))
 local Neon = require(script.Parent:WaitForChild("Neon"))
 local Plates = require(script.Parent:WaitForChild("Plates"))
 local Stage = require(script.Parent:WaitForChild("ArcadeStage"))
+local Avatar = require(script.Parent:WaitForChild("LobbyAvatar"))
+local Intro = require(script.Parent:WaitForChild("Intro"))
+local Logo = require(script.Parent:WaitForChild("Logo"))
+local Sfx = require(script.Parent:WaitForChild("Sfx"))
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
 
 local make, box = Neon.make, Neon.box
+local ORANGE = Color3.fromRGB(255, 140, 40)
 local BG, CYAN, PINK, YELLOW, LIME, WHITE = Neon.BG, Neon.CYAN, Neon.PINK, Neon.YELLOW, Neon.LIME, Neon.WHITE
 local LEFT, RIGHT = Enum.TextXAlignment.Left, Enum.TextXAlignment.Right
 
@@ -88,55 +93,104 @@ end
 
 ---------------------------------------------------------------- home
 
-local profile = card(home, 0, 0, 390, 124, CYAN)
-local portrait = make("ImageLabel", { Position = UDim2.fromOffset(14, 14), Size = UDim2.fromOffset(96, 96), BackgroundColor3 = BG, BorderSizePixel = 0 }, profile)
+-- left: the logo, the menu and the next round. Middle: the avatar. Right: you, the lobby and your loadout.
+local logoSpot = make("Frame", { Position = UDim2.fromOffset(0, 0), Size = UDim2.fromOffset(300, 300 * Logo.HEIGHT / Logo.WIDTH), BackgroundTransparency = 1 }, home)
+
+local ready = button(home, 0, 138, 340, 88, "DEPLOY", 40, ORANGE, function()
+	local on = not player:GetAttribute("Ready")
+	Match.Menu:FireServer("Ready", on)
+	if on then Avatar.raise(1.6) end
+end)
+firstButton.home = ready
+ready.set(true) -- the one lit item: orange to deploy, green once ready
+local toLoadout = button(home, 0, 244, 300, 64, "LOADOUT", 28, CYAN, function() open("Primary") end)
+local toSettings = button(home, 0, 324, 300, 64, "SETTINGS", 28, PINK, function() goTo("settings") end)
+
+local nextCard = card(home, 0, 500, 340, 140, PINK)
+text(nextCard, "NEXT ROUND", 18, CYAN, { Position = UDim2.fromOffset(26, 14), Size = UDim2.fromOffset(200, 22), TextXAlignment = LEFT })
+text(nextCard, "FFA / TDM", 18, WHITE, { Position = UDim2.fromOffset(180, 14), Size = UDim2.fromOffset(136, 22), TextXAlignment = RIGHT })
+local message = text(nextCard, "", 18, WHITE, { Position = UDim2.fromOffset(26, 42), Size = UDim2.fromOffset(290, 24), TextXAlignment = LEFT })
+local timer = text(nextCard, "", 42, YELLOW, { Position = UDim2.fromOffset(26, 74), Size = UDim2.fromOffset(290, 50), TextXAlignment = LEFT })
+
+local profile = card(home, 840, 0, 340, 118, CYAN)
+local portrait = make("ImageLabel", { Position = UDim2.fromOffset(22, 20), Size = UDim2.fromOffset(78, 78), BackgroundColor3 = BG, BorderSizePixel = 0 }, profile)
 Neon.edge(portrait, PINK)
 task.spawn(function()
 	local ok, image = pcall(Players.GetUserThumbnailAsync, Players, player.UserId, Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size150x150)
 	if ok then portrait.Image = image end
 end)
-text(profile, player.DisplayName, 26, WHITE, { Position = UDim2.fromOffset(126, 14), Size = UDim2.fromOffset(250, 30), TextXAlignment = LEFT, TextTruncate = Enum.TextTruncate.AtEnd })
-local readiness = text(profile, "", 18, YELLOW, { Position = UDim2.fromOffset(126, 45), Size = UDim2.fromOffset(250, 22), TextXAlignment = LEFT })
-local level = text(profile, "", 18, CYAN, { Position = UDim2.fromOffset(126, 70), Size = UDim2.fromOffset(120, 22), TextXAlignment = LEFT })
-local xpText = text(profile, "", 16, WHITE, { Position = UDim2.fromOffset(220, 70), Size = UDim2.fromOffset(156, 22), TextXAlignment = RIGHT })
-local xpTrack = box(profile, 126, 98, 250, 10, BG)
+text(profile, player.DisplayName, 22, WHITE, { Position = UDim2.fromOffset(114, 14), Size = UDim2.fromOffset(204, 28), TextXAlignment = LEFT, TextTruncate = Enum.TextTruncate.AtEnd })
+local level = text(profile, "", 18, CYAN, { Position = UDim2.fromOffset(114, 42), Size = UDim2.fromOffset(204, 22), TextXAlignment = LEFT })
+local xpText = text(profile, "", 14, WHITE, { Position = UDim2.fromOffset(114, 82), Size = UDim2.fromOffset(204, 22), TextXAlignment = LEFT })
+local xpTrack = box(profile, 114, 68, 204, 10, BG)
 local xpFill = box(xpTrack, 0, 0, 0, 10, WHITE)
 Neon.flow(xpFill, PINK, CYAN)
 
-local nextCard = card(home, 790, 0, 390, 170, PINK)
-text(nextCard, "NEXT ROUND", 18, CYAN, { Position = UDim2.fromOffset(0, 12), Size = UDim2.fromOffset(390, 22) })
-text(nextCard, "FFA  /  TDM", 30, WHITE, { Position = UDim2.fromOffset(0, 40), Size = UDim2.fromOffset(390, 36) })
-local message = text(nextCard, "", 18, WHITE, { Position = UDim2.fromOffset(0, 84), Size = UDim2.fromOffset(390, 24) })
-local timer = text(nextCard, "", 40, YELLOW, { Position = UDim2.fromOffset(0, 116), Size = UDim2.fromOffset(390, 44) })
-
--- the logo: a pink shadow that drifts, and a shine that sweeps across the letters
-local LOGO = { Position = UDim2.fromOffset(0, 150), Size = UDim2.fromOffset(1180, 180) }
-local ghost = Neon.text(home, "BLOCK\nBLASTERS", 80, PINK, LOGO)
-ghost.TextTransparency = 0.45
-ghost.TextStrokeTransparency = 1
-make("UIStroke", { Color = PINK, Thickness = 4 }, Neon.text(home, "BLOCK\nBLASTERS", 80, PINK, LOGO))
-local title = Neon.text(home, "BLOCK\nBLASTERS", 80, WHITE, LOGO) -- on its own, so the shine does not tint the outline
-title.TextStrokeTransparency = 1
-local shine = make("UIGradient", { Rotation = 15, Color = ColorSequence.new({ ColorSequenceKeypoint.new(0, CYAN), ColorSequenceKeypoint.new(0.42, CYAN), ColorSequenceKeypoint.new(0.5, WHITE), ColorSequenceKeypoint.new(0.58, CYAN), ColorSequenceKeypoint.new(1, CYAN) }) }, title)
-Neon.onFrame(title, function(now)
-	shine.Offset = Vector2.new((now % 3.5) / 3.5 * 2.4 - 1.2, 0)
-	ghost.Position = UDim2.fromOffset(math.sin(now * 1.7) * 7, 156 + math.cos(now * 1.3) * 4)
-end)
-
-local ready = button(home, 0, 380, 300, 90, "DEPLOY", 38, LIME, function()
-	Match.Menu:FireServer("Ready", not player:GetAttribute("Ready"))
-end)
-firstButton.home = ready
-button(home, 0, 484, 300, 70, "LOADOUT", 30, CYAN, function() open("Primary") end)
-button(home, 0, 568, 300, 70, "SETTINGS", 30, PINK, function() goTo("settings") end)
+local lobbyCard = card(home, 840, 136, 340, 218, PINK)
+text(lobbyCard, "LOBBY", 20, CYAN, { Position = UDim2.fromOffset(24, 14), Size = UDim2.fromOffset(150, 24), TextXAlignment = LEFT })
+local lobbyCount = text(lobbyCard, "", 18, YELLOW, { Position = UDim2.fromOffset(166, 14), Size = UDim2.fromOffset(150, 24), TextXAlignment = RIGHT })
+local LOBBY_ROWS = 5
+local lobbyRows = {}
+for i = 1, LOBBY_ROWS do
+	local y = 46 + (i - 1) * 31
+	local back = box(lobbyCard, 18, y, 304, 28, CYAN, 1)
+	lobbyRows[i] = {
+		back = back,
+		level = text(back, "", 16, YELLOW, { Position = UDim2.fromOffset(6, 0), Size = UDim2.new(0, 34, 1, 0), TextXAlignment = LEFT }),
+		name = text(back, "", 16, WHITE, { Position = UDim2.fromOffset(42, 0), Size = UDim2.new(0, 166, 1, 0), TextXAlignment = LEFT, TextTruncate = Enum.TextTruncate.AtEnd }),
+		state = text(back, "", 14, WHITE, { Position = UDim2.fromOffset(210, 0), Size = UDim2.new(0, 88, 1, 0), TextXAlignment = RIGHT }),
+	}
+end
+local lobbyHint = text(lobbyCard, "BOTS FILL EMPTY SPOTS", 14, CYAN, { Position = UDim2.fromOffset(18, 176), Size = UDim2.fromOffset(304, 24) })
+-- everyone in the server: you first, then whoever is ready
+local function showLobby()
+	local list = Players:GetPlayers()
+	table.sort(list, function(a, b)
+		if (a == player) ~= (b == player) then return a == player end
+		local x, y = a:GetAttribute("Ready") == true, b:GetAttribute("Ready") == true
+		if x ~= y then return x end
+		return a.DisplayName < b.DisplayName
+	end)
+	lobbyHint.Visible = #list < LOBBY_ROWS
+	lobbyCount.Text = if #list == 1 then "1 PLAYER" else `{#list} PLAYERS`
+	for i, row in lobbyRows do
+		local other = list[i]
+		local more = i == LOBBY_ROWS and #list > LOBBY_ROWS
+		row.back.BackgroundTransparency = if not other then 1 elseif other == player and not more then 0.72 else 0.9
+		row.level.Text = if other and not more then tostring(other:GetAttribute("Level") or 1) else ""
+		row.name.Text = if more then `+ {#list - LOBBY_ROWS + 1} MORE` elseif other then other.DisplayName else ""
+		row.name.TextColor3 = if other == player then YELLOW else WHITE
+		local state = if not other or more then "" elseif other:GetAttribute("InMatch") then "PLAYING" elseif other:GetAttribute("Ready") then "READY" else "IN LOBBY"
+		row.state.Text = state
+		row.state.TextColor3 = if state == "READY" then LIME elseif state == "PLAYING" then PINK else CYAN
+	end
+end
 
 local summary = {}
 for i, slot in { "Primary", "Secondary", "Equipment" } do
-	local y = 414 + (i - 1) * 78
-	summary[slot] = button(home, 880, y, 300, 68, "", 22, YELLOW, function() open(slot) end)
-	summary[slot].label.Position, summary[slot].label.Size = UDim2.fromScale(0, 0.36), UDim2.fromScale(1, 0.6)
+	local y = 404 + (i - 1) * 82
+	summary[slot] = button(home, 880, y, 300, 72, "", 22, YELLOW, function() open(slot) end)
+	summary[slot].label.Position, summary[slot].label.Size = UDim2.fromScale(0, 0.4), UDim2.fromScale(1, 0.48)
 	summary[slot].face.Name = slot
-	text(summary[slot].face, slot:upper(), 15, YELLOW, { Position = UDim2.fromScale(0, 0.06), Size = UDim2.fromScale(1, 0.32) })
+	text(summary[slot].face, slot:upper(), 14, YELLOW, { Position = UDim2.fromScale(0, 0.12), Size = UDim2.fromScale(1, 0.3) })
+end
+
+-- drag the avatar to turn it
+local turnFrom
+local turner = make("TextButton", { Name = "TurnAvatar", Position = UDim2.fromOffset(420, 40), Size = UDim2.fromOffset(400, 560), BackgroundTransparency = 1, Text = "", Selectable = false }, home)
+turner.InputBegan:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then turnFrom = { input.Position.X, Stage.spin } end
+end)
+
+-- the panels slide in from both sides when the lobby opens
+local arrivals = { ready, toLoadout, toSettings, { face = nextCard }, { face = profile }, { face = lobbyCard }, summary.Primary, summary.Secondary, summary.Equipment }
+for _, item in arrivals do item.rest = item.face.Position end
+local function arrive()
+	for i, item in arrivals do
+		local left = item.rest.X.Offset < 590
+		item.face.Position = item.rest + UDim2.fromOffset(if left then -700 else 700, 0)
+		task.delay(if Neon.still() then 0 else 0.05 * ((i - 1) % 4), function() Neon.tween(item.face, 0.6, { Position = item.rest }) end)
+	end
 end
 
 ---------------------------------------------------------------- settings
@@ -194,9 +248,10 @@ slider(230, "FIELD OF VIEW", "FovScale", 0.7, 1.3)
 slider(332, "SOUND VOLUME", "SoundVolume", 0, 1)
 UserInputService.InputChanged:Connect(function(input)
 	if dragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then dragging(input.Position.X) end
+	if turnFrom and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then Stage.spin = turnFrom[2] + (input.Position.X - turnFrom[1]) * 0.012 end
 end)
 UserInputService.InputEnded:Connect(function(input)
-	if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then dragging = nil end
+	if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then dragging, turnFrom = nil, nil end
 end)
 UserInputService.InputBegan:Connect(function(input)
 	if not menu.Enabled then return end
@@ -205,7 +260,8 @@ UserInputService.InputBegan:Connect(function(input)
 	if step and input.KeyCode == Enum.KeyCode.DPadLeft then step(-0.05) elseif step and input.KeyCode == Enum.KeyCode.DPadRight then step(0.05) end
 end)
 firstButton.settings = button(settings, 0, 560, 240, 64, "BACK", 30, PINK, function() open(nil) end)
-local settingsHint = text(settings, "", 18, CYAN, { Position = UDim2.fromOffset(260, 560), Size = UDim2.fromOffset(900, 64), TextWrapped = true })
+local settingsHint = text(settings, "", 18, CYAN, { Position = UDim2.fromOffset(260, 560), Size = UDim2.fromOffset(640, 64), TextWrapped = true })
+button(settings, 940, 560, 240, 64, "INTRO", 28, CYAN, function() Intro.start() end)
 
 ---------------------------------------------------------------- loadout
 
@@ -308,8 +364,8 @@ function refresh()
 	end
 	local isReady = player:GetAttribute("Ready") == true
 	ready.label.Text = if isReady then "READY!" else "DEPLOY"
-	ready.set(isReady)
-	readiness.Text = if isReady then "WAITING TO DEPLOY" else "NOT READY"
+	ready.plate.color = if isReady then LIME else ORANGE
+	ready.wash.BackgroundColor3 = ready.plate.color
 	local now, xp = player:GetAttribute("Level") or 1, player:GetAttribute("TotalXP") or 0
 	local from, to = Progress.needed(now), Progress.needed(now + 1)
 	level.Text = `LEVEL {now}`
@@ -339,25 +395,56 @@ fit()
 
 ---------------------------------------------------------------- every frame
 
--- where the 3D showcase goes on each screen: centre x, centre y and width, in canvas pixels
-local SHOWCASE = { home = { 590, 470, 330 }, loadout = { 585, 292, 490 } }
+-- where the gun or gadget goes on the loadout screen: centre x, centre y and width, in canvas pixels
+local SHOWCASE = { loadout = { 585, 300, 470 } }
 
-local wasMenu
+-- back from a round: the hall fades in while its lamps come on
+local dark = make("Frame", { Name = "Dark", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(), BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 0 }, menu)
+
+local wasMenu, nextLobby = nil, 0
+local introDone = false
+player:SetAttribute("MenuScreen", "intro")
+
 RunService:BindToRenderStep("MainMenu", Enum.RenderPriority.Camera.Value + 3, function(dt)
-	local showMenu = player:GetAttribute("InMatch") ~= true
 	local camera = workspace.CurrentCamera
+	if not introDone and not Intro.playing then
+		introDone = true
+		if player:GetAttribute("InMatch") ~= true then
+			Intro.start()
+		elseif playerGui:FindFirstChild("LoadingCover") then
+			playerGui.LoadingCover:Destroy()
+		end
+	end
+	if Intro.playing then
+		menu.Enabled, wasMenu = false, nil
+		Plates.hide()
+		UserInputService.MouseBehavior = Enum.MouseBehavior.Default
+		if Intro.step(camera, safe, dt) then return end
+	end
+
+	local showMenu = player:GetAttribute("InMatch") ~= true
 	if showMenu ~= wasMenu then
 		menu.Enabled = showMenu
 		if showMenu then
 			editing = "Primary"
 			refresh()
 			goTo("home")
+			arrive()
+			Stage.spin = 0
+			if wasMenu == false then
+				dark.BackgroundTransparency = 0
+				Neon.tween(dark, 2.2, { BackgroundTransparency = 1 }, Enum.EasingStyle.Quad)
+			end
+			Sfx.music("Lobby", 2)
 		else
 			if GuiService.SelectedObject and GuiService.SelectedObject:IsDescendantOf(menu) then GuiService.SelectedObject = nil end
-			dragging = nil
+			dragging, turnFrom = nil, nil
+			Sfx.music(nil, 1.5)
 			Stage.hide()
 			Plates.hide()
+			Logo.hide()
 			camera.CameraType = Enum.CameraType.Custom
+			camera.FieldOfView = 70
 		end
 		wasMenu = showMenu
 	end
@@ -367,21 +454,38 @@ RunService:BindToRenderStep("MainMenu", Enum.RenderPriority.Camera.Value + 3, fu
 		return
 	end
 
+	if os.clock() > nextLobby then
+		nextLobby = os.clock() + 0.5
+		showLobby()
+	end
+	if not turnFrom then Stage.spin *= math.exp(-0.6 * dt) end -- the avatar slowly turns back
+
 	local seconds = Match:GetAttribute("TimeLeft") or 0
-	local clock = if seconds > 0 then string.format("%d:%02d", seconds // 60, seconds % 60) else ""
+	local clock = if seconds > 0 then string.format("%d:%02d", seconds // 60, seconds % 60) else "-:--"
 	local say = if Match:GetAttribute("Phase") == "Playing" then (if player:GetAttribute("Ready") then "ROUND FULL OR ENDING" else "DEPLOY TO JOIN") else string.upper(Match:GetAttribute("Message") or "")
 	if message.Text ~= say then message.Text = say end
 	if timer.Text ~= clock then
 		timer.Text = clock
-		if clock ~= "" and Match:GetAttribute("Phase") == "Lobby" then Neon.pop(timer, 1.3) end
+		if seconds > 0 and Match:GetAttribute("Phase") == "Lobby" then Neon.pop(timer, 1.3) end
 	end
-	status.Text = `{say}  {clock}`
+	status.Text = if seconds > 0 then `{say}  {clock}` else say
 
 	local still = Neon.still()
 	local place = SHOWCASE[current]
-	local showcase = place and { (place[1] - 590) * scale.Scale, (place[2] - 320) * scale.Scale, place[3] * scale.Scale }
+	local showcase = place and { (place[1] - 590) * scale.Scale, (place[2] - 320) * scale.Scale, place[3] * scale.Scale, menu.AbsoluteSize.Y }
 	Stage.update(camera, current, showcase, dt, still)
-	Plates.update(menu, safe, camera, scale.Scale, dt, still)
+	Plates.update(menu, camera, scale.Scale, dt, still)
+	if home.Visible then
+		local center, pixel = Plates.project(logoSpot, menu, camera, 5.8)
+		local now = if still then 0 else os.clock()
+		-- a wave runs through the letters
+		Logo.place(center, logoSpot.AbsoluteSize.X * pixel / Logo.WIDTH, 0, 0, function(i)
+			local wave = math.max(0, math.sin(now * 1.6 - i * 0.35) - 0.7) * 3
+			return CFrame.new(0, wave * 0.5, wave * 1.5) * CFrame.Angles(0, math.sin(now * 0.9 + i * 0.4) * 0.12, 0)
+		end)
+	else
+		Logo.hide()
+	end
 	UserInputService.MouseBehavior = Enum.MouseBehavior.Default
 	UserInputService.MouseIconEnabled = Device.mode() ~= "Gamepad"
 end)

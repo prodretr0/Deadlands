@@ -40,10 +40,13 @@ end
 -- during a round on a touch screen, the button moves up out of the way of AIM
 local function place()
 	local touch = Device.touch()
-	-- the other menu screens fill the space where the button sits
+	-- the other menu screens fill the space where the button sits, and the intro has no buttons
 	open.Visible = player:GetAttribute("InMatch") == true or (player:GetAttribute("MenuScreen") or "home") == "home"
 	open.Text = if touch then "ADMIN" else `ADMIN [{info.Key.Name}]`
-	open.Position = if touch and player:GetAttribute("InMatch") then UDim2.new(1, -8, 0, 12) else UDim2.new(1, -8, 0.5, 0)
+	local inMatch = player:GetAttribute("InMatch") == true
+	-- in the lobby it sits under the avatar, between the two columns
+	open.AnchorPoint = if inMatch then Vector2.new(1, 0.5) else Vector2.new(0.5, 1)
+	open.Position = if not inMatch then UDim2.new(0.5, 0, 1, -8) elseif touch then UDim2.new(1, -8, 0, 12) else UDim2.new(1, -8, 0.5, 0)
 	panel.Size = UDim2.fromOffset(260, math.min(420, gui.AbsoluteSize.Y - 16))
 end
 player:GetAttributeChangedSignal("InMatch"):Connect(place)

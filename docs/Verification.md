@@ -16,6 +16,8 @@ Everything marked Tested was run in Studio on one PC, with simulated devices.
 
 | Area | Status | Notes |
 |---|---|---|
+| Intro: playing, skipping by key and click, replaying from Settings | Tested | Desktop. The title was also checked on a simulated phone. |
+| Lobby avatar: showing the chosen gun, turning by drag | Tested | |
 | Menu, loadout and settings | Tested | Desktop, three phones, two tablets |
 | Sliders | Tested | Three of the four changed on the server. Field of view was clicked at its default, so no change could show. |
 | Rounds: start, goal, time limit, results, back to menu | Tested | Both modes, three rounds in a row |
@@ -30,10 +32,19 @@ Everything marked Tested was run in Studio on one PC, with simulated devices.
 | Gamepad | Not tested | Studio did not deliver simulated presses. Only menu focus was seen. |
 | Saving | Not tested | Seven unit tests with a stand-in store. No live DataStore. |
 | Sounds | Not tested | They play without errors. Nobody listened. |
-| Reduced Motion | Not tested | |
+| Reduced Motion | Partly tested | Forced on in code: short still title, no camera movement. The device setting itself was not tried. |
 | Real phones, consoles, more than two players, network delay | Not tested | |
 
 ## Log
+
+### 2026-12-23: intro, lobby and the DEADLANDS title (built on place version 26)
+
+- **Unit tests:** 28 passed, 0 failed, after the title change.
+- **Match tests, two clients (pair):** the first run failed 2 of 15 checks: "round starts with one of two ready" and "the ready player and 5 bots are in". The clients had taken 74 seconds to connect, and the first request 52.6 seconds. A second run, with only the title changed in between, passed all 15. The clients connected in 52 seconds and the request took 0.3. A slow PC is the likely cause, but it was not proven.
+- **Match tests, solo and countdown:** 18 of 18 and 3 of 3, with the new intro and lobby, before the title change.
+- **Seen working:** the whole intro, skipping, replaying, lobby, loadout, settings, a round, death screen, results and the return to the lobby.
+- **Devices, simulated:** text was checked on iPhone 7, iPhone 16 Pro Max, Galaxy A06, iPad (9th generation), Galaxy Tab A8 and a 720p screen. The new title was checked on iPhone 7, the iPad and desktop.
+- **Not checked:** real phones, a real controller, and how the music and sounds sound.
 
 ### 2026-12-23: engineering pass (built on place version 26)
 

@@ -1,8 +1,10 @@
 --!strict
--- Every sound in the game. These files ship with Roblox, so there is nothing to upload or license.
+-- Every sound in the game. Most files ship with Roblox. The music and the two impacts are from the Creator Store,
+-- by APM Music and Pro Sound Effects, which Roblox licenses for use in any experience.
 -- To use your own sound, replace a File with "rbxassetid://<your audio ID>".
 local Players = game:GetService("Players")
 local SoundService = game:GetService("SoundService")
+local TweenService = game:GetService("TweenService")
 local player = Players.LocalPlayer
 
 local BUNDLED = "rbxasset://sounds/"
@@ -25,6 +27,13 @@ local SOUNDS: { [string]: { File: string, Speed: number, Volume: number, Voices:
 	Countdown = { File = BUNDLED .. "button.wav", Speed = 1, Volume = 0.4 },
 	Win = { File = BUNDLED .. "victory.wav", Speed = 1, Volume = 0.6 },
 	Lose = { File = BUNDLED .. "bass.wav", Speed = 0.8, Volume = 0.6 },
+	Block = { File = BUNDLED .. "collide.wav", Speed = 0.7, Volume = 0.35 },
+	Impact = { File = "rbxassetid://9113435763", Speed = 1, Volume = 0.7 },
+	Finale = { File = "rbxassetid://9113436052", Speed = 1, Volume = 0.7 },
+}
+local MUSIC: { [string]: { File: string, Volume: number } } = {
+	Intro = { File = "rbxassetid://1843732582", Volume = 0.5 }, -- Heavy Drone 44
+	Lobby = { File = "rbxassetid://1842960025", Volume = 0.35 }, -- Infinite Void
 }
 local HEARING = 160 -- studs
 
@@ -101,5 +110,35 @@ function Sfx.play(name: string, position: Vector3?)
 	using.player.TimePosition = 0
 	using.player:Play()
 end
+
+local tracks: { [string]: AudioPlayer } = {}
+local playing: string? = nil
+local function musicVolume(name: string): number
+	return if name == playing then MUSIC[name].Volume * ((player:GetAttribute("SoundVolume") or 1) :: number) else 0
+end
+
+-- Fades to a track, or to silence when name is nil.
+function Sfx.music(name: string?, seconds: number)
+	if name == playing then return end
+	playing = name
+	if name and not tracks[name] then
+		local new = Instance.new("AudioPlayer")
+		new.Name, new.Asset, new.Looping, new.Volume = name .. "Music", MUSIC[name].File, true, 0
+		new.Parent = SoundService
+		wire(new, output :: Instance)
+		tracks[name] = new
+	end
+	if name then tracks[name]:Play() end
+	for key, track in tracks do
+		local fade = TweenService:Create(track, TweenInfo.new(seconds), { Volume = musicVolume(key) })
+		fade.Completed:Once(function(state)
+			if state == Enum.PlaybackState.Completed and key ~= playing then track:Stop() end
+		end)
+		fade:Play()
+	end
+end
+player:GetAttributeChangedSignal("SoundVolume"):Connect(function()
+	for key, track in tracks do track.Volume = musicVolume(key) end
+end)
 
 return Sfx

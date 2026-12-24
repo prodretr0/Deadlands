@@ -1,4 +1,10 @@
 {
+ "children": [
+  {
+   "class": "LocalScript",
+   "name": "Loading"
+  }
+ ],
  "class": "ReplicatedFirst",
  "name": "ReplicatedFirst",
  "properties": {

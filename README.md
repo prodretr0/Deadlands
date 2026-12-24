@@ -2,20 +2,25 @@
 
 A fast, third-person arena shooter for Roblox with a neon arcade look. Pick two guns and a gadget, press DEPLOY, and fight short rounds of Free-For-All or Team Deathmatch. Playing alone? Bots fill the match.
 
-![A Free-For-All round in the arena](art/game/match-ffa.jpg)
+![The lobby, with the player's own avatar in a neon arcade](art/game/menu.jpg)
 
-**Status:** early development. Every round scenario passes in Studio with one and two players. It has not been tested on a published server or on real phones and controllers. See [production readiness](docs/PRODUCTION_READINESS.md). In Studio the place is called "Arcade Shooter", and the menu says "BLOCK BLASTERS".
+**Status:** early development. Every round scenario passes in Studio with one and two players. It has not been tested on a published server or on real phones and controllers. See [production readiness](docs/PRODUCTION_READINESS.md). In Studio the place is still called "Arcade Shooter".
 
 ## How a round plays
 
-1. **Set up.** Choose a primary, a secondary and a gadget on the loadout screen.
-2. **Deploy.** A short countdown starts when someone is ready. You can also join a round that is already running.
-3. **Fight.** The game picks a mode. First to 25 kills wins Free-For-All, and first team to 40 wins Team Deathmatch. Rounds last up to 4 minutes.
-4. **Results.** See who won, earn XP toward your next level, then return to the menu.
+1. **Arrive.** A short intro plays, then the lobby opens with your own avatar on the platform. Any key, click or tap skips the intro.
+2. **Set up.** Choose a primary, a secondary and a gadget on the loadout screen.
+3. **Deploy.** A short countdown starts when someone is ready. You can also join a round that is already running.
+4. **Fight.** The game picks a mode. First to 25 kills wins Free-For-All, and first team to 40 wins Team Deathmatch. Rounds last up to 4 minutes.
+5. **Results.** See who won, earn XP toward your next level, then return to the menu.
 
-| Loadout | Menu |
+| Intro | Inside the hall |
 |---|---|
-| ![The loadout screen showing the Cannon](art/game/loadout.jpg) | ![The main menu](art/game/menu.jpg) |
+| ![The DEADLANDS logo in the intro](art/game/intro-logo.jpg) | ![The avatar with arms out in the arcade hall](art/game/intro-hall.jpg) |
+
+| Loadout | A round |
+|---|---|
+| ![The loadout screen showing the Cannon](art/game/loadout.jpg) | ![A Free-For-All round in the arena](art/game/match-ffa.jpg) |
 
 | Phone | Settings |
 |---|---|
@@ -56,9 +61,10 @@ AIM, SPRINT and CROUCH stay on until you tap them again. Gamepad controls are in
 | [`docs/Verification.md`](docs/Verification.md) | What has been tested, and what has not |
 | [`docs/Dev-Workflow.md`](docs/Dev-Workflow.md) | How to make, test and record a change |
 | [`docs/RESTORE.md`](docs/RESTORE.md) | What the backup covers and how to restore it |
-| [`src/`](src/) | All 81 scripts, in folders that match the game tree |
+| [`src/`](src/) | All 86 scripts, in folders that match the game tree |
 | [`tree/`](tree/) | Objects and properties for each Roblox service |
 | [`art/game/`](art/game/) | In-game screenshots |
+| [`art/blender/`](art/blender/) | The script and models for the 3D menu |
 | [`tools/verify.py`](tools/verify.py) | Checks every script against the hash taken in Studio |
 | [`CHANGELOG.md`](CHANGELOG.md) | What changed, newest first |
 
@@ -72,7 +78,9 @@ The game is edited in Roblox Studio, so changing a file in `src/` does not chang
 | Gadgets | `ReplicatedStorage.EquipmentConfig` |
 | Bot skill and difficulty | `ServerScriptService.BotSettings` |
 | XP and levels | `ReplicatedStorage.Progress` |
-| Sounds | `StarterPlayerScripts.Sfx` |
+| Sounds and music | `StarterPlayerScripts.Sfx` |
+| Title | `ROWS` in `StarterPlayerScripts.Logo`. Every letter needs a model in `ReplicatedStorage.MenuKit`. |
+| Intro timing and camera shots | The top of `StarterPlayerScripts.Intro` |
 | Menu and HUD colours | The top of `StarterPlayerScripts.Neon` |
 | Round length and kill goals | The top of `ServerScriptService.MatchService` |
 | Movement speeds | The top of `ReplicatedStorage.Simulation.Movement` |

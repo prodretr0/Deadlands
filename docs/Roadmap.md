@@ -15,12 +15,13 @@ The order of work suggested by the [audit](AUDIT.md). The ID after an item is it
 - [x] Add phone buttons for aim, sprint and crouch, and fix overlaps (H3)
 - [x] Make menu text readable on phones (M11)
 - [x] Rebuild the menu and HUD
+- [x] Add an intro and a lobby with the player's avatar
 
 ## 1. Built, but still needs a real test
 
 - [ ] Saving, on a private published server (M8)
 - [ ] The menu and controls with a real controller
-- [ ] How the combat sounds sound together (M10)
+- [ ] How the music and combat sounds sound together (M10)
 - [ ] Memory over a long session (M5)
 - [ ] Rounds with 4 to 12 real players
 - [ ] A real, weak phone
@@ -28,6 +29,7 @@ The order of work suggested by the [audit](AUDIT.md). The ID after an item is it
 ## 2. Finish
 
 - [ ] Lower Max Players to about 12 (M7)
+- [ ] Rename the experience to Deadlands on the Creator Dashboard (L9)
 - [ ] Replace many-part weapons with meshes (M9)
 - [ ] Touch buttons for holster and shoulder swap
 
@@ -40,7 +42,6 @@ The order of work suggested by the [audit](AUDIT.md). The ID after an item is it
 
 ## Decisions for the owner
 
-- Which name to use everywhere: Deadlands, Arcade Shooter or BLOCK BLASTERS (L9)
 - What players earn and spend, if anything
 - Whether to add more maps and modes
 - When to make this repo private

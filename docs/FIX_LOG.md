@@ -8,7 +8,10 @@ Weapon damage, magazines, fire rates, ranges and movement speeds were not change
 
 | Problem | Fix | Where |
 |---|---|---|
-| Flat menu | 3D arcade, metal plates and moving light, with the same layout | `MainMenu`, `ArcadeStage`, `Plates`, `Neon` |
+| No opening | A 20-second intro that can be skipped and replayed | `Intro`, `Logo`, `Loading` |
+| Flat menu without a character | A 3D arcade hall with the player's own avatar | `MainMenu`, `ArcadeStage`, `LobbyAvatar`, `Kit` |
+| Flat panels | Metal plates modelled in Blender, with moving light | `Plates`, `Neon` |
+| Three names for one game (L9) | The title is DEADLANDS | `Logo` |
 | Health, ammo, gadget and score were drawn by three scripts | One HUD script owns them | `BattleHud` |
 | The crosshair was a "+" character | It opens with spread, recoil and movement, and marks hits and headshots | `RifleClient` |
 | No kill feed, death screen, scoreboard or damage direction | Added | `BattleHud` |
@@ -18,7 +21,12 @@ Bugs found while testing the new interface, all fixed:
 
 | Bug | Cause |
 |---|---|
-| On phones with a notch, metal plates sat 62 pixels away from their text | The camera's viewport starts inside the notch, but the menu starts at the edge of the screen |
+| On some phones, metal plates sat away from their text | The 3D picture fills the whole display, but the code measured from the safe area |
+| DEPLOY was hard to read for the first seconds | It depended on lamps that fade in slowly after a camera jump. It now has its own colour. |
+| Joining a running round could leave a black screen for up to 25 seconds | The loading cover was only removed by the intro |
+| The title jumped sideways as it moved to the corner | Its rows switched from centred to left-aligned in one frame |
+| Level and XP text overlapped on phones | They shared one line. The XP text moved under the bar. |
+| Gadget models covered their own names | They were sized by width only |
 | The admin button covered loadout stats and a slider on phones | It now shows only on the home screen and during a round |
 | Touch buttons showed through the results board | They are hidden while results are shown |
 | The menu floor cut through the lower buttons | The floor was lowered |

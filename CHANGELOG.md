@@ -7,7 +7,11 @@ All notable changes to the game and this repo. Newest first. "Place version" is 
 Full list with reasons: [fix log](docs/FIX_LOG.md).
 
 ### Added
-- A 3D arcade menu with real metal panels and moving light, and a matching animated HUD.
+- An intro when a player joins: a studio card, the logo building itself from blocks, and three camera shots of the hall. It can be skipped, and replayed from Settings.
+- A lobby in a 3D arcade hall, with the player's own avatar holding the chosen gun. Drag to turn it.
+- Models made in Blender for the panels, logo, hall and city. Sources are in `art/blender/`.
+- Music for the intro and the lobby.
+- Metal panels with moving light in the menu, and a matching animated HUD.
 - Kill feed, death screen, scoreboard, damage direction and a crosshair that shows spread and hits.
 - Combat sounds and a volume setting.
 - Saved settings, loadout, stats, XP and levels.
@@ -17,6 +21,7 @@ Full list with reasons: [fix log](docs/FIX_LOG.md).
 - Docs: master audit, security, performance, multiplayer test plan, fix log and production readiness.
 
 ### Changed
+- The title is now DEADLANDS instead of BLOCK BLASTERS.
 - Hitboxes follow crouching and sliding.
 - Bots fill empty places and keep teams even.
 - Weapon models are built on each client.
