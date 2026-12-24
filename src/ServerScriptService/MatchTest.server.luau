@@ -1,0 +1,199 @@
+-- Multi-client test of the match loop. Does nothing unless started by StudioTestService (see docs/MULTIPLAYER_TEST_PLAN.md).
+local StudioTestService = game:GetService("StudioTestService")
+local ok, args = pcall(StudioTestService.GetTestArgs, StudioTestService)
+if not ok or type(args) ~= "table" or args.suite ~= "deadlands" then return end
+
+local Players = game:GetService("Players")
+local ServerStorage = game:GetService("ServerStorage")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Match = ReplicatedStorage:WaitForChild("Match")
+local Damage = require(ReplicatedStorage.Simulation.Damage)
+local results, order = {}, Instance.new("RemoteEvent")
+order.Name = "TestOrder"
+order.Parent = ReplicatedStorage
+local here = {}
+order.OnServerEvent:Connect(function(player) here[player] = true end)
+
+local function check(name, good, detail) table.insert(results, `{if good then "PASS" else "FAIL"}  {name}{if detail ~= nil then "  (" .. tostring(detail) .. ")" else ""}`) end
+local function wait(seconds, test)
+	local start = os.clock()
+	while os.clock() - start < seconds do
+		if test() then return true, os.clock() - start end
+		task.wait(0.05)
+	end
+	return test() and true or false, os.clock() - start
+end
+local function phase(name) return function() return Match:GetAttribute("Phase") == name end end
+local function bots(team)
+	local n = 0
+	for _, bot in workspace.Bots:GetChildren() do if not team or bot:GetAttribute("Team") == team then n += 1 end end
+	return n
+end
+local function alive(player)
+	local h = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+	return h ~= nil and h.Health > 0 and player.Character:FindFirstChild("HumanoidRootPart") ~= nil
+end
+local function root(player) return player.Character.HumanoidRootPart end
+local function hurt(target, player, amount)
+	target:SetAttribute("ProtectedUntil", 0)
+	Damage.deal(target, player.UserId, amount, "Ashwrit", false)
+end
+
+local function enemyBot(team)
+	for _, bot in workspace.Bots:GetChildren() do
+		if (team == nil or bot:GetAttribute("Team") ~= team) and bot.Humanoid.Health > 0 then return bot end
+	end
+	return nil
+end
+local function start(mode, players)
+	ServerStorage:SetAttribute("NextMode", mode)
+	for _, player in players do order:FireClient(player, "Ready") end
+	-- slow computers take a while to run a second window, so that delay is not held against the game
+	for _, player in players do wait(60, function() return player:GetAttribute("Ready") end) end
+	return wait(20, phase("Playing"))
+end
+
+local parts = {}
+
+-- One window: everything that does not need a second person.
+function parts.solo(p)
+	ServerStorage:SetAttribute("RoundTime", 35)
+	check("round starts", start(1, { p[1] }))
+	check("one player: gets a character and 5 bots", wait(8, function() return alive(p[1]) and bots() == 5 end), bots())
+	order:FireClient(p[1], "Cheat")
+	task.wait(1)
+	check("invalid, late and spammed requests are refused", p[1]:GetAttribute("Primary") == 1 and p[1]:GetAttribute("InMatch") and p[1]:GetAttribute("Kills") == 0)
+
+	local deaths = p[1]:GetAttribute("Deaths")
+	p[1].Character.Humanoid.Health = 0
+	for _, bot in workspace.Bots:GetChildren() do bot.Humanoid.Health = 0 end
+	local back, took = wait(12, function()
+		local n = 0
+		for _, bot in workspace.Bots:GetChildren() do if bot.Humanoid.Health > 0 then n += 1 end end
+		return alive(p[1]) and n == 5
+	end)
+	check("everyone dies at once: everyone comes back", back, `{math.round(took * 10) / 10} s`)
+	check("one death counted, no free kills", p[1]:GetAttribute("Deaths") == deaths + 1 and p[1]:GetAttribute("Kills") == 0)
+
+	-- healing used to undo a death when the server froze right after it
+	local body = p[1].Character
+	deaths = p[1]:GetAttribute("Deaths")
+	body.Humanoid.Health = 60
+	task.wait(0.5)
+	body.Humanoid.Health = 0
+	local froze = os.clock()
+	while os.clock() - froze < 2 do end
+	task.wait(0.5)
+	check("a death counts even if the server freezes", p[1]:GetAttribute("Deaths") == deaths + 1 and body.Humanoid.Health <= 0, `health {body.Humanoid.Health}`)
+	wait(8, function() return alive(p[1]) end)
+
+	workspace.Bots:GetChildren()[1]:Destroy()
+	workspace.Bots:GetChildren()[1].HumanoidRootPart:Destroy()
+	check("broken bots are replaced", wait(5, function()
+		if bots() ~= 5 then return false end
+		for _, bot in workspace.Bots:GetChildren() do if not bot:FindFirstChild("HumanoidRootPart") then return false end end
+		return true
+	end), bots())
+	hurt(enemyBot(nil).HumanoidRootPart, p[1], 1000)
+	check("time runs out: results", wait(30, phase("Results")), Match:GetAttribute("Message"))
+	check("stats counted once", p[1]:GetAttribute("TotalMatches") == 1 and p[1]:GetAttribute("TotalKills") == p[1]:GetAttribute("Kills") and p[1]:GetAttribute("TotalXP") > 0, `{p[1]:GetAttribute("TotalXP")} XP`)
+	check("back to the lobby, cleaned up", wait(12, phase("Lobby")) and bots() == 0 and p[1].Character == nil and not p[1]:GetAttribute("InMatch"))
+
+	ServerStorage:SetAttribute("Goal", 3)
+	ServerStorage:SetAttribute("RoundTime", 240)
+	check("second round in a row: Team Deathmatch", start(2, { p[1] }) and Match:GetAttribute("Mode") == "Team Deathmatch")
+	check("teams are even: 3 against 3", wait(8, function() return alive(p[1]) and bots() == 5 and math.abs(bots("Red") - bots("Blue")) == 1 end), `{bots("Red")} / {bots("Blue")} bots`)
+	check("scores reset between rounds", p[1]:GetAttribute("Kills") == 0 and Match:GetAttribute("RedScore") == 0)
+	local mine = p[1]:GetAttribute("Team")
+	for _ = 1, 5 do
+		local bot = enemyBot(mine)
+		if bot then hurt(bot.HumanoidRootPart, p[1], 1000) end
+		task.wait(0.3)
+	end
+	check("kill goal ends the round, extra kills do not count", wait(5, phase("Results")) and Match:GetAttribute(mine .. "Score") == 3, Match:GetAttribute("Message"))
+	check("the right team wins", p[1]:GetAttribute("Result") == "Won" and p[1]:GetAttribute("TotalWins") >= 1)
+
+	ServerStorage:SetAttribute("Goal", nil)
+	wait(12, phase("Lobby"))
+	check("third round in a row starts", start(2, { p[1] }) and wait(8, function() return alive(p[1]) and bots() == 5 end))
+	local arena = workspace.TestArena
+	arena.Name = "Broken"
+	workspace.Bots:GetChildren()[1]:Destroy()
+	check("server error: round is reset, player kept ready", wait(6, phase("Lobby")) and not p[1]:GetAttribute("InMatch") and p[1]:GetAttribute("Ready"))
+	arena.Name = "TestArena"
+	check("the next round starts by itself", wait(20, phase("Playing")) and wait(8, function() return alive(p[1]) end))
+end
+
+-- Two clients: joining, credit between people, teams and leaving in combat.
+function parts.pair(p)
+	order:FireClient(p[1], "Ready")
+	ServerStorage:SetAttribute("NextMode", 1)
+	local heard1, delay1 = wait(60, function() return p[1]:GetAttribute("Ready") end)
+	check("the first client's request arrives", heard1, `{math.round(delay1 * 10) / 10} s`)
+	local began, delay2 = wait(20, phase("Playing"))
+	check("round starts with one of two ready", began, `{math.round(delay2 * 10) / 10} s`)
+	local spawned, delay3 = wait(30, function() return alive(p[1]) and bots() == 5 end)
+	check("the ready player and 5 bots are in", spawned, `{math.round(delay3 * 10) / 10} s, {bots()} bots`)
+	check("a player who is not ready stays in the menu", not p[2]:GetAttribute("InMatch") and p[2].Character == nil)
+	order:FireClient(p[2], "Ready")
+	local heard, delay = wait(60, function() return p[2]:GetAttribute("Ready") end)
+	check("the second client's request arrives", heard, `{math.round(delay * 10) / 10} s`)
+	check("join mid-match: in, and a bot makes room", wait(10, function() return alive(p[2]) and bots() == 4 end), bots())
+	local kills, deaths = p[1]:GetAttribute("Kills"), p[2]:GetAttribute("Deaths")
+	local body, begun = p[2].Character, os.clock()
+	hurt(root(p[2]), p[1], 10)
+	task.wait(0.2)
+	local health, hitAt = body.Humanoid.Health, os.clock() - begun
+	body.Humanoid.Health = 0
+	task.wait(0.3)
+	check("reset in combat: attacker gets the kill, one death", p[1]:GetAttribute("Kills") == kills + 1 and p[2]:GetAttribute("Deaths") == deaths + 1,
+		`kills {kills} to {p[1]:GetAttribute("Kills")}, deaths {deaths} to {p[2]:GetAttribute("Deaths")}, health {health} after the hit and {body:FindFirstChild("Humanoid") and body.Humanoid.Health} after the reset, same body {p[2].Character == body}, {math.round(hitAt * 100) / 100} s and {math.round((os.clock() - begun) * 100) / 100} s`)
+	check("and comes back", wait(8, function() return alive(p[2]) end))
+	ServerStorage:SetAttribute("EndRound", true)
+	check("round ends early on request", wait(3, phase("Results")), Match:GetAttribute("Message"))
+	check("winner and loser recorded", p[1]:GetAttribute("Result") == "Won" and p[2]:GetAttribute("Result") == "Lost")
+	wait(12, phase("Lobby"))
+	check("two players: opposite teams, 3 against 3", start(2, p) and wait(8, function() return alive(p[1]) and alive(p[2]) and bots("Red") == 2 and bots("Blue") == 2 end) and p[1]:GetAttribute("Team") ~= p[2]:GetAttribute("Team"))
+	kills = p[1]:GetAttribute("Kills")
+	hurt(root(p[2]), p[1], 10)
+	task.wait(0.2)
+	p[2]:Kick("test")
+	check("disconnect in combat: attacker gets the kill", wait(5, function() return p[1]:GetAttribute("Kills") == kills + 1 end))
+	check("a team loses its only player: bots even it out", wait(6, function() return #Players:GetPlayers() == 1 and bots() == 5 and math.abs(bots("Red") - bots("Blue")) == 1 end), `{bots("Red")} / {bots("Blue")}`)
+	p[1]:Kick("test")
+	check("everyone leaves: round ends and bots are removed", wait(20, phase("Lobby")) and bots() == 0)
+end
+
+-- Two clients, short: someone readies up and leaves before the round.
+function parts.countdown(p)
+	order:FireClient(p[1], "Ready")
+	order:FireClient(p[2], "Ready")
+	check("both ready", wait(60, function() return p[1]:GetAttribute("Ready") and p[2]:GetAttribute("Ready") end))
+	p[2]:Kick("test")
+	check("disconnect in countdown: round still starts", wait(20, phase("Playing")) and wait(8, function() return alive(p[1]) and bots() == 5 end), bots())
+end
+
+local logs = {}
+game:GetService("LogService").MessageOut:Connect(function(message, kind)
+	if (kind == Enum.MessageType.MessageError or kind == Enum.MessageType.MessageWarning) and #logs < 12 then table.insert(logs, "LOG   " .. string.sub(message, 1, 300)) end
+end)
+
+local function run()
+	ServerStorage:SetAttribute("BotDamageScale", 0) -- bots move and shoot but do not disturb the counts
+	local want = if args.part == "solo" then 1 else 2
+	local joined, seconds = wait(240, function() return #Players:GetPlayers() == want end)
+	check("clients connect", joined, `{#Players:GetPlayers()} in {math.round(seconds)} s`)
+	if not joined then return end
+	local p = Players:GetPlayers()
+	table.sort(p, function(x, y) return x.Name < y.Name end)
+	for _, player in p do
+		if not wait(120, function() return here[player] and player:GetAttribute("DataLoaded") end) then check("client loaded", false) end
+	end
+	task.wait(1)
+	parts[args.part](p)
+end
+
+local good, problem = xpcall(run, debug.traceback)
+if not good then check("test ran to the end", false, problem) end
+for _, line in logs do table.insert(results, line) end
+StudioTestService:EndTest(results)

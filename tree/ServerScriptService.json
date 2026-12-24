@@ -19,6 +19,22 @@
   {
    "class": "Script",
    "name": "AdminService"
+  },
+  {
+   "class": "ModuleScript",
+   "name": "RateLimiter"
+  },
+  {
+   "class": "ModuleScript",
+   "name": "MatchRules"
+  },
+  {
+   "class": "ModuleScript",
+   "name": "PlayerData"
+  },
+  {
+   "class": "Script",
+   "name": "MatchTest"
   }
  ],
  "class": "ServerScriptService",

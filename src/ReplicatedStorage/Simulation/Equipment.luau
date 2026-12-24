@@ -2,7 +2,11 @@
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local Debris = game:GetService("Debris")
-local Gear = require(game:GetService("ReplicatedStorage").EquipmentConfig)
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Gear = require(ReplicatedStorage:WaitForChild("EquipmentConfig"))
+local Rules = require(script.Parent:WaitForChild("CombatRules"))
+local Hitboxes = require(script.Parent:WaitForChild("Hitboxes"))
+local Damage = require(script.Parent:WaitForChild("Damage"))
 
 local group = {}
 
@@ -38,25 +42,28 @@ function group.SimulatePlayer(player, humanoid, root, context, _dt)
 		elseif gear.Name == "Light Dash" then
 			local direction = humanoid.MoveDirection
 			if direction.Magnitude < 0.1 then direction = root.CFrame.LookVector end
-			humanoid:SetAttribute("DashDirection", (direction * Vector3.new(1, 0, 1)).Unit)
-			dashUntil = now + gear.Duration
+			local flat = direction * Vector3.new(1, 0, 1)
+			if flat.Magnitude > 0.01 then -- a zero vector has no direction
+				humanoid:SetAttribute("DashDirection", flat.Unit)
+				dashUntil = now + gear.Duration
+			end
 		elseif gear.Name == "Grenade" then
 			local aim = context:FindFirstChild("AimAction")
 			local origin = root.Position + Vector3.new(0, 2, 0)
-			local point = aim and aim:GetState() or Vector3.zero
-			local offset = point - origin
-			local direction = if point ~= Vector3.zero and offset.Magnitude > 0.1 and offset.Magnitude < 5000 then offset.Unit else root.CFrame.LookVector
+			local point = aim and aim:GetState()
+			local direction = if Rules.validAim(point, origin) then (point - origin).Unit else root.CFrame.LookVector
 			humanoid:SetAttribute("GrenadeVelocity", direction * 80 + Vector3.new(0, 22, 0))
 			humanoid:SetAttribute("GrenadeCount", (humanoid:GetAttribute("GrenadeCount") or 0) + 1)
+			root:SetAttribute("ProtectedUntil", 0) -- attacking ends spawn protection
 		end
 	end
 	humanoid:SetAttribute("EquipWasHeld", use)
 
-	if held(context, "FireAction") then cloakUntil = 0 end
+	if held(context, "FireAction") and not root:GetAttribute("Holstered") then cloakUntil = 0 end
 
-	if now < dashUntil then
+	local direction = humanoid:GetAttribute("DashDirection")
+	if now < dashUntil and direction then
 		local speed = Gear[4].Speed
-		local direction = humanoid:GetAttribute("DashDirection")
 		root.AssemblyLinearVelocity = direction * speed + Vector3.new(0, math.max(root.AssemblyLinearVelocity.Y, 0), 0)
 		humanoid.WalkSpeed = speed
 	end
@@ -84,58 +91,51 @@ local function effectPart(props)
 end
 
 local function explode(player, position, gear)
-	local blast = effectPart({ Shape = Enum.PartType.Ball, Size = Vector3.one * gear.Radius * 1.4, Position = position, Color = gear.Color, Transparency = 0.5 })
+	-- clients see this part appear and play the sound
+	local blast = effectPart({ Name = "Blast", Shape = Enum.PartType.Ball, Size = Vector3.one * gear.Radius * 1.4, Position = position, Color = gear.Color, Transparency = 0.5 })
 	blast.Parent = workspace
 	Debris:AddItem(blast, 0.2)
 
-	local fighters = {}
-	for _, other in Players:GetPlayers() do
-		if other.Character then table.insert(fighters, other.Character) end
-	end
-	local botFolder = workspace:FindFirstChild("Bots")
-	if botFolder then
-		for _, bot in botFolder:GetChildren() do table.insert(fighters, bot) end
-	end
-	local dummies = workspace:FindFirstChild("TargetDummies")
-	if dummies then
-		for _, dummy in dummies:GetChildren() do table.insert(fighters, dummy) end
-	end
-	local walls = RaycastParams.new()
-	walls.FilterType = Enum.RaycastFilterType.Exclude
-	walls.FilterDescendantsInstances = fighters
-
-	for _, model in fighters do
-		local root = model:FindFirstChild("HumanoidRootPart")
+	local scene = Hitboxes.scene()
+	local team = player:GetAttribute("Team")
+	for _, model in scene.models do
+		local root = Hitboxes.rootOf(model)
 		if not root then continue end
-		local offset = root.Position - position
-		if offset.Magnitude > gear.Radius or workspace:Raycast(position, offset, walls) then continue end
-		local victim = Players:GetPlayerFromCharacter(model)
-		local victimTeam
-		if victim then victimTeam = victim:GetAttribute("Team") else victimTeam = model:GetAttribute("Team") end
-		if victim ~= player and player:GetAttribute("Team") and victimTeam == player:GetAttribute("Team") then continue end
-		root:SetAttribute("LastAttacker", player.UserId)
-		root:SetAttribute("DamageTaken", (root:GetAttribute("DamageTaken") or 0) + gear.Damage * (1 - 0.6 * offset.Magnitude / gear.Radius))
-		local thrower = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
-		if thrower and victim ~= player then
-			thrower:SetAttribute("HitCount", (thrower:GetAttribute("HitCount") or 0) + 1)
-		end
+		local offset = Hitboxes.center(root) - position
+		local damage = Rules.blast(gear.Damage, gear.Radius, offset.Magnitude)
+		if damage <= 0 or workspace:Raycast(position, offset, scene.params) then continue end
+		-- it can hurt you, but not your team
+		if model ~= player.Character and Hitboxes.friends(team, Hitboxes.teamOf(model)) then continue end
+		Damage.deal(root, player.UserId, damage, gear.Name, false)
 	end
 end
 
 function group.Start()
 	if not RunService:IsServer() then return end
 	local gear = Gear[2]
-	local thrown = setmetatable({}, { __mode = "k" })
+	local thrown = {} -- [player] = { humanoid, count } already thrown
+	Players.PlayerRemoving:Connect(function(player) thrown[player] = nil end)
 	local grenades = {}
 
+	local match = ReplicatedStorage:WaitForChild("Match")
 	RunService.PostSimulation:Connect(function(dt)
+		-- nothing thrown in one round may land in the next
+		if match:GetAttribute("Phase") == "Lobby" then
+			for _, grenade in grenades do grenade.part:Destroy() end
+			table.clear(grenades)
+		end
 		for _, player in Players:GetPlayers() do
 			local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
 			local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
 			if not root or not humanoid then continue end
 			local count = humanoid:GetAttribute("GrenadeCount") or 0
-			if count > (thrown[humanoid] or 0) then
-				thrown[humanoid] = count
+			local done = thrown[player]
+			if not done or done.humanoid ~= humanoid then
+				done = { humanoid = humanoid, count = 0 }
+				thrown[player] = done
+			end
+			if count > done.count then
+				done.count = count
 				local part = effectPart({ Name = "Grenade", Shape = Enum.PartType.Ball, Size = Vector3.one * 0.9, Position = root.Position + Vector3.new(0, 2, 0), Color = gear.Color })
 				part.Parent = workspace
 				table.insert(grenades, { part = part, player = player, velocity = humanoid:GetAttribute("GrenadeVelocity"), fuse = gear.Fuse })

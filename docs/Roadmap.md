@@ -1,42 +1,49 @@
 # Roadmap
 
-The order of work suggested by the [audit](AUDIT.md). The ID after an item is its finding in the audit. Tick an item only when it has been playtested and logged in [Verification](Verification.md).
+The order of work suggested by the [audit](AUDIT.md). The ID after an item is its finding in the audit. An item is ticked only when it was tested in Studio and logged in [Verification](Verification.md).
 
-## 1. Fair fights
+## Done
 
-- [ ] Lock loadout and gadget choices during a round (H4)
-- [ ] Keep the fire delay when swapping weapons (M1)
-- [ ] Make the hitbox follow crouch and slide (H1)
-- [ ] Count kills when a hurt player resets (M2)
-- [ ] Choose safer spawns and add short spawn protection (M6)
+- [x] Lock loadout and gadget choices during a round (H4)
+- [x] Keep the fire delay when swapping weapons (M1)
+- [x] Make the hitbox follow crouch and slide (H1)
+- [x] Count kills when a hurt player resets (M2)
+- [x] Choose safer spawns and add short spawn protection (M6)
+- [x] Add bots based on how many players are ready (H2)
+- [x] Keep rounds running after an error (M3)
+- [x] Let late players join (M4)
+- [x] Add phone buttons for aim, sprint and crouch, and fix overlaps (H3)
+- [x] Make menu text readable on phones (M11)
+- [x] Rebuild the menu and HUD
+- [x] Add an intro and a lobby with the player's avatar
+- [x] Replace many-part weapons with meshes (M9)
+- [x] Stop healing from undoing a death when the server stalls
+- [x] Name the guns, sort them into categories and grow to 24
 
-## 2. Rounds that always work
+## 1. Built, but still needs a real test
 
-- [ ] Add bots based on how many players are ready (H2)
-- [ ] Keep rounds running after an error (M3)
-- [ ] Let late players join or spectate (M4)
-- [ ] Set a server size that suits the arena (M7)
-- [ ] Test with two or more real players
+- [ ] Saving, on a private published server (M8)
+- [ ] The menu and controls with a real controller
+- [ ] How the music and combat sounds sound together (M10)
+- [ ] Memory over a long session (M5)
+- [ ] Rounds with 4 to 12 real players, including the balance of the 18 new guns
+- [ ] A real, weak phone
 
-## 3. Every device
+## 2. Finish
 
-- [ ] Add phone buttons for aim, sprint and crouch, and fix overlaps (H3)
-- [ ] Make menu text readable on phones (M11)
-- [ ] Test the menu and controls with a gamepad
+- [ ] Lower Max Players to about 12 (M7)
+- [ ] Rename the experience to Deadlands on the Creator Dashboard (L9)
+- [ ] Touch buttons for holster and shoulder swap
 
-## 4. Performance
+## 3. Ideas
 
-- [ ] Fix the memory leak in `RifleClient` (M5)
-- [ ] Replace many-part weapons with meshes (M9)
-
-## 5. Reasons to come back
-
-- [ ] Add combat sounds (M10)
-- [ ] Save settings and loadout (M8)
+- [ ] Something to unlock with levels
+- [ ] Spectating
+- [ ] Lag compensation, if real players report missed shots
+- [ ] A second map
 
 ## Decisions for the owner
 
-- Which name to use everywhere: Deadlands, Arcade Shooter or BLOCK BLASTERS (L9)
 - What players earn and spend, if anything
 - Whether to add more maps and modes
 - When to make this repo private

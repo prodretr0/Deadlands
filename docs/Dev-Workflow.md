@@ -6,7 +6,7 @@ The game is edited in Roblox Studio. This repo holds a checked copy of the code,
 
 1. Pick an item from the [roadmap](Roadmap.md).
 2. In Studio, use **File > Save to File** to keep a copy you can go back to.
-3. Make the change and playtest it.
+3. Make the change and playtest it. Then run the unit tests and the match tests in the [test plan](MULTIPLAYER_TEST_PLAN.md).
 4. Log what you saw in [Verification](Verification.md), including what you did not test.
 5. Export the changed scripts to `src/`, and update `manifest.json` and `tree/` in the same commit.
 6. Add an entry to the [changelog](../CHANGELOG.md).

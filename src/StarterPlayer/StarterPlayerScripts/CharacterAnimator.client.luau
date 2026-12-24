@@ -3,6 +3,8 @@ local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local Animations = game:GetService("ReplicatedStorage"):WaitForChild("Animations")
 local Rig = require(Animations:WaitForChild("Rig"))
+local Pose = require(Animations:WaitForChild("Pose")) -- shared with the server's hitboxes
+local buildWeapon = require(game:GetService("ReplicatedStorage"):WaitForChild("WeaponModels"))
 
 local sets = {}
 for _, folder in { "Unarmed", "Armed" } do
@@ -15,11 +17,21 @@ end
 local Weapons = require(game:GetService("ReplicatedStorage"):WaitForChild("WeaponConfig"))
 local RUN_SPEED = 21
 
-local function mirror(cf)
-	local x, y, z, a, b, c, d, e, f, g, h, i = cf:GetComponents()
-	return CFrame.new(-x, y, z, a, -b, -c, -d, e, f, -g, h, i)
-end
 local states = {}
+
+-- Puts the right gun in a fighter's hand. The server only sends which gun it is, not its 30 to 60 parts.
+local function holdWeapon(player, character, root)
+	local hand = character:FindFirstChild("Right Arm")
+	local current = character:FindFirstChild("Rifle")
+	local index = root:GetAttribute("Weapon") or (player and player:GetAttribute("Primary")) or 1
+	if root:GetAttribute("Holstered") or not hand or not Weapons[index] then
+		if current then current:Destroy() end
+		return
+	end
+	if current and current:GetAttribute("Index") == index then return end
+	if current then current:Destroy() end
+	buildWeapon(index, hand).Parent = character
+end
 
 local function joint(parent, name, relative)
 	local motor = parent:FindFirstChild(name)
@@ -38,6 +50,12 @@ local function update(player, character, dt)
 	local root = character:FindFirstChild("HumanoidRootPart")
 	local torso = character:FindFirstChild("Torso")
 	if not humanoid or not root or not torso or humanoid.Health <= 0 then return end
+	holdWeapon(player, character, root)
+
+	-- nobody can see a fighter behind the camera, and hits do not depend on the visible body
+	local camera = workspace.CurrentCamera.CFrame
+	local offset = root.Position - camera.Position
+	if player ~= Players.LocalPlayer and offset.Magnitude > 15 and offset.Unit:Dot(camera.LookVector) < 0.2 then return end
 
 	local state = states[character]
 	if not state then
@@ -68,7 +86,7 @@ local function update(player, character, dt)
 		target.RightArm = Rig.arm(1, 90 + state.kick)
 		if not weapon.OneHanded and not weapon.Dual then target.LeftArm = Rig.support(0.2) end
 	end
-	if weapon and weapon.Dual then target.LeftArm = mirror(target.RightArm) end
+	if weapon and weapon.Dual then target.LeftArm = Pose.mirror(target.RightArm) end
 	if humanoid.FloorMaterial == Enum.Material.Air then
 		target.RightLeg, target.LeftLeg = Rig.leg(1, 30), Rig.leg(-1, -15)
 	end
@@ -79,8 +97,9 @@ local function update(player, character, dt)
 	if c > 0.02 or s > 0.02 then
 		local amount = math.clamp(c + s, 0, 1)
 		local step = math.sin(state.phase) * 15 * c * math.min(speed / 8, 1)
-		target.RightLeg = target.RightLeg:Lerp(Rig.leg(1, 50 * c + 70 * s + step), amount)
-		target.LeftLeg = target.LeftLeg:Lerp(Rig.leg(-1, -50 * c + 55 * s - step), amount)
+		local right, left = Pose.legs(c, s, step)
+		target.RightLeg = target.RightLeg:Lerp(right, amount)
+		target.LeftLeg = target.LeftLeg:Lerp(left, amount)
 	end
 
 	-- blend so changes between animations are smooth
@@ -91,19 +110,17 @@ local function update(player, character, dt)
 
 	local pitch = root:GetAttribute("AimPitch") or 0
 	if player == Players.LocalPlayer then pitch = math.asin(workspace.CurrentCamera.CFrame.LookVector.Y) end
-	state.pitch = ease(state.pitch, if rifle and not root:GetAttribute("Sprinting") and not root:GetAttribute("Sliding") then math.clamp(pitch, -1.1, 1.1) else 0, 20, dt)
+	state.pitch = ease(state.pitch, Pose.pitch(pitch, rifle ~= nil and not root:GetAttribute("Sprinting") and not root:GetAttribute("Sliding")), 20, dt)
 	state.lean = ease(state.lean or 0, math.rad(pose.Lean), 10, dt)
 
-	local lean = state.lean + math.rad(22) * s + state.pitch * 0.6
-	local drop = 0.7 * c + 1.2 * s - pose.Bob
-	joint(root, "RootJoint", CFrame.new(0, -drop - 1, 0) * CFrame.Angles(lean, 0, 0) * CFrame.new(0, 1, 0))
-	-- keeps the legs under the body when the torso tilts
-	local level = CFrame.new(0, -1, 0) * CFrame.Angles(-lean, 0, 0) * CFrame.new(0, 1, 0)
+	local lean = Pose.lean(state.lean, s, state.pitch)
+	joint(root, "RootJoint", Pose.torso(Pose.drop(c, s) - pose.Bob, lean))
+	local level = Pose.level(lean)
 	joint(torso, "Right Hip", level * state.RightLeg)
 	joint(torso, "Left Hip", level * state.LeftLeg)
 	joint(torso, "Right Shoulder", state.RightArm)
 	joint(torso, "Left Shoulder", state.LeftArm)
-	joint(torso, "Neck", CFrame.new(0, 1.5, 0) * CFrame.Angles(state.pitch * 0.4, 0, 0))
+	joint(torso, "Neck", Pose.neck(state.pitch))
 	character:SetAttribute("AnimationState", state.name)
 end
 

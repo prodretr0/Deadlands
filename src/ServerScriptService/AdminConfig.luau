@@ -15,7 +15,9 @@ local function adjust(name, default, change, low, high)
 end
 
 local Config = {
-	Admins = { "prodretr0" }, -- usernames, not display names
+	-- The owner of the experience is always an admin. Add other people by user ID, because
+	-- usernames can change hands. A user ID is the number in a Roblox profile link.
+	Admins = {} :: { number },
 	ToggleKey = Enum.KeyCode.P,
 	Title = "ADMIN PANEL",
 	Color = Color3.fromRGB(255, 45, 170),
@@ -61,6 +63,13 @@ Config.Commands = {
 	end },
 	{ Name = "More fighters", Run = function() return adjust("MatchSize", 6, 1, 1, 12) .. " (next round)" end },
 	{ Name = "Fewer fighters", Run = function() return adjust("MatchSize", 6, -1, 1, 12) .. " (next round)" end },
+	{ Name = "Bots: next difficulty", Run = function()
+		local order = { "Easy", "Normal", "Hard" }
+		local now = ServerStorage:GetAttribute("BotDifficulty") or require(script.Parent.BotSettings).Difficulty
+		local new = order[(table.find(order, now) or 2) % #order + 1]
+		ServerStorage:SetAttribute("BotDifficulty", new)
+		return "Bot difficulty = " .. new
+	end },
 	{ Name = "Bots turn faster", Run = function() return adjust("BotTurnSpeed", 200, 40, 40, 720) end },
 	{ Name = "Bots turn slower", Run = function() return adjust("BotTurnSpeed", 200, -40, 40, 720) end },
 	{ Name = "Bots hit harder", Run = function() return adjust("BotDamageScale", 0.6, 0.1, 0, 2) end },

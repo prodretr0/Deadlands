@@ -25,6 +25,50 @@
     {
      "class": "LocalScript",
      "name": "AdminPanel"
+    },
+    {
+     "class": "ModuleScript",
+     "name": "Sfx"
+    },
+    {
+     "class": "LocalScript",
+     "name": "BattleHud"
+    },
+    {
+     "class": "LocalScript",
+     "name": "MatchTestClient"
+    },
+    {
+     "class": "ModuleScript",
+     "name": "Device"
+    },
+    {
+     "class": "ModuleScript",
+     "name": "Neon"
+    },
+    {
+     "class": "ModuleScript",
+     "name": "Plates"
+    },
+    {
+     "class": "ModuleScript",
+     "name": "ArcadeStage"
+    },
+    {
+     "class": "ModuleScript",
+     "name": "Kit"
+    },
+    {
+     "class": "ModuleScript",
+     "name": "Logo"
+    },
+    {
+     "class": "ModuleScript",
+     "name": "LobbyAvatar"
+    },
+    {
+     "class": "ModuleScript",
+     "name": "Intro"
     }
    ],
    "class": "StarterPlayerScripts",
@@ -41,6 +85,12 @@
    }
   },
   {
+   "children": [
+    {
+     "class": "Script",
+     "name": "Health"
+    }
+   ],
    "class": "StarterCharacterScripts",
    "name": "StarterCharacterScripts",
    "properties": {

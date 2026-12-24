@@ -1,42 +1,97 @@
 # Game design
 
-This page describes the game as it is built today, in place version 26. Numbers come from the scripts named in each section, so change them there first. Ideas and fixes that are not built yet are in the [roadmap](Roadmap.md).
+This page describes the game as it is built today, built on place version 26. Numbers come from the scripts named in each section, so change them there first. Ideas and fixes that are not built yet are in the [roadmap](Roadmap.md).
 
 ## 1. The game in one paragraph
 
-An arcade-style, third-person arena shooter with a neon menu and blocky weapons. Players pick two guns and a gadget, press DEPLOY, and fight short rounds of Free-For-All or Team Deathmatch. A player alone in a server fights bots.
+A fast, third-person arena shooter set in a neon arcade. Players pick two of 24 original guns and a gadget in a 3D lobby, press DEPLOY, and fight short rounds of Free-For-All or Team Deathmatch. Bots fill empty places. Kills, assists and finished rounds earn XP toward the next level.
 
 ## 2. A round
 
 | Step | What happens |
 |---|---|
-| 1. Menu | Players join without a character. They set up a loadout and press DEPLOY. |
+| 1. Lobby | Players join without a character. A 20-second intro plays, which they can skip. Then they see their avatar, set up a loadout and press DEPLOY. |
 | 2. Countdown | 10 seconds, cut to 3 when everyone is ready. |
 | 3. Mode | Free-For-All or Team Deathmatch, picked at random. |
-| 4. Fight | Up to 4 minutes, or until the kill goal is reached. Fighters return about 2 seconds after being killed. |
-| 5. Results | Shown for 8 seconds, then back to the menu. |
+| 4. Fight | Up to 4 minutes, or until the kill goal is reached. Fighters return about 2 seconds after being killed, far from enemies, with 2 seconds of protection that ends when they attack. Ready players can join until 15 seconds are left. |
+| 5. Results | Shown for 8 seconds, then back to the lobby. |
 
 | Mode | Teams | Goal |
 |---|---|---|
 | Free-For-All | None | 25 kills |
 | Team Deathmatch | Red and Blue, no friendly fire | 40 team kills |
 
+Fighters have 100 health. Players heal 1 a second, and bots do not heal.
+
+A kill counts for whoever hit the victim last in the past 10 seconds, even if the victim resets or leaves. Helping with 25 damage or more is an assist.
+
 Source: `ServerScriptService.MatchService`.
 
 ## 3. Weapons
 
-Each player carries a primary and a secondary, chosen from the same six guns. All six keep firing while the trigger is held.
+Each player carries a primary and a secondary, chosen from the same 24 guns. There are six categories with four guns each. All of them keep firing while the trigger is held. No gun kills a fighter with full health in one body shot.
 
-| Weapon | Damage | Headshot | Magazine | Seconds between shots | Reload | Range (studs) |
-|---|---|---|---|---|---|---|
-| Cannon | 14 | x1.5 | 30 | 0.12 | 1.4 s | 500 |
-| Pistol | 24 | x1.75 | 12 | 0.18 | 1.0 s | 400 |
-| Shotgun | 11 x 8 pellets | x1.25 | 6 | 0.85 | 1.9 s | 120 |
-| Sniper | 75 | x2 | 5 | 1.2 | 2.4 s | 900 |
-| SMG | 9 | x1.4 | 36 | 0.07 | 1.6 s | 220 |
-| Dual Pistols | 18 | x1.5 | 24 | 0.1 | 1.8 s | 300 |
+### Rifles
 
-Source: `ReplicatedStorage.WeaponConfig`.
+| Weapon | Damage | Headshot | Magazine | Seconds between shots | Reload | Range (studs) | Feel |
+|---|---|---|---|---|---|---|---|
+| Ashwrit | 14 | x1.5 | 30 | 0.12 | 1.4 s | 500 | The all-rounder |
+| Duskrattle | 11 | x1.4 | 34 | 0.09 | 1.5 s | 400 | Fast and light, less accurate |
+| Thornvolt | 22 | x1.6 | 20 | 0.2 | 1.6 s | 600 | Slow, hard hits at long range |
+| Marrowhymn | 12 | x1.4 | 55 | 0.11 | 2.6 s | 420 | Huge magazine, slow reload |
+
+### SMGs
+
+| Weapon | Damage | Headshot | Magazine | Seconds between shots | Reload | Range (studs) | Feel |
+|---|---|---|---|---|---|---|---|
+| Buzzgrave | 9 | x1.4 | 36 | 0.07 | 1.6 s | 220 | Close-range hose |
+| Hexwasp | 7 | x1.3 | 45 | 0.05 | 1.9 s | 150 | Fastest gun in the game, short reach |
+| Cindertick | 14 | x1.5 | 25 | 0.11 | 1.4 s | 280 | Accurate, small magazine |
+| Mudvesper | 10 | x1.35 | 60 | 0.085 | 2.4 s | 200 | Biggest magazine |
+
+### Shotguns
+
+| Weapon | Damage | Headshot | Magazine | Seconds between shots | Reload | Range (studs) | Feel |
+|---|---|---|---|---|---|---|---|
+| Gutterbloom | 11 x 8 pellets | x1.25 | 6 | 0.85 | 1.9 s | 120 | Classic pump |
+| Tombspray | 7 x 7 pellets | x1.2 | 12 | 0.42 | 2.4 s | 95 | Drum-fed and quick, weak per shot |
+| Rustchoir | 14 x 6 pellets | x1.3 | 5 | 1 | 2.1 s | 190 | Tight spread, longest reach |
+| Slagknuckle | 9 x 10 pellets | x1.2 | 2 | 0.6 | 1.7 s | 70 | Two shells, point-blank only |
+
+### Snipers
+
+| Weapon | Damage | Headshot | Magazine | Seconds between shots | Reload | Range (studs) | Feel |
+|---|---|---|---|---|---|---|---|
+| Mournline | 75 | x2 | 5 | 1.2 | 2.4 s | 900 | Bolt-action |
+| Needlemoon | 45 | x1.8 | 8 | 0.55 | 2.1 s | 750 | Quicker, lighter hits |
+| Coldparish | 95 | x2 | 3 | 1.7 | 3.0 s | 1000 | Hardest hit, slowest gun |
+| Farlantern | 34 | x1.7 | 12 | 0.36 | 1.9 s | 620 | Rapid shots, lower zoom |
+
+### Pistols
+
+| Weapon | Damage | Headshot | Magazine | Seconds between shots | Reload | Range (studs) | Feel |
+|---|---|---|---|---|---|---|---|
+| Lastcoin | 24 | x1.75 | 12 | 0.18 | 1.0 s | 400 | Quick, reliable sidearm |
+| Bonedial | 45 | x1.8 | 6 | 0.42 | 1.6 s | 450 | Heavy revolver |
+| Pixelfang | 13 | x1.5 | 20 | 0.1 | 1.1 s | 260 | Machine pistol |
+| Hushpenny | 30 | x2 | 9 | 0.26 | 0.9 s | 480 | Quiet and precise, big headshots |
+
+### Duals
+
+| Weapon | Damage | Headshot | Magazine | Seconds between shots | Reload | Range (studs) | Feel |
+|---|---|---|---|---|---|---|---|
+| Salt & Cinder | 18 | x1.5 | 24 | 0.1 | 1.8 s | 300 | Balanced pair |
+| Moth & Ember | 11 | x1.35 | 40 | 0.07 | 2.2 s | 200 | Two machine pistols |
+| Twin Tokens | 36 | x1.5 | 12 | 0.28 | 2.0 s | 350 | Two hand cannons |
+| Crook & Candle | 8 x 5 pellets | x1.2 | 8 | 0.34 | 2.3 s | 100 | Two sawn-off scatterguns |
+
+The original six are Ashwrit (was Cannon), Lastcoin (Pistol), Gutterbloom (Shotgun), Mournline (Sniper), Buzzgrave (SMG) and Salt & Cinder (Dual Pistols). Their numbers did not change.
+
+All names are made up. A web search found no weapon or game using them, but that is not a legal trademark check.
+
+A gun's place in the list is saved in player data. Add new guns at the end, and never reorder or remove one.
+
+Source: `ReplicatedStorage.WeaponConfig` for the numbers, `WeaponCategories` for the categories and `GunKit` for the models.
 
 ## 4. Gadgets
 
@@ -68,7 +123,7 @@ Source: `ReplicatedStorage.Simulation.Movement`.
 
 ## 6. Bots
 
-When one player is in the server, bots fill the match to six fighters. They have a vision cone, hear gunfire, remember where they last saw someone, and need a moment to line up a shot. Their damage is 60% of a player's.
+Bots fill the match to six fighters and keep teams even. They leave as players join. They have a vision cone, hear gunfire, remember where they last saw someone, and need a moment to line up a shot. Their damage is 60% of a player's. Difficulty can be Easy, Normal or Hard, and Normal is the default.
 
 Source: `ServerScriptService.Bots` and `BotSettings`.
 
@@ -76,6 +131,31 @@ Source: `ServerScriptService.Bots` and `BotSettings`.
 
 One map, `Workspace.TestArena`: a walled square of 160 x 160 studs. It has a raised platform with two ramps in the middle, low and tall cover, crates, and 10 spawn points.
 
-## 8. Not in the game yet
+## 8. Progress
 
-There is no saved progress, currency, shop, combat sound or second map.
+| Earned for | XP |
+|---|---|
+| Player kill | 100 (only the first 10 of the same player each round) |
+| Bot kill | 40 |
+| Assist | 40 |
+| Finishing a round | 50 |
+| Winning | 150 more |
+
+Level 2 needs 250 XP, level 3 needs 750 and level 4 needs 1,500. Levels do not unlock anything yet. Settings, loadout and stats are saved.
+
+Source: `ReplicatedStorage.Progress`.
+
+## 9. Music
+
+| Where | Track | Asset ID |
+|---|---|---|
+| Intro | Heavy Drone 44 | 1843732582 |
+| Lobby | Infinite Void | 1842960025 |
+
+Both come from the Roblox audio library. They follow the Sound Volume setting and stop during a round.
+
+Source: `StarterPlayerScripts.Sfx`.
+
+## 10. Not in the game yet
+
+There are no unlocks, currency, shop, spectating or second map.

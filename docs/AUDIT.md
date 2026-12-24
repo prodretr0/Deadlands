@@ -1,5 +1,7 @@
 # Audit: Deadlands (Studio place "Arcade Shooter")
 
+> This is the first audit, from before the fixes. For where each finding stands now, see the [master audit](MASTER_AUDIT.md).
+
 Date: 2026-12-23. Place 78504500204643, universe 10792953636, place version 26.
 
 All 27 active scripts were read in full. The 32 archived scripts were scanned for secrets and suspicious code, but not reviewed for bugs. One solo playtest was run on desktop and on a simulated iPhone 17 Pro. No game code was changed.
@@ -121,7 +123,7 @@ There are no critical findings. The biggest problems are unfair hits on crouchin
 | L6 | Hits are written by the server to predicted parts, which may cause small corrections. | `Combat` 62-75 | Suspected |
 | L7 | Practice-dummy code is unused, because the dummies are archived. | `Combat` 195-221, `Equipment` 99-102 | From code |
 | L8 | 32 old scripts sit in `ServerStorage.Archive`. Git history can replace them once this backup is merged. | `ServerStorage.Archive` | Confirmed |
-| L9 | Three names are in use: Deadlands, Arcade Shooter and BLOCK BLASTERS. | `MainMenu` 121 | Confirmed |
+| L9 | Three names were in use: Deadlands, Arcade Shooter and BLOCK BLASTERS. | `MainMenu` 121 | Confirmed |
 | L10 | Leftover objects: `Terrain."prodretr0's hats"` (a sun-rays effect) and `Camera.EclipseBlastDisplay` (an empty folder). Both look harmless. | Workspace | Confirmed |
 
 ## Area by area

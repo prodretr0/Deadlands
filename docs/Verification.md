@@ -12,24 +12,72 @@ What was actually run and seen, and what is still open. Newest first. Add an ent
 
 ## Current status
 
+Everything marked Tested was run in Studio on one PC, with simulated devices.
+
 | Area | Status | Notes |
 |---|---|---|
-| Menu, loadout and settings screens open | Tested | Desktop, mouse |
-| Ready up, countdown, round start, results, back to menu | Tested | Solo with bots. The round was ended early by a test setting. |
-| Free-For-All and Team Deathmatch start | Tested | Solo with bots |
-| Reaching the kill goal or the time limit | Not tested | |
-| Firing and swapping weapons | Tested | Fired the Sniper, swapped to the Pistol and back. Has a bug, see audit M1. |
-| Firing the other weapons, headshots, reloading | Not tested | |
-| Gadgets | Not tested | Loading the menu and choosing one works |
-| Crouch | Tested | Has a bug, see audit H1 |
-| Sprint and slide | Not tested | |
-| Respawn after a reset | Tested | The new character came back after 3.1 seconds |
-| Phone layout | Tested | Simulated phone only. Has bugs, see audit H3. |
-| Two or more players | Not tested | |
-| Gamepad, console, tablet, real phones | Not tested | |
-| Network delay and full servers | Not tested | |
+| Intro: playing, skipping by key and click, replaying from Settings | Tested | Desktop. The title was also checked on a simulated phone. |
+| Lobby avatar: showing the chosen gun, turning by drag | Tested | |
+| Menu, loadout and settings | Tested | Desktop, three phones, two tablets |
+| Sliders | Tested | Three of the four changed on the server. Field of view was clicked at its default, so no change could show. |
+| Rounds: start, goal, time limit, results, back to menu | Tested | Both modes, three rounds in a row |
+| Joining, leaving and resetting at bad moments | Tested | Two clients. Also with the server frozen for 2 seconds. |
+| Firing, headshots, reloading, swapping | Tested | Ashwrit and Lastcoin measured, under their old names. Thornvolt and the Twin Tokens pair were fired by hand. The others share the same code. |
+| All 24 guns: models, names, stats, choosing them in the menu | Tested | Balance was calculated, not judged by players |
+| Damage Boost | Tested | Used in play |
+| Grenade, Shield, Light Dash, Cloak | Not tested | Maths has unit tests. The gadgets were not used in play. |
+| Sprint, crouch and aim | Tested | |
+| Slide | Not tested | Hitbox has a unit test |
+| Seven touch buttons and the touch scoreboard | Tested | Simulated phone |
+| Keyboard: Tab, R, E and P | Tested | |
+| Gamepad | Not tested | Studio did not deliver simulated presses. Only menu focus was seen. |
+| Saving | Not tested | Seven unit tests with a stand-in store. No live DataStore. |
+| Sounds | Not tested | They play without errors. Nobody listened. |
+| Reduced Motion | Partly tested | Forced on in code: short still title, no camera movement. The device setting itself was not tried. |
+| Real phones, consoles, more than two players, network delay | Not tested | |
 
 ## Log
+
+### 2026-12-23: deaths undone by healing (built on place version 26)
+
+- **Reproduced:** the test set a player's health to 0 and froze the server for 2 seconds. With Roblox's default healing script, 3 of 4 deaths were undone and not counted.
+- **Fixed:** with `StarterCharacterScripts.Health` in its place, all 8 of 8 deaths counted. Healing measured 5.0 health in 6 seconds from half health, the 1 a second it was before.
+- **Unit tests:** 32 passed, 0 failed.
+- **Match tests:** solo 19 of 19, including a new freeze check. Countdown 3 of 3. Pair 15 of 15, twice in a row.
+- **New screenshots:** Free-For-All on desktop and on a simulated iPhone 7. The Twin Tokens pair fired five shots by hand, with no script errors.
+- **Not checked:** a published server.
+
+### 2026-12-23: 24 guns in six categories (built on place version 26)
+
+- **Unit tests:** 32 passed, 0 failed. Four are new. They check names, categories, that saved loadouts still point at the original six, that no two guns share stats, and that every model can be held.
+- **Match tests, solo and countdown:** 18 of 18 and 3 of 3.
+- **Match tests, two clients (pair):** three runs. The first failed 2 of 15 checks, the second passed all 15, and the third failed four checks and stopped early.
+- **What failed:** "reset in combat" in both bad runs. Most of the others followed from it. "Round starts with one of two ready" also failed in the third run, after 53.7 seconds, because the PC was overloaded.
+- **Cause, from numbers added to the test:** the hit landed and health was set to 0. The server then stalled, and 2.4 seconds later the same body had 2.4 health and no death was counted. That matches Roblox's built-in regeneration, which restores 1% a second and does not check whether the fighter is dead. No gun code is involved. Fixed in the entry above.
+- **Loadout screen:** all 24 guns were chosen in turn. The server accepted each one, the avatar held it, four guns were listed each time and no text overflowed. Checked by eye on desktop, iPhone 7 and iPad (9th generation), simulated.
+- **In a round:** Thornvolt was fired from 20 rounds down to 1, and bots used new guns. 55 frames a second over 8 seconds with six fighters, with a worst frame of 40 ms. The PC was busy with other programs.
+- **Not checked:** how the pitched shot sounds sound, balance with real players, and real devices.
+
+### 2026-12-23: intro, lobby and the DEADLANDS title (built on place version 26)
+
+- **Unit tests:** 28 passed, 0 failed, after the title change.
+- **Match tests, two clients (pair):** the first run failed 2 of 15 checks: "round starts with one of two ready" and "the ready player and 5 bots are in". The clients had taken 74 seconds to connect, and the first request 52.6 seconds. A second run, with only the title changed in between, passed all 15. The clients connected in 52 seconds and the request took 0.3. A slow PC is the likely cause, but it was not proven.
+- **Match tests, solo and countdown:** 18 of 18 and 3 of 3, with the new intro and lobby, before the title change.
+- **Seen working:** the whole intro, skipping, replaying, lobby, loadout, settings, a round, death screen, results and the return to the lobby.
+- **Devices, simulated:** text was checked on iPhone 7, iPhone 16 Pro Max, Galaxy A06, iPad (9th generation), Galaxy Tab A8 and a 720p screen. The new title was checked on iPhone 7, the iPad and desktop.
+- **Not checked:** real phones, a real controller, and how the music and sounds sound.
+
+### 2026-12-23: engineering pass (built on place version 26)
+
+- **Unit tests:** 28 passed, 0 failed.
+- **Match tests:** 18 solo, 15 pair and 3 countdown checks. All passed, after the new UI was in. The only error in the output was the one the solo test causes on purpose.
+- **Layout check, menu:** iPhone 7, iPhone 16 Pro Max and Galaxy A06. No overlaps and no clipped text. The first run found the notch bug, which was fixed. The fixed home screen was then checked by eye on the 16 Pro Max. Tablets were checked by eye on the iPad home screen only.
+- **Layout check, round:** the same phones, an iPad (9th generation), a Galaxy Tab A8 and a 720p screen. No overlaps, nothing off screen and no clipped text.
+- **Controls:** every touch button, the touch scoreboard, Tab, R, E, P and the sliders.
+- **Security:** see the [security audit](SECURITY_AUDIT.md).
+- **Performance:** see the [performance audit](PERFORMANCE_AUDIT.md).
+- The player card and admin button were hidden for the desktop screenshots.
+- Testing was kept to two clients at a time to suit the PC.
 
 ### 2026-12-23: screenshots (place version 26)
 

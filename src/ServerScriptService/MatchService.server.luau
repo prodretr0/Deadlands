@@ -1,66 +1,100 @@
--- Lobby, ready up, random gamemode, scoring and respawns.
+-- Lobby, ready up, random gamemode, teams, scoring and respawns.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerStorage = game:GetService("ServerStorage")
 local ServerScriptService = game:GetService("ServerScriptService")
+local RunService = game:GetService("RunService")
+local DataStoreService = game:GetService("DataStoreService")
 local Match = ReplicatedStorage:WaitForChild("Match")
 local Weapons = require(ReplicatedStorage.WeaponConfig)
 local Gear = require(ReplicatedStorage.EquipmentConfig)
-
+local Progress = require(ReplicatedStorage.Progress)
+local Hitboxes = require(ReplicatedStorage.Simulation.Hitboxes)
+local Damage = require(ReplicatedStorage.Simulation.Damage)
+local Rules = require(ServerScriptService.MatchRules)
+local RateLimiter = require(ServerScriptService.RateLimiter)
+local PlayerData = require(ServerScriptService.PlayerData)
 local Bots = require(ServerScriptService.Bots)
-local MATCH_SIZE = 6 -- bots fill up to this when you play alone
 
+local MATCH_SIZE = 6 -- bots fill empty places up to this
+local MAX_FIGHTERS = 12 -- the arena gets crowded past this; everyone else waits in the menu
 local MODES = {
 	{ Name = "Free-For-All", Teams = false, Goal = 25 },
 	{ Name = "Team Deathmatch", Teams = true, Goal = 40 },
 }
 local ROUND_TIME, RESULTS_TIME, COUNTDOWN, RESPAWN = 240, 8, 10, 2
+local LATE_JOIN = 15 -- seconds that must be left to join a running round
+local PROTECTION = 2 -- seconds of spawn protection, ended by attacking
+local AUTOSAVE = 120
 local TEAM_COLORS = { Red = Color3.fromRGB(255, 80, 90), Blue = Color3.fromRGB(70, 150, 255) }
 
-local fighting = {} -- [player] = true while in the current round
-local mode, winner
+-- Studio always uses the in-memory store, so tests cannot touch live player data.
+local data = PlayerData.new(if RunService:IsStudio() then PlayerData.memoryStore() else DataStoreService:GetDataStore("DeadlandsPlayers"))
+local requests = RateLimiter.new(8, 20)
+local random = Random.new()
+
+local fighting = {} -- [player] = { joined, farmed } while in the current round
+local loading = {} -- [player] = when their character started loading
+local missing = {} -- [player] = when they were first seen without a living character
+local round -- the running round, or nil
 
 local function set(name, value) Match:SetAttribute(name, value) end
+local function option(name, default) return tonumber(ServerStorage:GetAttribute(name)) or default end
+local function bump(item, name, amount) item:SetAttribute(name, (item:GetAttribute(name) or 0) + (amount or 1)) end
 
-local function setup(player)
-	player:SetAttribute("Ready", false)
-	player:SetAttribute("InMatch", false)
-	player:SetAttribute("Primary", 1)
-	player:SetAttribute("Secondary", 2)
-	player:SetAttribute("Equipment", 1)
+---------------------------------------------------------------- saved data
+
+local function award(player, stat, amount)
+	data:add(player.UserId, stat, amount)
+	bump(player, "Total" .. stat, amount)
+	if stat == "XP" then player:SetAttribute("Level", Progress.level(player:GetAttribute("TotalXP"))) end
 end
+
+local function loadData(player)
+	local saved = data:load(player.UserId)
+	if not player.Parent then
+		data:release(player.UserId)
+		return
+	end
+	for stat, value in saved.stats do bump(player, "Total" .. stat, value) end
+	player:SetAttribute("Level", Progress.level(player:GetAttribute("TotalXP")))
+	-- anything the player already changed while this was loading wins
+	for name in Rules.Settings do
+		local value = Rules.setting(name, saved.settings[name])
+		if value and player:GetAttribute(name) == nil then player:SetAttribute(name, value) end
+	end
+	if not player:GetAttribute("LoadoutTouched") and not player:GetAttribute("InMatch") then
+		local primary, secondary, gadget = saved.loadout.Primary, saved.loadout.Secondary, saved.loadout.Equipment
+		if Rules.index(primary, #Weapons) and Rules.index(secondary, #Weapons) and primary ~= secondary then
+			player:SetAttribute("Primary", primary)
+			player:SetAttribute("Secondary", secondary)
+		end
+		if Rules.index(gadget, #Gear) then player:SetAttribute("Equipment", gadget) end
+	end
+	player:SetAttribute("DataLoaded", true)
+end
+
+---------------------------------------------------------------- spawning
+
+local function idOf(fighter) return if fighter:IsA("Player") then fighter.UserId else fighter:GetAttribute("BotId") end
+local function nameOf(fighter) return if fighter:IsA("Player") then fighter.DisplayName else fighter:GetAttribute("DisplayName") end
+local function byId(id) return Bots.get(id) or Players:GetPlayerByUserId(id) end
 
 local function spawnPoint(team)
-	local points = {}
+	local points, positions, enemies = {}, {}, {}
 	for _, item in workspace.TestArena:GetChildren() do
-		if item:IsA("SpawnLocation") and (not team or (item.Position.X < 0) == (team == "Red")) then
+		-- red has the left side and blue the right; the two middle spawns are for Free-For-All only
+		if item:IsA("SpawnLocation") and (not team or (math.abs(item.Position.X) > 1 and (item.Position.X < 0) == (team == "Red"))) then
 			table.insert(points, item)
+			table.insert(positions, item.Position)
 		end
 	end
-	return points[math.random(#points)]
-end
-
-local function spawnFighter(player)
-	if not fighting[player] or not player.Parent then return end
-	player:LoadCharacterAsync()
-	local character = player.Character
-	if not character or not fighting[player] then return end
-	local team = player:GetAttribute("Team")
-	local point = spawnPoint(team)
-	task.defer(function()
-		character:PivotTo(point.CFrame + Vector3.new(0, 4, 0))
-	end)
-	if team then
-		local mark = Instance.new("Highlight")
-		mark.FillTransparency = 1
-		mark.OutlineColor = TEAM_COLORS[team]
-		mark.DepthMode = Enum.HighlightDepthMode.Occluded
-		mark.Parent = character
+	for _, model in Hitboxes.fighters() do
+		if Hitboxes.alive(model) and not Hitboxes.friends(team, Hitboxes.teamOf(model)) then
+			table.insert(enemies, Hitboxes.rootOf(model).Position)
+		end
 	end
-end
-
-local function nameOf(fighter)
-	return if fighter:IsA("Player") then fighter.DisplayName else fighter:GetAttribute("DisplayName")
+	return points[Rules.spawn(positions, enemies, random)].CFrame + Vector3.new(0, 4, 0)
 end
 
 local function outline(model, team)
@@ -72,69 +106,243 @@ local function outline(model, team)
 	mark.Parent = model
 end
 
+local function removeCharacter(player)
+	if player.Character then
+		player.Character:Destroy()
+		player.Character = nil
+	end
+end
+
+local function spawnFighter(player, forRound)
+	if round ~= forRound or not fighting[player] or loading[player] then return end
+	loading[player] = os.clock()
+	local ok, problem = pcall(player.LoadCharacterAsync, player)
+	loading[player] = nil
+	if not ok then
+		if player.Parent then warn(`[Match] a character did not load, will retry: {problem}`) end
+		return
+	end
+	if round ~= forRound or not fighting[player] then
+		removeCharacter(player) -- the round ended while it was loading
+		return
+	end
+	local character = player.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	if not root then return end
+	if not character:FindFirstChild("Torso") then warn("[Match] avatars must be R6: check the experience's avatar settings") end
+	missing[player] = nil
+	player:SetAttribute("RespawnAt", 0)
+	local at = spawnPoint(player:GetAttribute("Team"))
+	root:SetAttribute("ProtectedUntil", time() + PROTECTION)
+	task.defer(function()
+		if character.Parent then character:PivotTo(at) end
+	end)
+	outline(character, player:GetAttribute("Team"))
+end
+
+---------------------------------------------------------------- kills
+
+local function reward(killer, victim, source, head)
+	bump(killer, "Kills")
+	if round.mode.Teams then
+		local team = killer:GetAttribute("Team")
+		local score = Match:GetAttribute(team .. "Score") + 1
+		set(team .. "Score", score)
+		if score >= round.goal then round.winner = { team = team } end
+	elseif killer:GetAttribute("Kills") >= round.goal then
+		round.winner = { fighter = killer }
+	end
+	if not killer:IsA("Player") or not fighting[killer] then return end
+	award(killer, "Kills", 1)
+	if not victim:IsA("Player") then
+		award(killer, "XP", Progress.BotKill)
+	else
+		-- killing the same friend over and over stops paying
+		local farmed = fighting[killer].farmed
+		farmed[victim.UserId] = (farmed[victim.UserId] or 0) + 1
+		if farmed[victim.UserId] <= Progress.KillsPerVictim then award(killer, "XP", Progress.PlayerKill) end
+	end
+end
+
+-- Every death comes through here once, whatever caused it: guns, grenades, resetting, falling or leaving.
+-- root is the one saved at spawn: the body itself may already be gone.
+local function scoreDeath(victim, model, root)
+	if not round or round.winner or round.scored[model] then return end
+	round.scored[model] = true
+	bump(victim, "Deaths")
+	if victim:IsA("Player") then award(victim, "Deaths", 1) end
+	local killerId, hit, assists
+	killerId, hit, assists = Damage.credit(root, idOf(victim), time())
+	local killer = killerId and byId(killerId)
+	-- a leaver cannot be credited, and neither can someone who has since joined the victim's team
+	if killer and not (killer:IsA("Player") and not fighting[killer]) and not Hitboxes.friends(killer:GetAttribute("Team"), victim:GetAttribute("Team")) then
+		reward(killer, victim, hit.source, hit.head)
+	else
+		killer = nil
+	end
+	for _, id in assists or {} do
+		local helper = byId(id)
+		if helper and helper ~= killer and not Hitboxes.friends(helper:GetAttribute("Team"), victim:GetAttribute("Team")) then
+			bump(helper, "Assists")
+			if helper:IsA("Player") and fighting[helper] then
+				award(helper, "Assists", 1)
+				award(helper, "XP", Progress.Assist)
+			end
+		end
+	end
+	if victim:IsA("Player") then
+		victim:SetAttribute("KilledBy", if killer then nameOf(killer) else "")
+		victim:SetAttribute("RespawnAt", workspace:GetServerTimeNow() + RESPAWN)
+	end
+	Match.Feed:FireAllClients(killer and nameOf(killer), nameOf(victim), hit and killer and hit.source, hit ~= nil and killer ~= nil and hit.head,
+		killer and killer:GetAttribute("Team"), victim:GetAttribute("Team"), killer and idOf(killer), idOf(victim))
+end
+
+local function onCharacter(player, character)
+	local humanoid, root = character:WaitForChild("Humanoid", 10), character:WaitForChild("HumanoidRootPart", 10)
+	if not humanoid or not root then return end
+	if fighting[player] then fighting[player].body = { character = character, root = root } end
+	humanoid.Died:Once(function()
+		if not fighting[player] or not round then return end
+		scoreDeath(player, character, root)
+		task.delay(RESPAWN, spawnFighter, player, round)
+	end)
+end
+
 local function watchBot(model)
 	if not model then return end
 	outline(model, model:GetAttribute("Team"))
-	-- falling out of the map still respawns
-	model.Humanoid.Died:Connect(function()
+	local thisRound, root = round, model.HumanoidRootPart
+	model.Humanoid.Died:Once(function()
+		scoreDeath(model, model, root)
 		task.delay(RESPAWN + 1, function()
-			if model.Parent and Match:GetAttribute("Phase") == "Playing" then
-				local point = spawnPoint(model:GetAttribute("Team"))
-				watchBot(Bots.respawn(model, point.CFrame + Vector3.new(0, 4, 0)))
+			if model.Parent and round == thisRound and round ~= nil then
+				watchBot(Bots.respawn(model, spawnPoint(model:GetAttribute("Team"))))
 			end
 		end)
 	end)
 end
 
-Players.PlayerAdded:Connect(setup)
-for _, player in Players:GetPlayers() do setup(player) end
-Players.PlayerRemoving:Connect(function(player) fighting[player] = nil end)
+---------------------------------------------------------------- who is in the round
 
+local function census()
+	local players, red, blue = 0, 0, 0
+	for player in fighting do
+		players += 1
+		if player:GetAttribute("Team") == "Red" then red += 1 elseif player:GetAttribute("Team") == "Blue" then blue += 1 end
+	end
+	return players, red, blue
+end
+
+local function join(player)
+	local players, red, blue = census()
+	if fighting[player] or players >= MAX_FIGHTERS then return end
+	fighting[player] = { joined = os.clock(), farmed = {} }
+	for _, name in { "Kills", "Deaths", "Assists" } do player:SetAttribute(name, 0) end
+	player:SetAttribute("Team", if round.mode.Teams then Rules.team(red, blue) else nil)
+	player:SetAttribute("InMatch", true)
+	task.spawn(spawnFighter, player, round)
+end
+
+-- Adds or removes bots so the match stays full and teams stay even as people come and go.
+local function balance()
+	local players, red, blue = census()
+	local size = math.clamp(option("MatchSize", MATCH_SIZE), 1, MAX_FIGHTERS)
+	local free, wantRed, wantBlue = Rules.bots(round.mode.Teams, size, players, red, blue)
+	for _, group in if round.mode.Teams then { { "Red", wantRed }, { "Blue", wantBlue } } else { { nil, free } } do
+		local team, want = group[1], group[2]
+		local have = {}
+		for _, bot in Bots.list() do
+			if bot:GetAttribute("Team") == team then table.insert(have, bot) end
+		end
+		if #have < want then
+			if Bots.prepare() then
+				for _ = 1, want - #have do watchBot(Bots.spawn(team, spawnPoint(team))) end
+			end
+		elseif #have > want then
+			-- the lowest scoring bots leave first
+			table.sort(have, function(a, b) return a:GetAttribute("Kills") < b:GetAttribute("Kills") end)
+			for i = 1, #have - want do Bots.remove(have[i]) end
+		end
+	end
+end
+
+-- Catches anyone left without a body, whatever went wrong.
+local function rescue(now)
+	for player in fighting do
+		local character = player.Character
+		if loading[player] and now - loading[player] > 20 then loading[player] = nil end -- it hung: try again
+		if loading[player] or (character and character.Parent and Hitboxes.alive(character)) then
+			missing[player] = nil
+		else
+			missing[player] = missing[player] or now
+			if now - missing[player] > RESPAWN + 2 then
+				missing[player] = nil
+				task.spawn(spawnFighter, player, round)
+			end
+		end
+	end
+	for _, bot in Bots.list() do
+		if not bot:FindFirstChild("HumanoidRootPart") then Bots.remove(bot) end
+	end
+end
+
+---------------------------------------------------------------- players
+
+local function onPlayer(player)
+	player:SetAttribute("Ready", false)
+	player:SetAttribute("InMatch", false)
+	player:SetAttribute("Primary", 1)
+	player:SetAttribute("Secondary", 2)
+	player:SetAttribute("Equipment", 1)
+	player.CharacterAdded:Connect(function(character) onCharacter(player, character) end)
+	loadData(player)
+end
+Players.PlayerAdded:Connect(onPlayer)
+for _, player in Players:GetPlayers() do task.spawn(onPlayer, player) end
+
+Players.PlayerRemoving:Connect(function(player)
+	local entry = fighting[player]
+	if entry and round and not round.winner then
+		-- leaving to dodge a kill still gives it away
+		local body = entry.body
+		if body and Damage.credit(body.root, player.UserId, time()) then scoreDeath(player, body.character, body.root) end
+		award(player, "Matches", 1)
+		award(player, "Losses", 1)
+	end
+	fighting[player], loading[player], missing[player] = nil, nil, nil
+	requests:forget(player)
+	data:release(player.UserId)
+end)
+
+-- Clients can send anything, so every request is rate limited, checked, and refused at the wrong time.
 Match.Menu.OnServerEvent:Connect(function(player, action, a, b)
-	-- clients can send anything, so every value is checked
-	if action == "Ready" and type(a) == "boolean" then
+	if not requests:allow(player) then return end
+	if action == "Ready" then
+		if type(a) ~= "boolean" or player:GetAttribute("InMatch") then return end
 		player:SetAttribute("Ready", a)
-	elseif action == "Equipment" and type(a) == "number" and Gear[a] then
+		player:SetAttribute("ReadySince", if a then os.clock() else nil)
+		if a and round and not round.winner and round.endsAt - os.clock() > LATE_JOIN then join(player) end
+	elseif action == "Setting" then
+		local value = Rules.setting(a, b)
+		if not value then return end
+		player:SetAttribute(a, value)
+		data:set(player.UserId, "settings", a, value)
+	elseif player:GetAttribute("InMatch") then
+		return -- guns and gadgets are locked during a round
+	elseif action == "Equipment" and Rules.index(a, #Gear) then
+		player:SetAttribute("LoadoutTouched", true)
 		player:SetAttribute("Equipment", a)
-	elseif action == "Loadout" and (a == "Primary" or a == "Secondary") and type(b) == "number" and Weapons[b] then
-		local other = if a == "Primary" then "Secondary" else "Primary"
-		if player:GetAttribute(other) == b then
-			player:SetAttribute(other, player:GetAttribute(a)) -- swap rather than carry two of one
-		end
-		player:SetAttribute(a, b)
+		data:set(player.UserId, "loadout", "Equipment", a)
+	elseif action == "Loadout" then
+		local primary, secondary = Rules.loadout(a, b, #Weapons, player:GetAttribute("Primary") or 1, player:GetAttribute("Secondary") or 2)
+		if not primary then return end
+		player:SetAttribute("LoadoutTouched", true)
+		player:SetAttribute("Primary", primary)
+		player:SetAttribute("Secondary", secondary)
+		data:set(player.UserId, "loadout", "Primary", primary)
+		data:set(player.UserId, "loadout", "Secondary", secondary)
 	end
-end)
-
-ServerStorage.Eliminated.Event:Connect(function(victim, attackerId)
-	if Match:GetAttribute("Phase") ~= "Playing" or not victim then return end
-	victim:SetAttribute("Deaths", (victim:GetAttribute("Deaths") or 0) + 1)
-	local killer = attackerId and (Bots.get(attackerId) or Players:GetPlayerByUserId(attackerId))
-	if killer and killer ~= victim then
-		local kills = (killer:GetAttribute("Kills") or 0) + 1
-		killer:SetAttribute("Kills", kills)
-		if mode.Teams then
-			local key = killer:GetAttribute("Team") .. "Score"
-			set(key, Match:GetAttribute(key) + 1)
-			if Match:GetAttribute(key) >= mode.Goal then winner = killer:GetAttribute("Team") .. " team wins!" end
-		elseif kills >= mode.Goal then
-			winner = nameOf(killer) .. " wins!"
-		end
-	end
-	if victim:IsA("Player") then
-		task.delay(RESPAWN, spawnFighter, victim)
-	end
-end)
-
--- falling out of the map or resetting still respawns
-Players.PlayerAdded:Connect(function(player)
-	player.CharacterAdded:Connect(function(character)
-		local humanoid = character:WaitForChild("Humanoid")
-		humanoid.Died:Connect(function()
-			task.delay(RESPAWN + 1, function()
-				if player.Character == character then spawnFighter(player) end
-			end)
-		end)
-	end)
 end)
 
 local function readyPlayers()
@@ -142,100 +350,127 @@ local function readyPlayers()
 	for _, player in Players:GetPlayers() do
 		if player:GetAttribute("Ready") then table.insert(ready, player) end
 	end
+	-- whoever has waited longest gets in first
+	table.sort(ready, function(x, y) return (x:GetAttribute("ReadySince") or 0) < (y:GetAttribute("ReadySince") or 0) end)
 	return ready
 end
 
-while true do
-	-- LOBBY
+---------------------------------------------------------------- the round itself
+
+local function lobby()
 	set("Phase", "Lobby")
 	set("Mode", "")
 	local left = COUNTDOWN
 	while true do
-		local ready = readyPlayers()
-		if #ready == 0 then
+		local ready, everyone = #readyPlayers(), #Players:GetPlayers()
+		if ready == 0 then
 			left = COUNTDOWN
 			set("Message", "Ready up to start")
 			set("TimeLeft", 0)
 		else
-			if #ready == #Players:GetPlayers() then left = math.min(left, 3) end
-			set("Message", `{#ready}/{#Players:GetPlayers()} ready`)
+			if ready == everyone then left = math.min(left, 3) end
+			set("Message", `{ready}/{everyone} ready`)
 			set("TimeLeft", left)
-			if left <= 0 then break end
+			if left <= 0 then return end
 			left -= 1
 		end
 		task.wait(1)
 	end
+end
 
-	-- PLAYING
-	mode = MODES[ServerStorage:GetAttribute("NextMode") or math.random(#MODES)]
+local function play()
+	local mode = MODES[ServerStorage:GetAttribute("NextMode")] or MODES[random:NextInteger(1, #MODES)]
 	ServerStorage:SetAttribute("NextMode", nil)
 	ServerStorage:SetAttribute("EndRound", nil)
-	winner = nil
+	round = { scored = {}, mode = mode, goal = option("Goal", mode.Goal), endsAt = os.clock() + option("RoundTime", ROUND_TIME) }
 	set("Mode", mode.Name)
+	set("Goal", round.goal)
 	set("RedScore", 0)
 	set("BlueScore", 0)
-	set("Message", `First to {mode.Goal}`)
-	local ready = readyPlayers()
-	for i, player in ready do
-		fighting[player] = true
-		player:SetAttribute("Kills", 0)
-		player:SetAttribute("Deaths", 0)
-		player:SetAttribute("Team", if mode.Teams then (if i % 2 == 1 then "Red" else "Blue") else nil)
-		player:SetAttribute("InMatch", true)
-	end
+	set("Message", `First to {round.goal}`)
+	Bots.clear()
+	for _, player in readyPlayers() do join(player) end
 	set("Phase", "Playing")
-	for _, player in ready do task.spawn(spawnFighter, player) end
-	Bots.clear()
-	if #Players:GetPlayers() == 1 then
-		for i = 1, (ServerStorage:GetAttribute("MatchSize") or MATCH_SIZE) - 1 do
-			-- the player is on Red, so bots alternate Blue, Red, Blue...
-			local team = if mode.Teams then (if i % 2 == 1 then "Blue" else "Red") else nil
-			watchBot(Bots.spawn(i, team, spawnPoint(team).CFrame + Vector3.new(math.random(-4, 4), 4, math.random(-4, 4))))
-		end
+	while true do
+		local now = os.clock()
+		if now >= round.endsAt or round.winner or next(fighting) == nil or ServerStorage:GetAttribute("EndRound") then break end
+		set("TimeLeft", math.ceil(round.endsAt - now))
+		balance()
+		rescue(now)
+		task.wait(0.5)
 	end
+end
 
-	local time = ROUND_TIME
-	while time > 0 and not winner and next(fighting) and not ServerStorage:GetAttribute("EndRound") do
-		set("TimeLeft", time)
-		task.wait(1)
-		time -= 1
-	end
-
-	-- RESULTS
+local function finish()
+	local mode, winner = round.mode, round.winner
 	if not winner then
-		if mode.Teams then
-			local red, blue = Match:GetAttribute("RedScore"), Match:GetAttribute("BlueScore")
-			winner = if red == blue then "Draw!" else (if red > blue then "Red" else "Blue") .. " team wins!"
-		else
-			local best, top, tied = nil, -1, false
-			local everyone = Bots.list()
-			for player in fighting do table.insert(everyone, player) end
-			for _, fighter in everyone do
-				local kills = fighter:GetAttribute("Kills")
-				if kills > top then best, top, tied = fighter, kills, false elseif kills == top then tied = true end
-			end
-			winner = if not best or tied then "Draw!" else nameOf(best) .. " wins!"
+		local everyone, list = Bots.list(), {}
+		for player in fighting do table.insert(everyone, player) end
+		for _, fighter in everyone do
+			table.insert(list, { name = nameOf(fighter), team = fighter:GetAttribute("Team"), kills = fighter:GetAttribute("Kills") or 0 })
+		end
+		local team, best = Rules.leader(mode.Teams, Match:GetAttribute("RedScore"), Match:GetAttribute("BlueScore"), list)
+		winner = { team = team, fighter = best and everyone[best] }
+	end
+	round.winner = winner -- no more scoring
+	local draw = not winner.team and not winner.fighter
+	set("Message", if draw then "Draw!" elseif winner.team then `{winner.team} team wins!` else `{nameOf(winner.fighter)} wins!`)
+	set("Phase", "Results")
+	for player, entry in fighting do
+		local won = winner.fighter == player or (winner.team ~= nil and winner.team == player:GetAttribute("Team"))
+		award(player, "Matches", 1)
+		award(player, "XP", Progress.Match + (if won then Progress.Win else 0))
+		player:SetAttribute("Result", if draw then "Draw" elseif won then "Won" else "Lost")
+		if won then
+			award(player, "Wins", 1)
+		elseif not draw and os.clock() - entry.joined > 30 then
+			award(player, "Losses", 1) -- not for someone who only just joined
 		end
 	end
-	set("Phase", "Results")
-	set("Message", winner)
+end
+
+local function goHome(keepReady)
 	local players = fighting
-	fighting = {}
-	task.wait(3)
+	fighting, round = {}, nil
+	table.clear(missing)
 	for player in players do
-		if player.Parent then
-			player:SetAttribute("InMatch", false)
-			player:SetAttribute("Ready", false)
-			player:SetAttribute("Team", nil)
-			if player.Character then
-				player.Character:Destroy()
-				player.Character = nil
-			end
-		end
+		if not player.Parent then continue end
+		player:SetAttribute("InMatch", false)
+		if not keepReady then player:SetAttribute("Ready", false) end
+		player:SetAttribute("Team", nil)
+		player:SetAttribute("RespawnAt", 0)
+		removeCharacter(player)
 	end
 	Bots.clear()
-	for left = RESULTS_TIME - 3, 1, -1 do
-		set("TimeLeft", left)
-		task.wait(1)
+end
+
+task.spawn(Bots.prepare)
+
+task.spawn(function()
+	while true do
+		task.wait(AUTOSAVE)
+		for _, player in Players:GetPlayers() do task.spawn(data.save, data, player.UserId) end
+	end
+end)
+
+game:BindToClose(function() data:flush() end)
+
+-- One loop runs every round. If a round breaks, everyone goes back to the menu and it starts again.
+while true do
+	local ok, problem = xpcall(function()
+		lobby()
+		play()
+		finish()
+		for left = RESULTS_TIME, 1, -1 do
+			set("TimeLeft", left)
+			task.wait(1)
+		end
+		goHome(false)
+	end, debug.traceback)
+	if not ok then
+		warn(`[Match] a round failed and was reset: {problem}`)
+		local cleaned, trouble = pcall(goHome, true)
+		if not cleaned then warn(`[Match] cleanup failed: {trouble}`) end
+		task.wait(2)
 	end
 end
