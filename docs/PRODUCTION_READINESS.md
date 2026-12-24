@@ -39,4 +39,4 @@ Date: 2026-12-23.
 
 ## If something goes wrong
 
-The code from before this pass is on `main` and on `backup/2026-12-23`. Roblox also keeps earlier published versions of the place. Player data is stored separately, and older code ignores it.
+The code from before this pass is on the branch `backup/2026-12-23`. Roblox also keeps earlier published versions of the place. Player data is stored separately, and older code ignores it.
