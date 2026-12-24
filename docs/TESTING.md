@@ -8,7 +8,7 @@ Press Play in Studio, then run this on the server from the command bar:
 print(game:GetService("HttpService"):JSONEncode(require(game.ServerStorage.UnitTest.RunUnitTest)()))
 ```
 
-Last run, 2026-12-24: 54 passed, 0 failed.
+Last run, 2026-12-24: 57 passed, 0 failed.
 
 ## Checked by playing alone in Studio, 2026-12-24
 
@@ -23,6 +23,7 @@ Last run, 2026-12-24: 54 passed, 0 failed.
 | Frame rate while strafing, after it | 55 to 60 a second |
 | Loading screen | All 7 clips ready on first use. With one broken clip, in after 4.3 s. With none arriving, in after 12.4 s. |
 | Tactical sprint | 23.0 studs a second against 18.5. Lasts 5.2 s from full, then 5.0 s of normal sprint. Full again in 7.2 s. Two slow taps do not start it. |
+| Free arm in a tactical sprint | The elbow moves 0.22 studs a frame at most at full speed. Before the fix it jumped about 1.5 on every stride. |
 | Dolphin dive | In the air for 0.50 s, about 20 studs in all. Tried into a wall, off a ledge and under a low roof. |
 | Shooting in a slide | First shot after 0.12 s, 7 shots in one slide |
 | Sprint, dive, 120 ms of simulated lag, 6 runs | No flicker between states. Largest jump 0.72 studs. |

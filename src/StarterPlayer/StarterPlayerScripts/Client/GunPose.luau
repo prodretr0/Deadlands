@@ -100,7 +100,7 @@ local function update(dt: number)
 	dip *= math.exp(-8 * dt)
 
 	local eye = camera.CFrame * CFrame.new(bob - Vector3.new(0, dip * calm, 0) + Weight.push * calm) * CFrame.Angles(breath.Y + sway.Y, breath.X - sway.X, 0) * tip
-	local gun, right, left = Hold.pose(root, eye, eye * CFrame.new(0, -1, 0.9), dt, math.sin(step))
+	local gun, right, left, free = Hold.pose(root, eye, eye * CFrame.new(0, -1, 0.9), dt, math.sin(step))
 	-- straight back when aiming, so the dot stays in the middle
 	local push = CFrame.new(0, 0, 0.09 * kick) * CFrame.Angles(math.rad(1.6) * kick * (1 - aim), 0, 0)
 	local moved = gun * push
@@ -110,7 +110,13 @@ local function update(dt: number)
 	for _, arm in arms do
 		local hand = moved * gun:PointToObjectSpace(if arm.sign > 0 then right else left)
 		local shoulder = camera.CFrame:PointToWorldSpace(Vector3.new(0.62 * arm.sign, -0.85, 0.25))
-		local upper, lower = Body.arm(shoulder, hand, arm.sign, camera.CFrame:VectorToWorldSpace(Vector3.new(0.6 * arm.sign, -1, 0.1)))
+		local elbow = camera.CFrame:VectorToWorldSpace(Vector3.new(0.6 * arm.sign, -1, 0.1))
+		if arm.sign < 0 then
+			-- held higher than others see it, so it comes into view
+			hand = hand:Lerp(Body.freeHand(shoulder, camera.CFrame.Rotation, 45, math.sin(step)), free)
+			elbow = elbow:Lerp(Body.behind(shoulder, hand, camera.CFrame.RightVector), free)
+		end
+		local upper, lower = Body.arm(shoulder, hand, arm.sign, elbow)
 		arm.upper.CFrame = upper * arm.upperC1:Inverse()
 		arm.lower.CFrame = lower * arm.lowerC1:Inverse()
 	end
