@@ -85,6 +85,12 @@
    }
   },
   {
+   "children": [
+    {
+     "class": "Script",
+     "name": "Health"
+    }
+   ],
    "class": "StarterCharacterScripts",
    "name": "StarterCharacterScripts",
    "properties": {

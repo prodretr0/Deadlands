@@ -57,7 +57,7 @@ local parts = {}
 
 -- One window: everything that does not need a second person.
 function parts.solo(p)
-	ServerStorage:SetAttribute("RoundTime", 25)
+	ServerStorage:SetAttribute("RoundTime", 35)
 	check("round starts", start(1, { p[1] }))
 	check("one player: gets a character and 5 bots", wait(8, function() return alive(p[1]) and bots() == 5 end), bots())
 	order:FireClient(p[1], "Cheat")
@@ -74,6 +74,18 @@ function parts.solo(p)
 	end)
 	check("everyone dies at once: everyone comes back", back, `{math.round(took * 10) / 10} s`)
 	check("one death counted, no free kills", p[1]:GetAttribute("Deaths") == deaths + 1 and p[1]:GetAttribute("Kills") == 0)
+
+	-- healing used to undo a death when the server froze right after it
+	local body = p[1].Character
+	deaths = p[1]:GetAttribute("Deaths")
+	body.Humanoid.Health = 60
+	task.wait(0.5)
+	body.Humanoid.Health = 0
+	local froze = os.clock()
+	while os.clock() - froze < 2 do end
+	task.wait(0.5)
+	check("a death counts even if the server freezes", p[1]:GetAttribute("Deaths") == deaths + 1 and body.Humanoid.Health <= 0, `health {body.Humanoid.Health}`)
+	wait(8, function() return alive(p[1]) end)
 
 	workspace.Bots:GetChildren()[1]:Destroy()
 	workspace.Bots:GetChildren()[1].HumanoidRootPart:Destroy()

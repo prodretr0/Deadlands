@@ -6,7 +6,7 @@ Source: Studio place "Arcade Shooter", place 78504500204643, built on version 26
 
 ## What is here
 
-- `src/`: all 88 scripts with full source (56 active, 32 archived), in folders that match the game tree
+- `src/`: all 89 scripts with full source (57 active, 32 archived), in folders that match the game tree
 - `manifest.json`: each script's place in the game, class, enabled state, size and SHA-256 hash
 - `tree/`: one file per service, listing instances, attributes, tags, asset ids and property values that differ from the default. Services list all readable values.
 - `art/blender/`: the scripts and models for the guns and the 3D menu

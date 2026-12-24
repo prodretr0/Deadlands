@@ -4,7 +4,7 @@ A fast, third-person arena shooter for Roblox with a neon arcade look. Pick two 
 
 ![The lobby, with the player's own avatar in a neon arcade](art/game/menu.jpg)
 
-**Status:** early development. Rounds are tested in Studio with one and two players. One rare bug is open: on a badly stalled server, a death can be undone (see [Verification](docs/Verification.md)). It has not been tested on a published server or on real phones and controllers. See [production readiness](docs/PRODUCTION_READINESS.md). In Studio the place is still called "Arcade Shooter".
+**Status:** early development. Rounds are tested in Studio with one and two players. It has not been tested on a published server or on real phones and controllers. See [production readiness](docs/PRODUCTION_READINESS.md). In Studio the place is still called "Arcade Shooter".
 
 ## How a round plays
 
@@ -80,7 +80,7 @@ AIM, SPRINT and CROUCH stay on until you tap them again. Gamepad controls are in
 | [`docs/Verification.md`](docs/Verification.md) | What has been tested, and what has not |
 | [`docs/Dev-Workflow.md`](docs/Dev-Workflow.md) | How to make, test and record a change |
 | [`docs/RESTORE.md`](docs/RESTORE.md) | What the backup covers and how to restore it |
-| [`src/`](src/) | All 88 scripts, in folders that match the game tree |
+| [`src/`](src/) | All 89 scripts, in folders that match the game tree |
 | [`tree/`](tree/) | Objects and properties for each Roblox service |
 | [`art/game/`](art/game/) | In-game screenshots |
 | [`art/blender/`](art/blender/) | The scripts and models for the guns and the 3D menu |

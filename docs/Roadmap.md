@@ -17,6 +17,7 @@ The order of work suggested by the [audit](AUDIT.md). The ID after an item is it
 - [x] Rebuild the menu and HUD
 - [x] Add an intro and a lobby with the player's avatar
 - [x] Replace many-part weapons with meshes (M9)
+- [x] Stop healing from undoing a death when the server stalls
 - [x] Name the guns, sort them into categories and grow to 24
 
 ## 1. Built, but still needs a real test
@@ -32,7 +33,6 @@ The order of work suggested by the [audit](AUDIT.md). The ID after an item is it
 
 - [ ] Lower Max Players to about 12 (M7)
 - [ ] Rename the experience to Deadlands on the Creator Dashboard (L9)
-- [ ] Stop health regeneration from undoing a death when the server stalls. See [Verification](Verification.md).
 - [ ] Touch buttons for holster and shoulder swap
 
 ## 3. Ideas

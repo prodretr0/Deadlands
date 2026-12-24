@@ -1,7 +1,7 @@
 {
  "placeId": 78504500204643,
  "placeVersion": 26,
- "scriptCount": 88,
+ "scriptCount": 89,
  "scripts": [
   {
    "bytes": 1207,
@@ -294,14 +294,14 @@
    "sha256": "d441918f0a741e7e05d35f3c4a0d0722f78078c22cf99b63033001318c8e24f2"
   },
   {
-   "bytes": 10572,
+   "bytes": 11060,
    "class": "Script",
    "disabled": false,
    "draftDiffers": "false",
    "file": "src/ServerScriptService/MatchTest.server.luau",
    "instancePath": "game.ServerScriptService.MatchTest",
    "runContext": "Legacy",
-   "sha256": "5e30fa00139153b80308294554baf225b19201534adf05e064d278078b746f31"
+   "sha256": "cc1217435f22ff04b83cab2d3a60ca2c116c740266c2c237cb53f4ed8941c881"
   },
   {
    "bytes": 6455,
@@ -712,6 +712,16 @@
    "instancePath": "game.ServerStorage.UnitTest.RunUnitTest",
    "runContext": null,
    "sha256": "597a7cb16279b9345f15cff0582462c6bc843b22982af8f9a3df3bb3ff067883"
+  },
+  {
+   "bytes": 660,
+   "class": "Script",
+   "disabled": false,
+   "draftDiffers": "false",
+   "file": "src/StarterPlayer/StarterCharacterScripts/Health.server.luau",
+   "instancePath": "game.StarterPlayer.StarterCharacterScripts.Health",
+   "runContext": "Legacy",
+   "sha256": "c84a0b9fda1ae700b6c70a0aaef104cc3f71eb2d6103e9a3ee270047d6fe52c8"
   },
   {
    "bytes": 4222,

@@ -40,6 +40,7 @@ Bugs found while testing the new interface, all fixed:
 |---|---|
 | H2, L4 | Bots fill empty places and keep teams even, checked twice a second |
 | M2 | Every death is scored once, whatever caused it. A hit in the last 10 seconds earns the kill, even if the victim resets or leaves. |
+| New | A death counts even if the server freezes right after it. Roblox's default healing script did not check for death, so it could bring a dead fighter back. `StarterCharacterScripts.Health` replaces it and heals at the same speed. |
 | M3 | A failed round is logged, cleaned up and restarted. Bot creation is retried. |
 | M4 | Players can join a round with at least 15 seconds left |
 | M6 | Spawns are chosen from the three farthest from enemies, with 2 seconds of protection that ends on attacking |
@@ -79,7 +80,7 @@ Bugs found while testing the new interface, all fixed:
 - Touch buttons for aim, sprint and crouch (H3)
 - Bot difficulty: Easy, Normal and Hard. Normal keeps the original balance.
 - A sound volume setting
-- 32 unit tests and 36 match checks
+- 32 unit tests and 37 match checks
 - 18 guns, categories and Blender gun models
 
 ## Removed

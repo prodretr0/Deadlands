@@ -34,6 +34,7 @@ A third-person arena shooter with Free-For-All and Team Deathmatch. Bots fill em
 | `ServerScriptService.RateLimiter` | Limits how often a client can call a remote |
 | `ServerScriptService.Bots`, `BotSettings` | Bot sight, hearing, pathfinding and shooting |
 | `ServerScriptService.AdminService`, `AdminConfig` | Server-checked admin commands |
+| `StarterCharacterScripts.Health` | Slow healing. Replaces Roblox's default script of the same name, which could revive the dead. |
 | `StarterPlayerScripts.RifleClient` | Aim point, crosshair, touch buttons, recoil, tracers |
 | `StarterPlayerScripts.CameraController` | Shoulder camera, zoom, sensitivity |
 | `StarterPlayerScripts.CharacterAnimator` | Plays the poses and builds weapons on every fighter |

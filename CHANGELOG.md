@@ -19,7 +19,7 @@ Full list with reasons: [fix log](docs/FIX_LOG.md).
 - Saved settings, loadout, stats, XP and levels.
 - Touch buttons for aim, sprint and crouch.
 - Joining a running round, spawn protection and bot difficulty.
-- 32 unit tests and 36 match checks.
+- 32 unit tests and 37 match checks.
 - Docs: master audit, security, performance, multiplayer test plan, fix log and production readiness.
 
 ### Changed
@@ -32,12 +32,10 @@ Full list with reasons: [fix log](docs/FIX_LOG.md).
 - New screenshots.
 
 ### Fixed
+- Deaths that were undone, and kills that were lost, when the server froze just as someone died.
 - Loadout changes mid-round, faster firing by swapping guns, and dodging kills by resetting or leaving.
 - Rounds that stopped after an error, and rounds with nobody to fight.
 - Overlapping buttons and tiny text on phones.
-
-### Known issue
-- If the server stalls for seconds just as someone dies, health regeneration can undo the death. See [Verification](docs/Verification.md).
 
 The numbers of the six original guns and of movement did not change.
 
