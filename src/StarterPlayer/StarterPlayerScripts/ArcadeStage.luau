@@ -103,7 +103,8 @@ air.Transparency = 1
 Neon.make("ParticleEmitter", { Texture = "rbxasset://textures/particles/sparkles_main.dds", Rate = 9, Lifetime = NumberRange.new(5, 8), Speed = NumberRange.new(0.2, 0.6), SpreadAngle = Vector2.new(180, 180),
 	Size = NumberSequence.new(0.09), LightEmission = 1, Color = ColorSequence.new(CYAN, PINK), Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.3, 0.4), NumberSequenceKeypoint.new(1, 1) }) }, air)
 
--- Night, on this player's screen only. The arena's own lighting comes back when a round starts.
+-- Night, on this player's screen only. The map's own look (MapLook) comes back when a round starts.
+local MapLook = require(script.Parent:WaitForChild("MapLook"))
 local NIGHT = {
 	[Lighting] = { ClockTime = 0, Brightness = 0, Ambient = Color3.fromRGB(74, 66, 108), OutdoorAmbient = Color3.fromRGB(74, 66, 108), EnvironmentDiffuseScale = 0, EnvironmentSpecularScale = 0.35 },
 }
@@ -113,6 +114,7 @@ local day
 local function setNight(on)
 	if on == (day ~= nil) then return end
 	if on then
+		MapLook.clear()
 		day = {}
 		for item, look in NIGHT do
 			day[item] = {}
@@ -126,6 +128,7 @@ local function setNight(on)
 			for name, value in look do item[name] = value end
 		end
 		day = nil
+		MapLook.apply()
 	end
 end
 

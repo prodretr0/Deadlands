@@ -7398,6 +7398,64 @@
    ],
    "class": "Folder",
    "name": "UnitTest"
+  },
+  {
+   "children": [
+    {
+     "attributes": {
+      "SizeX": 220,
+      "SizeZ": 160
+     },
+     "children": [
+      {
+       "class": "Folder",
+       "count": 158,
+       "name": "Looks"
+      },
+      {
+       "class": "Folder",
+       "count": 177,
+       "name": "Solids"
+      },
+      {
+       "class": "Folder",
+       "count": 24,
+       "name": "Spawns"
+      }
+     ],
+     "class": "Model",
+     "name": "Coinfall",
+     "note": "The pieces are not listed. art/blender/place_maps.luau builds them from art/blender/maps.json."
+    },
+    {
+     "attributes": {
+      "SizeX": 340,
+      "SizeZ": 260
+     },
+     "children": [
+      {
+       "class": "Folder",
+       "count": 399,
+       "name": "Looks"
+      },
+      {
+       "class": "Folder",
+       "count": 1062,
+       "name": "Solids"
+      },
+      {
+       "class": "Folder",
+       "count": 28,
+       "name": "Spawns"
+      }
+     ],
+     "class": "Model",
+     "name": "HollowRow",
+     "note": "The pieces are not listed. art/blender/place_maps.luau builds them from art/blender/maps.json."
+    }
+   ],
+   "class": "Folder",
+   "name": "Maps"
   }
  ],
  "class": "ServerStorage",

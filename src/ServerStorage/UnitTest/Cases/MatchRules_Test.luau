@@ -28,12 +28,72 @@ return function(t)
 		expect.deepEqual({ Rules.bots(true, 1, 2, 1, 1) }, { 0, 0, 0 })
 	end)
 	t.test("spawns avoid enemies", function()
-		local points = {}
-		for x = 1, 10 do points[x] = Vector3.new(x * 10, 0, 0) end
+		local spots = {}
+		for x = 1, 10 do spots[x] = { position = Vector3.new(x * 10, 0, 0) } end
 		local random = Random.new(1)
-		for _ = 1, 100 do expect.truthy(Rules.spawn(points, { Vector3.zero }, random) >= 8) end
-		expect.truthy(Rules.spawn(points, {}, random))
-		expect.equal(Rules.spawn({}, {}, random), nil)
+		for _ = 1, 100 do expect.truthy(Rules.spawn(spots, { Vector3.zero }, {}, false, random) >= 8) end
+		expect.truthy(Rules.spawn(spots, {}, {}, false, random))
+		expect.equal(Rules.spawn({}, {}, {}, false, random), nil)
+	end)
+	t.test("teams start together at their own base", function()
+		local random, spots = Random.new(2), {}
+		for i = 1, 8 do
+			table.insert(spots, { position = Vector3.new(-100, 0, i * 10), home = true })
+			table.insert(spots, { position = Vector3.new(-50, 0, i * 10) })
+			table.insert(spots, { position = Vector3.new(100, 0, i * 10), home = true, theirs = true })
+		end
+		local taken = {}
+		for _ = 1, 8 do
+			local i = Rules.spawn(spots, {}, {}, true, random)
+			expect.truthy(spots[i].home and not spots[i].theirs and not taken[i])
+			taken[i], spots[i].used = true, true
+		end
+	end)
+	t.test("teammates come back near each other, out of sight, on their own side", function()
+		local random = Random.new(3)
+		local near, far = { position = Vector3.new(-40, 0, 0) }, { position = Vector3.new(-40, 0, 110) }
+		local enemy, friend = Vector3.new(80, 0, 0), Vector3.new(-30, 0, 15)
+		for _ = 1, 50 do
+			expect.equal(Rules.spawn({ near, far }, { enemy }, { friend }, false, random), 1)
+			near.seen = true
+			expect.equal(Rules.spawn({ near, far }, { enemy }, { friend }, false, random), 2)
+			near.seen = nil
+			-- somebody is standing on it
+			expect.equal(Rules.spawn({ near, far }, { enemy }, { near.position }, false, random), 2)
+			-- the other side is a last resort: only when an enemy is on top of every point of their own
+			local theirs = { position = Vector3.new(200, 0, 0), theirs = true }
+			expect.equal(Rules.spawn({ near, theirs }, { Vector3.new(-10, 0, 0) }, {}, false, random), 1)
+			expect.equal(Rules.spawn({ near, theirs }, { near.position }, {}, false, random), 2)
+		end
+	end)
+	t.test("the gun ladder", function()
+		expect.deepEqual({ Rules.climb(1, 12, true) }, { 2, false })
+		expect.deepEqual({ Rules.climb(5, 12, false) }, { 5, false })
+		expect.deepEqual({ Rules.climb(12, 12, false) }, { 12, false })
+		expect.deepEqual({ Rules.climb(12, 12, true) }, { 12, true })
+		local storage = game:GetService("ReplicatedStorage")
+		local ladder, guns, seen = require(storage.GunLadder), require(storage.WeaponConfig), {}
+		expect.equal(guns[ladder[1]].Category, "Pistols")
+		for _, index in ladder do
+			expect.truthy(guns[index] and not seen[index])
+			seen[index] = true
+		end
+	end)
+	t.test("every map is ready to play", function()
+		local modes = {}
+		for name, config in require(game:GetService("ReplicatedStorage").MapConfig) do
+			local model = game:GetService("ServerStorage").Maps[name]
+			for mode in config.Modes do modes[mode] = true end
+			expect.truthy(model:GetAttribute("SizeX") and model:GetAttribute("SizeZ") and config.Look and config.Size <= config.Max)
+			local sides = { Red = 0, Blue = 0 }
+			for _, item in model:GetDescendants() do
+				local side = item:GetAttribute("Kind") and item:GetAttribute("Side")
+				if side then sides[side] += 1 end
+			end
+			expect.equal(sides.Red, sides.Blue)
+			expect.truthy(sides.Red >= 4)
+		end
+		for _, mode in { "Free-For-All", "Team Deathmatch", "Gun Game" } do expect.truthy(modes[mode]) end
 	end)
 	t.test("winners and draws", function()
 		local function f(kills) return { name = "", kills = kills } end

@@ -15,12 +15,13 @@ local Rules = require(ServerScriptService.MatchRules)
 local RateLimiter = require(ServerScriptService.RateLimiter)
 local PlayerData = require(ServerScriptService.PlayerData)
 local Bots = require(ServerScriptService.Bots)
+local Maps = require(ReplicatedStorage.MapConfig) -- also how many fighters each map holds; everyone else waits in the menu
+local Ladder = require(ReplicatedStorage.GunLadder)
 
-local MATCH_SIZE = 6 -- bots fill empty places up to this
-local MAX_FIGHTERS = 12 -- the arena gets crowded past this; everyone else waits in the menu
 local MODES = {
 	{ Name = "Free-For-All", Teams = false, Goal = 25 },
 	{ Name = "Team Deathmatch", Teams = true, Goal = 40 },
+	{ Name = "Gun Game", Teams = false, Goal = #Ladder, Ladder = true, RoundTime = 300 },
 }
 local ROUND_TIME, RESULTS_TIME, COUNTDOWN, RESPAWN = 240, 8, 10, 2
 local LATE_JOIN = 15 -- seconds that must be left to join a running round
@@ -37,6 +38,8 @@ local fighting = {} -- [player] = { joined, farmed } while in the current round
 local loading = {} -- [player] = when their character started loading
 local missing = {} -- [player] = when they were first seen without a living character
 local round -- the running round, or nil
+local arena -- the current map: { model, name, config, spots }
+local upcoming -- the mode the lobby is counting down to
 
 local function set(name, value) Match:SetAttribute(name, value) end
 local function option(name, default) return tonumber(ServerStorage:GetAttribute(name)) or default end
@@ -80,21 +83,33 @@ local function idOf(fighter) return if fighter:IsA("Player") then fighter.UserId
 local function nameOf(fighter) return if fighter:IsA("Player") then fighter.DisplayName else fighter:GetAttribute("DisplayName") end
 local function byId(id) return Bots.get(id) or Players:GetPlayerByUserId(id) end
 
+-- Rules.spawn makes the choice; this tells it what is going on around every spawn point.
 local function spawnPoint(team)
-	local points, positions, enemies = {}, {}, {}
-	for _, item in workspace.TestArena:GetChildren() do
-		-- red has the left side and blue the right; the two middle spawns are for Free-For-All only
-		if item:IsA("SpawnLocation") and (not team or (math.abs(item.Position.X) > 1 and (item.Position.X < 0) == (team == "Red"))) then
-			table.insert(points, item)
-			table.insert(positions, item.Position)
-		end
+	assert(workspace:FindFirstChild("Map") == arena.model, "the map is missing")
+	local now, enemies, friends = os.clock(), {}, {}
+	local opening = team ~= nil and now - round.startedAt < 6
+	local scene = Hitboxes.scene()
+	for _, model in scene.models do
+		if not Hitboxes.alive(model) then continue end
+		table.insert(if Hitboxes.friends(team, Hitboxes.teamOf(model)) then friends else enemies, Hitboxes.rootOf(model).Position)
 	end
-	for _, model in Hitboxes.fighters() do
-		if Hitboxes.alive(model) and not Hitboxes.friends(team, Hitboxes.teamOf(model)) then
-			table.insert(enemies, Hitboxes.rootOf(model).Position)
+	local spots = {}
+	for i, spot in arena.spots do
+		local seen = false
+		if not opening then
+			for _, enemy in enemies do
+				local eye, body = enemy + Vector3.new(0, 1.5, 0), spot.at.Position
+				if (eye - body).Magnitude < 160 and not workspace:Raycast(eye, body - eye, scene.params) then
+					seen = true
+					break
+				end
+			end
 		end
+		spots[i] = { position = spot.at.Position, home = spot.home, theirs = team ~= nil and spot.side ~= team, seen = seen, used = now - spot.usedAt < 3 }
 	end
-	return points[Rules.spawn(positions, enemies, random)].CFrame + Vector3.new(0, 4, 0)
+	local spot = arena.spots[Rules.spawn(spots, enemies, friends, opening, random)]
+	spot.usedAt = now
+	return spot.at
 end
 
 local function outline(model, team)
@@ -134,6 +149,7 @@ local function spawnFighter(player, forRound)
 	player:SetAttribute("RespawnAt", 0)
 	local at = spawnPoint(player:GetAttribute("Team"))
 	root:SetAttribute("ProtectedUntil", time() + PROTECTION)
+	root:SetAttribute("Facing", at.LookVector) -- the camera starts out looking this way
 	task.defer(function()
 		if character.Parent then character:PivotTo(at) end
 	end)
@@ -142,9 +158,20 @@ end
 
 ---------------------------------------------------------------- kills
 
+-- Gun Game: puts a fighter on a rung of the ladder and in charge of its gun
+local function setRung(fighter, rung)
+	fighter:SetAttribute("Rung", rung)
+	fighter:SetAttribute("OnlyGun", Ladder[rung])
+	if not fighter:IsA("Player") then Bots.arm(fighter, Ladder[rung]) end
+end
+
 local function reward(killer, victim, source, head)
 	bump(killer, "Kills")
-	if round.mode.Teams then
+	if round.mode.Ladder then
+		local rung = killer:GetAttribute("Rung") or 1
+		local new, won = Rules.climb(rung, round.goal, source == Weapons[Ladder[rung]].Name)
+		if won then round.winner = { fighter = killer } elseif new ~= rung then setRung(killer, new) end
+	elseif round.mode.Teams then
 		local team = killer:GetAttribute("Team")
 		local score = Match:GetAttribute(team .. "Score") + 1
 		set(team .. "Score", score)
@@ -236,10 +263,11 @@ end
 
 local function join(player)
 	local players, red, blue = census()
-	if fighting[player] or players >= MAX_FIGHTERS then return end
+	if fighting[player] or players >= arena.config.Max then return end
 	fighting[player] = { joined = os.clock(), farmed = {} }
 	for _, name in { "Kills", "Deaths", "Assists" } do player:SetAttribute(name, 0) end
 	player:SetAttribute("Team", if round.mode.Teams then Rules.team(red, blue) else nil)
+	if round.mode.Ladder then setRung(player, 1) end
 	player:SetAttribute("InMatch", true)
 	task.spawn(spawnFighter, player, round)
 end
@@ -247,7 +275,7 @@ end
 -- Adds or removes bots so the match stays full and teams stay even as people come and go.
 local function balance()
 	local players, red, blue = census()
-	local size = math.clamp(option("MatchSize", MATCH_SIZE), 1, MAX_FIGHTERS)
+	local size = math.clamp(option("MatchSize", arena.config.Size), 1, arena.config.Max)
 	local free, wantRed, wantBlue = Rules.bots(round.mode.Teams, size, players, red, blue)
 	for _, group in if round.mode.Teams then { { "Red", wantRed }, { "Blue", wantBlue } } else { { nil, free } } do
 		local team, want = group[1], group[2]
@@ -257,7 +285,8 @@ local function balance()
 		end
 		if #have < want then
 			if Bots.prepare() then
-				for _ = 1, want - #have do watchBot(Bots.spawn(team, spawnPoint(team))) end
+				local extra = if round.mode.Ladder then { Rung = 1, OnlyGun = Ladder[1] } else nil
+				for _ = 1, want - #have do watchBot(Bots.spawn(team, spawnPoint(team), extra)) end
 			end
 		elseif #have > want then
 			-- the lowest scoring bots leave first
@@ -355,13 +384,61 @@ local function readyPlayers()
 	return ready
 end
 
+---------------------------------------------------------------- maps
+
+-- Swaps in a map from ServerStorage.Maps. This happens in the lobby, so it has reached everyone before the round starts.
+local function loadMap(name)
+	if arena and arena.name == name and arena.model.Parent == workspace and arena.model.Name == "Map" then return end
+	if arena then arena.model:Destroy() end
+	local model, spots = ServerStorage.Maps[name]:Clone(), {}
+	model.Name = "Map"
+	for _, item in model:GetDescendants() do
+		local kind = item:GetAttribute("Kind")
+		if kind then table.insert(spots, { at = item.CFrame + Vector3.new(0, 4, 0), side = item:GetAttribute("Side"), home = kind == "home", usedAt = 0 }) end
+	end
+	arena = { model = model, name = name, config = Maps[name], spots = spots }
+	model.Parent = workspace
+	Bots.setArea(model:GetAttribute("SizeX"), model:GetAttribute("SizeZ"), arena.config.Hunt)
+	set("Map", name)
+	set("MapName", arena.config.Name)
+end
+
+-- Picks the next mode and a map made for it: not the last one again, and big enough for everyone here.
+local function choose()
+	local forced = ServerStorage:GetAttribute("NextMap")
+	local picks = {}
+	for index, mode in MODES do
+		if ServerStorage:GetAttribute("NextMode") and MODES[ServerStorage:GetAttribute("NextMode")] ~= mode then continue end
+		for name, config in Maps do
+			if Maps[forced] and name ~= forced then continue end
+			if not config.Modes[mode.Name] and not (Maps[forced] and ServerStorage:GetAttribute("NextMode")) then continue end
+			local weight = random:NextNumber()
+			if arena and arena.name == name then weight -= 1 end
+			if upcoming == mode then weight -= 0.5 end
+			if #Players:GetPlayers() > config.Max then weight -= 3 end
+			table.insert(picks, { mode = mode, map = name, weight = weight })
+		end
+	end
+	ServerStorage:SetAttribute("NextMode", nil)
+	ServerStorage:SetAttribute("NextMap", nil)
+	table.sort(picks, function(a, b) return a.weight > b.weight end)
+	local pick = picks[1] or { mode = MODES[1], map = "Coinfall" }
+	upcoming = pick.mode
+	set("NextMode", upcoming.Name)
+	loadMap(pick.map)
+end
+
+local function asked() return ServerStorage:GetAttribute("NextMode") ~= nil or ServerStorage:GetAttribute("NextMap") ~= nil end
+
 ---------------------------------------------------------------- the round itself
 
 local function lobby()
 	set("Phase", "Lobby")
 	set("Mode", "")
+	choose()
 	local left = COUNTDOWN
 	while true do
+		if asked() then choose() end
 		local ready, everyone = #readyPlayers(), #Players:GetPlayers()
 		if ready == 0 then
 			left = COUNTDOWN
@@ -379,15 +456,17 @@ local function lobby()
 end
 
 local function play()
-	local mode = MODES[ServerStorage:GetAttribute("NextMode")] or MODES[random:NextInteger(1, #MODES)]
-	ServerStorage:SetAttribute("NextMode", nil)
+	if asked() then choose() end
 	ServerStorage:SetAttribute("EndRound", nil)
-	round = { scored = {}, mode = mode, goal = option("Goal", mode.Goal), endsAt = os.clock() + option("RoundTime", ROUND_TIME) }
+	local mode, map = upcoming, arena.config
+	local goal = option("Goal", map.Goals and map.Goals[mode.Name] or mode.Goal)
+	round = { scored = {}, mode = mode, goal = if mode.Ladder then math.clamp(goal, 1, #Ladder) else goal, startedAt = os.clock(),
+		endsAt = os.clock() + option("RoundTime", map.RoundTime or mode.RoundTime or ROUND_TIME) }
 	set("Mode", mode.Name)
 	set("Goal", round.goal)
 	set("RedScore", 0)
 	set("BlueScore", 0)
-	set("Message", `First to {round.goal}`)
+	set("Message", if mode.Ladder then "One kill, next gun" else `First to {round.goal}`)
 	Bots.clear()
 	for _, player in readyPlayers() do join(player) end
 	set("Phase", "Playing")
@@ -407,7 +486,9 @@ local function finish()
 		local everyone, list = Bots.list(), {}
 		for player in fighting do table.insert(everyone, player) end
 		for _, fighter in everyone do
-			table.insert(list, { name = nameOf(fighter), team = fighter:GetAttribute("Team"), kills = fighter:GetAttribute("Kills") or 0 })
+			table.insert(list, { name = nameOf(fighter), team = fighter:GetAttribute("Team"),
+				-- in Gun Game the highest gun leads, and kills break a tie
+				kills = (fighter:GetAttribute("Kills") or 0) + (if mode.Ladder then (fighter:GetAttribute("Rung") or 1) * 1000 else 0) })
 		end
 		local team, best = Rules.leader(mode.Teams, Match:GetAttribute("RedScore"), Match:GetAttribute("BlueScore"), list)
 		winner = { team = team, fighter = best and everyone[best] }
@@ -438,6 +519,8 @@ local function goHome(keepReady)
 		player:SetAttribute("InMatch", false)
 		if not keepReady then player:SetAttribute("Ready", false) end
 		player:SetAttribute("Team", nil)
+		player:SetAttribute("Rung", nil)
+		player:SetAttribute("OnlyGun", nil)
 		player:SetAttribute("RespawnAt", 0)
 		removeCharacter(player)
 	end

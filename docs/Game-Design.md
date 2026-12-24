@@ -4,7 +4,7 @@ This page describes the game as it is built today, built on place version 26. Nu
 
 ## 1. The game in one paragraph
 
-A fast, third-person arena shooter set in a neon arcade. Players pick two of 24 original guns and a gadget in a 3D lobby, press DEPLOY, and fight short rounds of Free-For-All or Team Deathmatch. Bots fill empty places. Kills, assists and finished rounds earn XP toward the next level.
+A fast, third-person arena shooter set in a neon arcade. Players pick two of 24 original guns and a gadget in a 3D lobby, press DEPLOY, and fight short rounds of Free-For-All, Team Deathmatch or Gun Game on two maps. Bots fill empty places. Kills, assists and finished rounds earn XP toward the next level.
 
 ## 2. A round
 
@@ -12,14 +12,35 @@ A fast, third-person arena shooter set in a neon arcade. Players pick two of 24 
 |---|---|
 | 1. Lobby | Players join without a character. A 20-second intro plays, which they can skip. Then they see their avatar, set up a loadout and press DEPLOY. |
 | 2. Countdown | 10 seconds, cut to 3 when everyone is ready. |
-| 3. Mode | Free-For-All or Team Deathmatch, picked at random. |
-| 4. Fight | Up to 4 minutes, or until the kill goal is reached. Fighters return about 2 seconds after being killed, far from enemies, with 2 seconds of protection that ends when they attack. Ready players can join until 15 seconds are left. |
+| 3. Map and mode | Picked when the lobby opens and shown on the NEXT ROUND card. The maps take turns, and the same mode rarely comes twice in a row. |
+| 4. Fight | Up to 4 minutes (5 in Gun Game, 6 on Hollow Row), or until the goal is reached. Fighters return about 2 seconds after being killed, with 2 seconds of protection that ends when they attack. Ready players can join until 15 seconds are left. |
 | 5. Results | Shown for 8 seconds, then back to the lobby. |
 
 | Mode | Teams | Goal |
 |---|---|---|
 | Free-For-All | None | 25 kills |
-| Team Deathmatch | Red and Blue, no friendly fire | 40 team kills |
+| Team Deathmatch | Red and Blue, no friendly fire | 50 team kills on Coinfall, 75 on Hollow Row |
+| Gun Game | None | A kill with the twelfth gun |
+
+### Gun Game
+
+Everyone starts with Lastcoin, a pistol. A kill with the gun you are holding gives you the next one, fully loaded. Dying does not cost you a gun. Grenade kills do not count, and neither does a late hit from the gun before. Your own loadout is back after the round.
+
+The order is Lastcoin, Pixelfang, Bonedial, Moth & Ember, Twin Tokens, Buzzgrave, Cindertick, Gutterbloom, Rustchoir, Ashwrit, Thornvolt and Coldparish. If time runs out, the most advanced fighter wins.
+
+Source: `ReplicatedStorage.GunLadder`.
+
+### Where fighters spawn
+
+At the start of a round each team lines up at its own base, looking into the map. After that, every free spawn point gets a score and the best one wins:
+
+- It is on your side, and behind living teammates when there are any
+- No enemy is close or can see it
+- Nobody is standing there or used it a moment ago
+
+A team only spawns on the other side when its own is overrun. Without teams, only the distance to enemies and their view count.
+
+Source: `ServerScriptService.MatchRules`.
 
 Fighters have 100 health. Players heal 1 a second, and bots do not heal.
 
@@ -123,13 +144,26 @@ Source: `ReplicatedStorage.Simulation.Movement`.
 
 ## 6. Bots
 
-Bots fill the match to six fighters and keep teams even. They leave as players join. They have a vision cone, hear gunfire, remember where they last saw someone, and need a moment to line up a shot. Their damage is 60% of a player's. Difficulty can be Easy, Normal or Hard, and Normal is the default.
+Bots fill Coinfall to 8 fighters and Hollow Row to 16, and keep teams even. On bigger maps they go looking for a fight more often. They leave as players join. They have a vision cone, hear gunfire, remember where they last saw someone, and need a moment to line up a shot. Their damage is 60% of a player's. Difficulty can be Easy, Normal or Hard, and Normal is the default.
 
 Source: `ServerScriptService.Bots` and `BotSettings`.
 
-## 7. The arena
+## 7. Maps
 
-One map, `Workspace.TestArena`: a walled square of 160 x 160 studs. It has a raised platform with two ramps in the middle, low and tall cover, crates, and 10 spawn points.
+| Map | Size (studs) | Fighters | Modes | Look |
+|---|---|---|---|---|
+| Coinfall | 220 x 160 | 8, up to 12 people | All three | A scrap canyon at sunset, with containers, pipes and arcade machines |
+| Hollow Row | 340 x 260 | 16 | Team Deathmatch | A town on a clear morning, with houses and shops to walk into |
+
+Both were modelled in Blender in a low-poly style with PBR textures. Each half is the other half turned by 180 degrees, so no side has an advantage.
+
+| Coinfall | Hollow Row |
+|---|---|
+| ![Coinfall from above](../art/blender/map_coinfall_top.jpg) | ![Hollow Row from above](../art/blender/map_hollowrow_top.jpg) |
+
+Each map has its own painted sky, sun, haze and colours. They apply on each player's screen during a round, and the menu keeps its own night. The sun stands over the side of the map, so neither team fights into the glare. Lamps, machines and rooms have small lights without shadows.
+
+Source: `ReplicatedStorage.MapConfig` for numbers and lighting, `ServerStorage.Maps` for the models.
 
 ## 8. Progress
 
@@ -158,4 +192,4 @@ Source: `StarterPlayerScripts.Sfx`.
 
 ## 10. Not in the game yet
 
-There are no unlocks, currency, shop, spectating or second map.
+There are no unlocks, currency, shop, spectating or map voting.
