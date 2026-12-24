@@ -1,0 +1,83 @@
+{
+ "class": "Folder",
+ "name": "Animations",
+ "children": [
+  {
+   "class": "Folder",
+   "name": "Movement",
+   "children": [
+    {
+     "class": "Folder",
+     "name": "Walk",
+     "children": [
+      {
+       "class": "Animation",
+       "name": "Main",
+       "AnimationId": "rbxassetid://111496911743286"
+      }
+     ]
+    },
+    {
+     "class": "Folder",
+     "name": "Idle",
+     "children": [
+      {
+       "class": "Animation",
+       "name": "Main",
+       "AnimationId": "rbxassetid://110608424164827"
+      }
+     ]
+    },
+    {
+     "class": "Folder",
+     "name": "Run",
+     "children": [
+      {
+       "class": "Animation",
+       "name": "Main",
+       "AnimationId": "rbxassetid://119120627173491"
+      }
+     ]
+    },
+    {
+     "class": "Folder",
+     "name": "Crouch",
+     "children": [
+      {
+       "class": "Animation",
+       "name": "Stand",
+       "AnimationId": "rbxassetid://128181255009258"
+      },
+      {
+       "class": "Animation",
+       "name": "Move",
+       "AnimationId": "rbxassetid://102744045912462"
+      }
+     ]
+    },
+    {
+     "class": "Folder",
+     "name": "Slide",
+     "children": [
+      {
+       "class": "Animation",
+       "name": "Main",
+       "AnimationId": "rbxassetid://87434706909639"
+      }
+     ]
+    },
+    {
+     "class": "Folder",
+     "name": "Jump",
+     "children": [
+      {
+       "class": "Animation",
+       "name": "Main",
+       "AnimationId": "rbxassetid://73465780581065"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

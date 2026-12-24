@@ -1,929 +1,357 @@
 {
- "placeId": 78504500204643,
- "placeVersion": 62,
- "scriptCount": 92,
+ "scriptCount": 50,
  "scripts": [
   {
-   "bytes": 1207,
-   "class": "LocalScript",
-   "disabled": false,
-   "draftDiffers": "false",
-   "file": "src/ReplicatedFirst/Loading.client.luau",
-   "instancePath": "game.ReplicatedFirst.Loading",
-   "runContext": "Legacy",
-   "sha256": "3dad791858ec3b8de3157275559cff4d40b1b199670866a2c68b31ad4d7eac76"
-  },
-  {
-   "bytes": 346,
+   "file": "src/ReplicatedStorage/Config/Camera.luau",
+   "instancePath": "game.ReplicatedStorage.Config.Camera",
    "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/ReplicatedStorage/Animations/Armed/Idle.luau",
-   "instancePath": "game.ReplicatedStorage.Animations.Armed.Idle",
-   "runContext": null,
-   "sha256": "76a2086bf44dbb3cb4bc28f3e0ecb0d42566f2d62a951ba0f6aee03c627c679f"
-  },
-  {
-   "bytes": 403,
-   "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/ReplicatedStorage/Animations/Armed/Run.luau",
-   "instancePath": "game.ReplicatedStorage.Animations.Armed.Run",
-   "runContext": null,
-   "sha256": "c2f78dc2cd1b2e7523682eeb28f16f93a057ae439b815f2093c66ecee33c5535"
-  },
-  {
-   "bytes": 362,
-   "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/ReplicatedStorage/Animations/Armed/Walk.luau",
-   "instancePath": "game.ReplicatedStorage.Animations.Armed.Walk",
-   "runContext": null,
-   "sha256": "bb78047a47626bbe04bbe33b9cc16dd8e8b59b1de39f58975a493aaffb1ff977"
-  },
-  {
-   "bytes": 3485,
-   "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/ReplicatedStorage/Animations/Pose.luau",
-   "instancePath": "game.ReplicatedStorage.Animations.Pose",
-   "runContext": null,
-   "sha256": "6156a5664b67517e84c95b384c562e6fdd4eef9c3bb2c846b3f26663e25489f6"
-  },
-  {
-   "bytes": 805,
-   "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/ReplicatedStorage/Animations/Rig.luau",
-   "instancePath": "game.ReplicatedStorage.Animations.Rig",
-   "runContext": null,
-   "sha256": "1a2d4775c95373fff263e5b512b106224706eb2fb3757661702fe0a4531093f1"
-  },
-  {
-   "bytes": 343,
-   "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/ReplicatedStorage/Animations/Unarmed/Idle.luau",
-   "instancePath": "game.ReplicatedStorage.Animations.Unarmed.Idle",
-   "runContext": null,
-   "sha256": "9460fbda2c30e941758172b26dc4608cfbd7b44448f97eca5521d79d3fc2922b"
-  },
-  {
-   "bytes": 361,
-   "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/ReplicatedStorage/Animations/Unarmed/Run.luau",
-   "instancePath": "game.ReplicatedStorage.Animations.Unarmed.Run",
-   "runContext": null,
-   "sha256": "9985d4cec2140a7a0016206da5360bac12b9ddd29fe1c67cfc3de2b5224b500e"
-  },
-  {
-   "bytes": 350,
-   "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/ReplicatedStorage/Animations/Unarmed/Walk.luau",
-   "instancePath": "game.ReplicatedStorage.Animations.Unarmed.Walk",
-   "runContext": null,
-   "sha256": "a4c5c70cf9684bcfcf3cb7159ad12048b5229c7bc1144ac0e45ab43d67c6b44a"
-  },
-  {
-   "bytes": 982,
-   "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/ReplicatedStorage/EquipmentConfig.luau",
-   "instancePath": "game.ReplicatedStorage.EquipmentConfig",
-   "runContext": null,
-   "sha256": "0b7a957a90c3ace422f16a263e69ec264e5c45309bc9d7ffe4072ef951c0541b"
-  },
-  {
    "bytes": 488,
-   "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/ReplicatedStorage/GunLadder.luau",
-   "instancePath": "game.ReplicatedStorage.GunLadder",
-   "runContext": null,
-   "sha256": "97a8f3448fcd967fdbb9a06c23873c4cc527a2441b05854a8a4b1bd4c7f272b9"
+   "sha256": "c6dd744c8dc2d8aa26e3b809af99d0c1e899bac059e09f07c9950af4fb9eaf83"
   },
   {
-   "bytes": 2816,
+   "file": "src/ReplicatedStorage/Config/Movement.luau",
+   "instancePath": "game.ReplicatedStorage.Config.Movement",
    "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/ReplicatedStorage/MapConfig.luau",
-   "instancePath": "game.ReplicatedStorage.MapConfig",
-   "runContext": null,
-   "sha256": "870d47816cb3c9d2a73018ad695e8853a62b84f726b634c01f28902376dd69a0"
+   "bytes": 1454,
+   "sha256": "a572bf58e9361d18f308e81d1b298b56884e4c0df7e28372540b7361e02fa31b"
   },
   {
-   "bytes": 603,
+   "file": "src/ReplicatedStorage/Config/Rifle.luau",
+   "instancePath": "game.ReplicatedStorage.Config.Rifle",
    "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/ReplicatedStorage/Progress.luau",
-   "instancePath": "game.ReplicatedStorage.Progress",
-   "runContext": null,
-   "sha256": "6fe48458b80ed653d596f9f5edab1f660888aae064135a53aad1389eedf45a66"
+   "bytes": 771,
+   "sha256": "a24d41df87d323cf6a56fb8e4303c85581346010a1d25da7f1a6c3a8557653df"
   },
   {
-   "bytes": 31,
-   "class": "Script",
-   "disabled": false,
-   "draftDiffers": "false",
-   "file": "src/ReplicatedStorage/Simulation/Client.run-client.luau",
+   "file": "src/ReplicatedStorage/Config/Sounds.luau",
+   "instancePath": "game.ReplicatedStorage.Config.Sounds",
+   "class": "ModuleScript",
+   "bytes": 973,
+   "sha256": "c17636464819def8a2a48399bd0587b6eadea0b205612f9d1c6ff8f706eb8dae"
+  },
+  {
+   "file": "src/ReplicatedStorage/Rules/Ballistics.luau",
+   "instancePath": "game.ReplicatedStorage.Rules.Ballistics",
+   "class": "ModuleScript",
+   "bytes": 3089,
+   "sha256": "799b20930736ae36f1c20b12fd9dc6fa39b7820955b22de195ab7725c4123346"
+  },
+  {
+   "file": "src/ReplicatedStorage/Rules/FootingRules.luau",
+   "instancePath": "game.ReplicatedStorage.Rules.FootingRules",
+   "class": "ModuleScript",
+   "bytes": 1121,
+   "sha256": "0a035e033b821783bfea28d3dc8d361a9840759ef5e6c36bd54270ffd4610e8e"
+  },
+  {
+   "file": "src/ReplicatedStorage/Rules/GlideRules.luau",
+   "instancePath": "game.ReplicatedStorage.Rules.GlideRules",
+   "class": "ModuleScript",
+   "bytes": 1001,
+   "sha256": "83599959e71186b4ef7bee966c65287f748821fbec7ae409e947f7a2b6ecacce"
+  },
+  {
+   "file": "src/ReplicatedStorage/Rules/Keep.luau",
+   "instancePath": "game.ReplicatedStorage.Rules.Keep",
+   "class": "ModuleScript",
+   "bytes": 607,
+   "sha256": "8342cf2f61a5ee5afd743848d1898d2ea83a6cf20ac0d40e0698a774b85ea265"
+  },
+  {
+   "file": "src/ReplicatedStorage/Rules/MagazineRules.luau",
+   "instancePath": "game.ReplicatedStorage.Rules.MagazineRules",
+   "class": "ModuleScript",
+   "bytes": 959,
+   "sha256": "bdebc9fe08317702c13d2008a0407726e61a9b01e5c90500205b5b9c78245995"
+  },
+  {
+   "file": "src/ReplicatedStorage/Rules/MomentumRules.luau",
+   "instancePath": "game.ReplicatedStorage.Rules.MomentumRules",
+   "class": "ModuleScript",
+   "bytes": 1113,
+   "sha256": "1fa5f51df7579127f742db4abdcc83d223d7731072e4cc4b5ab7dd0a74fec65b"
+  },
+  {
+   "file": "src/ReplicatedStorage/Rules/MovementRules.luau",
+   "instancePath": "game.ReplicatedStorage.Rules.MovementRules",
+   "class": "ModuleScript",
+   "bytes": 2393,
+   "sha256": "d23e9554e025f672de5d0745e2d270f6bb440703f4063cc364bd674517905276"
+  },
+  {
+   "file": "src/ReplicatedStorage/Rules/Rewind.luau",
+   "instancePath": "game.ReplicatedStorage.Rules.Rewind",
+   "class": "ModuleScript",
+   "bytes": 806,
+   "sha256": "5d3b813c02bfeda03eb6ebb1ac4db4b079d119d06a76631c5a49ec94bdc5e29c"
+  },
+  {
+   "file": "src/ReplicatedStorage/Rules/Sight.luau",
+   "instancePath": "game.ReplicatedStorage.Rules.Sight",
+   "class": "ModuleScript",
+   "bytes": 344,
+   "sha256": "1b716e8acea162d054514e8f0fe3444fbd4488de1f04c4125ae19c0572dd2040"
+  },
+  {
+   "file": "src/ReplicatedStorage/Simulation/Body.luau",
+   "instancePath": "game.ReplicatedStorage.Simulation.Body",
+   "class": "ModuleScript",
+   "bytes": 3564,
+   "sha256": "590f57b5392fe6a6c54a1dc961b3b75feeaeef7bc863f18d533bf5aeebed1348"
+  },
+  {
+   "file": "src/ReplicatedStorage/Simulation/Client.client.luau",
    "instancePath": "game.ReplicatedStorage.Simulation.Client",
-   "runContext": "Client",
-   "sha256": "96fe5e0e4ca3e7631e87786c1e894476c544ddbbc6da9da33041efbfe37ce275"
-  },
-  {
-   "bytes": 7260,
-   "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/ReplicatedStorage/Simulation/Combat.luau",
-   "instancePath": "game.ReplicatedStorage.Simulation.Combat",
-   "runContext": null,
-   "sha256": "89c4a717aea259c947f98872c63b7ac7112af2b1cb6c05dd67ff6cba4117fb0e"
-  },
-  {
-   "bytes": 1488,
-   "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/ReplicatedStorage/Simulation/CombatRules.luau",
-   "instancePath": "game.ReplicatedStorage.Simulation.CombatRules",
-   "runContext": null,
-   "sha256": "4f67e9b5581520f1834e124bba7bcd2b2392f12dda9252b9cc444f98cd118151"
-  },
-  {
-   "bytes": 4849,
-   "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/ReplicatedStorage/Simulation/Damage.luau",
-   "instancePath": "game.ReplicatedStorage.Simulation.Damage",
-   "runContext": null,
-   "sha256": "61ad890a86f79dd1dade7441f372dbd2ac05e23580bb93af54c023ca06144e72"
-  },
-  {
-   "bytes": 7189,
-   "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/ReplicatedStorage/Simulation/Equipment.luau",
-   "instancePath": "game.ReplicatedStorage.Simulation.Equipment",
-   "runContext": null,
-   "sha256": "1b11b4a37fc010f936a8e5ad88e471cbdf965f6e99618a3b8322ba9dda7683c4"
-  },
-  {
-   "bytes": 4550,
-   "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/ReplicatedStorage/Simulation/Hitboxes.luau",
-   "instancePath": "game.ReplicatedStorage.Simulation.Hitboxes",
-   "runContext": null,
-   "sha256": "86ee33dbd94dfd7a175c93432f6e6579c80d84b278c1b6321633bb32515d5487"
-  },
-  {
-   "bytes": 2933,
-   "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/ReplicatedStorage/Simulation/Movement.luau",
-   "instancePath": "game.ReplicatedStorage.Simulation.Movement",
-   "runContext": null,
-   "sha256": "ba20219d65285c3f9f020fe474d346108424e80ff8955de0c53d0d56f412dfa0"
-  },
-  {
-   "bytes": 31,
    "class": "Script",
-   "disabled": false,
-   "draftDiffers": "false",
-   "file": "src/ReplicatedStorage/Simulation/Server.run-server.luau",
-   "instancePath": "game.ReplicatedStorage.Simulation.Server",
-   "runContext": "Server",
-   "sha256": "96fe5e0e4ca3e7631e87786c1e894476c544ddbbc6da9da33041efbfe37ce275"
+   "bytes": 31,
+   "sha256": "96fe5e0e4ca3e7631e87786c1e894476c544ddbbc6da9da33041efbfe37ce275",
+   "runContext": "Client"
   },
   {
-   "bytes": 2354,
+   "file": "src/ReplicatedStorage/Simulation/Footing.luau",
+   "instancePath": "game.ReplicatedStorage.Simulation.Footing",
    "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
+   "bytes": 7776,
+   "sha256": "448b5f8c347a89afce63dd4a4da3cc1ce3c27376b0eada5edacafe42bbdcecb4"
+  },
+  {
+   "file": "src/ReplicatedStorage/Simulation/Hold.luau",
+   "instancePath": "game.ReplicatedStorage.Simulation.Hold",
+   "class": "ModuleScript",
+   "bytes": 3808,
+   "sha256": "2af9d66a5c3c32508f9c14bccc576ba982ec67b9f674eded91c877e2f2b21d7c"
+  },
+  {
    "file": "src/ReplicatedStorage/Simulation/init.luau",
    "instancePath": "game.ReplicatedStorage.Simulation",
-   "runContext": null,
-   "sha256": "ab98c293156a56566e63ec68440ead59309d26b9c00acfcb184c06fab341bd1b"
-  },
-  {
-   "bytes": 330,
    "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/ReplicatedStorage/WeaponCategories.luau",
-   "instancePath": "game.ReplicatedStorage.WeaponCategories",
-   "runContext": null,
-   "sha256": "e7e05b26c04da827a1e524411b5df1c2a8afa84c6438c3a34e20cbad5e48b65e"
+   "bytes": 2387,
+   "sha256": "a75d3eb4479c1a1ad6ee7a74d49276e0ae6242d040e0066cb0378506ef312838"
   },
   {
-   "bytes": 6595,
+   "file": "src/ReplicatedStorage/Simulation/Movement.luau",
+   "instancePath": "game.ReplicatedStorage.Simulation.Movement",
    "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/ReplicatedStorage/WeaponConfig.luau",
-   "instancePath": "game.ReplicatedStorage.WeaponConfig",
-   "runContext": null,
-   "sha256": "9c9ae5dc0115a785c013185a6abc43ba7948cc71bb9cfc8cb18ad9ee1908b86f"
+   "bytes": 16736,
+   "sha256": "2c1a043aae963340aff62928bbc8e5390279a7c04ba40aa9bb225f2badc9c6ed"
   },
   {
-   "bytes": 2163,
+   "file": "src/ReplicatedStorage/Simulation/Pose.luau",
+   "instancePath": "game.ReplicatedStorage.Simulation.Pose",
    "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/ReplicatedStorage/WeaponModels.luau",
-   "instancePath": "game.ReplicatedStorage.WeaponModels",
-   "runContext": null,
-   "sha256": "0f43cbdcd0ce6ee29ee3ce1cecb883844d440e87a91d63c43fb191bbbbccd54b"
+   "bytes": 14660,
+   "sha256": "c3ac9570e15ea1d4819ca6f64a2956dcebfb84e91e117fe7ac93c09e96ea6248"
   },
   {
-   "bytes": 4675,
-   "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/ServerScriptService/AdminConfig.luau",
-   "instancePath": "game.ServerScriptService.AdminConfig",
-   "runContext": null,
-   "sha256": "7d6e0f9b20f0d28d626f1050f2c1b8e7f7b8ea8045db9a40e7c73ae3806ce219"
-  },
-  {
-   "bytes": 1989,
+   "file": "src/ReplicatedStorage/Simulation/Server.server.luau",
+   "instancePath": "game.ReplicatedStorage.Simulation.Server",
    "class": "Script",
-   "disabled": false,
-   "draftDiffers": "false",
-   "file": "src/ServerScriptService/AdminService.server.luau",
-   "instancePath": "game.ServerScriptService.AdminService",
-   "runContext": "Legacy",
-   "sha256": "b530b503421f1f5a891b9a2dc57f6e20f4da590ea6b4604cb2fb0eef27dfff37"
-  },
-  {
-   "bytes": 1020,
-   "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/ServerScriptService/BotSettings.luau",
-   "instancePath": "game.ServerScriptService.BotSettings",
-   "runContext": null,
-   "sha256": "afc7f56cc27ab1a394940e4fdf49dfd5193ea30521572fdea9452d98aa63f2a4"
-  },
-  {
-   "bytes": 17166,
-   "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/ServerScriptService/Bots.luau",
-   "instancePath": "game.ServerScriptService.Bots",
-   "runContext": null,
-   "sha256": "a257565404d853bc417168fdc235161816c3e07cb8cc867e6fb02d680007eb56"
-  },
-  {
-   "bytes": 4736,
-   "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/ServerScriptService/MatchRules.luau",
-   "instancePath": "game.ServerScriptService.MatchRules",
-   "runContext": null,
-   "sha256": "cef60991fa6b84ea7e2dbe71ca11f4843782fd26740dda8eadf132407560a8cb"
-  },
-  {
-   "bytes": 24827,
-   "class": "Script",
-   "disabled": false,
-   "draftDiffers": "false",
-   "file": "src/ServerScriptService/MatchService.server.luau",
-   "instancePath": "game.ServerScriptService.MatchService",
-   "runContext": "Legacy",
-   "sha256": "fceec9fca50eded9f90a5bb1ec20473adcad350413264d74894de65509294333"
-  },
-  {
-   "bytes": 17725,
-   "class": "Script",
-   "disabled": false,
-   "draftDiffers": "false",
-   "file": "src/ServerScriptService/MatchTest.server.luau",
-   "instancePath": "game.ServerScriptService.MatchTest",
-   "runContext": "Legacy",
-   "sha256": "a87629a5f0c3fcf76f37bf08f46d2b9c50b952fe6893a1c167832058758862c7"
-  },
-  {
-   "bytes": 6455,
-   "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/ServerScriptService/PlayerData.luau",
-   "instancePath": "game.ServerScriptService.PlayerData",
-   "runContext": null,
-   "sha256": "22923d31c161f7b403c42aff2b4990ac967051d1f20058ab9b2e437781863ef7"
-  },
-  {
-   "bytes": 1042,
-   "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/ServerScriptService/RateLimiter.luau",
-   "instancePath": "game.ServerScriptService.RateLimiter",
-   "runContext": null,
-   "sha256": "7ecacfe3e358c45770fd362e3993e7033abb58bbebbfa374bf9890d4f27d806e"
-  },
-  {
-   "bytes": 9829,
-   "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/ServerStorage/Archive/Bots_noVision.luau",
-   "instancePath": "game.ServerStorage.Archive.Bots_noVision",
-   "runContext": null,
-   "sha256": "fc70fae607e91659a5e7ed7372fe31dfab1fcd44c006c2a6afad89eaf1c7334a"
-  },
-  {
-   "bytes": 5906,
-   "class": "LocalScript",
-   "disabled": true,
-   "draftDiffers": "false",
-   "file": "src/ServerStorage/Archive/CameraController_beforeAnimations.client.luau",
-   "instancePath": "game.ServerStorage.Archive.CameraController_beforeAnimations",
-   "runContext": "Legacy",
-   "sha256": "f56725f25190150bec218397441aa3f5773b32b44d158cbb76f77db647cd7f88"
-  },
-  {
-   "bytes": 3203,
-   "class": "LocalScript",
-   "disabled": true,
-   "draftDiffers": "false",
-   "file": "src/ServerStorage/Archive/CameraController_noSettings.client.luau",
-   "instancePath": "game.ServerStorage.Archive.CameraController_noSettings",
-   "runContext": "Legacy",
-   "sha256": "407bed00ca7771d1d4ac31594845ecb135687e3d663e74d21c11d1f0e030bd57"
-  },
-  {
-   "bytes": 5111,
-   "class": "LocalScript",
-   "disabled": true,
-   "draftDiffers": "false",
-   "file": "src/ServerStorage/Archive/CharacterAnimator_noBots.client.luau",
-   "instancePath": "game.ServerStorage.Archive.CharacterAnimator_noBots",
-   "runContext": "Legacy",
-   "sha256": "ff2663aeeaef828b156d64e8f29d29aaf6aca6ee461cc59deeaf1af7fad3a599"
-  },
-  {
-   "bytes": 4762,
-   "class": "LocalScript",
-   "disabled": true,
-   "draftDiffers": "false",
-   "file": "src/ServerStorage/Archive/CharacterAnimator_threeGuns.client.luau",
-   "instancePath": "game.ServerStorage.Archive.CharacterAnimator_threeGuns",
-   "runContext": "Legacy",
-   "sha256": "6dfd375eb88318eb518e058c4765855ae7a55ddfcc624b09c2d771cbecc618d1"
-  },
-  {
-   "bytes": 8082,
-   "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/ServerStorage/Archive/Combat_beforeRounds.luau",
-   "instancePath": "game.ServerStorage.Archive.Combat_beforeRounds",
-   "runContext": null,
-   "sha256": "1131276c657c64cf27e6f2fae5066e57fd51bb9f9225fe034372751bd8472451"
-  },
-  {
-   "bytes": 9357,
-   "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/ServerStorage/Archive/Combat_noBots.luau",
-   "instancePath": "game.ServerStorage.Archive.Combat_noBots",
-   "runContext": null,
-   "sha256": "9d0b8f872cb9c40c5804a3c6f60374dc44510ca31708149ffacc927470f2d8d4"
-  },
-  {
-   "bytes": 7248,
-   "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/ServerStorage/Archive/Combat_singleRifle.luau",
-   "instancePath": "game.ServerStorage.Archive.Combat_singleRifle",
-   "runContext": null,
-   "sha256": "639670fd2bdf074f2ccd1660ebab30a5d3b3b686344f9085b6397d6434810b8b"
-  },
-  {
-   "bytes": 2385,
-   "class": "LocalScript",
-   "disabled": true,
-   "draftDiffers": "false",
-   "file": "src/ServerStorage/Archive/CustomCharacter/ArmorMenu.client.luau",
-   "instancePath": "game.ServerStorage.Archive.CustomCharacter.ArmorMenu",
-   "runContext": "Legacy",
-   "sha256": "3e575da7306b2922af508ab56f5a79ba2362b33aa4a9ccc63dd948cdcade9958"
-  },
-  {
-   "bytes": 2762,
-   "class": "Script",
-   "disabled": true,
-   "draftDiffers": "false",
-   "file": "src/ServerStorage/Archive/CustomCharacter/CharacterService.server.luau",
-   "instancePath": "game.ServerStorage.Archive.CustomCharacter.CharacterService",
-   "runContext": "Legacy",
-   "sha256": "86cd6758d706515c4f7d78bb4499501b249fa9c980cb488c758fef640c8feadd"
-  },
-  {
-   "bytes": 7462,
-   "class": "LocalScript",
-   "disabled": true,
-   "draftDiffers": "false",
-   "file": "src/ServerStorage/Archive/LegsController.client.luau",
-   "instancePath": "game.ServerStorage.Archive.LegsController",
-   "runContext": "Legacy",
-   "sha256": "f50f955fbf243c1ed3200a9f07ed2427abddde2d184e48f0cb92272d588cc17c"
-  },
-  {
-   "bytes": 8228,
-   "class": "LocalScript",
-   "disabled": true,
-   "draftDiffers": "false",
-   "file": "src/ServerStorage/Archive/MainMenu_blocks.client.luau",
-   "instancePath": "game.ServerStorage.Archive.MainMenu_blocks",
-   "runContext": "Legacy",
-   "sha256": "1ac51a26681c69a503e8dbb539521bacdbd6f3454d23710260f7aea4f965957d"
-  },
-  {
-   "bytes": 14033,
-   "class": "LocalScript",
-   "disabled": true,
-   "draftDiffers": "false",
-   "file": "src/ServerStorage/Archive/MainMenu_noGear.client.luau",
-   "instancePath": "game.ServerStorage.Archive.MainMenu_noGear",
-   "runContext": "Legacy",
-   "sha256": "dddd48e659baf7a8f5f00e81121c314c8ec001bcbd57ad08bb7d4100adb9583e"
-  },
-  {
-   "bytes": 17586,
-   "class": "LocalScript",
-   "disabled": true,
-   "draftDiffers": "false",
-   "file": "src/ServerStorage/Archive/MainMenu_noSettings.client.luau",
-   "instancePath": "game.ServerStorage.Archive.MainMenu_noSettings",
-   "runContext": "Legacy",
-   "sha256": "2ec0b0ca8155ac333759e005d181fa2dc52fca70c8f06f3e8f8a42f44cd08903"
-  },
-  {
-   "bytes": 11288,
-   "class": "LocalScript",
-   "disabled": true,
-   "draftDiffers": "false",
-   "file": "src/ServerStorage/Archive/MainMenu_onePage.client.luau",
-   "instancePath": "game.ServerStorage.Archive.MainMenu_onePage",
-   "runContext": "Legacy",
-   "sha256": "52a873d83380b16e05e4e95fbdc6422a9573c59c721562e178e4d337fdfb9f6e"
-  },
-  {
-   "bytes": 7817,
-   "class": "Script",
-   "disabled": true,
-   "draftDiffers": "false",
-   "file": "src/ServerStorage/Archive/MatchService_noAdmin.server.luau",
-   "instancePath": "game.ServerStorage.Archive.MatchService_noAdmin",
-   "runContext": "Legacy",
-   "sha256": "45b89dca6c6a92770b0e03d4826446c71e73eeaf52d12717b33212228bfa4954"
-  },
-  {
-   "bytes": 6283,
-   "class": "Script",
-   "disabled": true,
-   "draftDiffers": "false",
-   "file": "src/ServerStorage/Archive/MatchService_noBots.server.luau",
-   "instancePath": "game.ServerStorage.Archive.MatchService_noBots",
-   "runContext": "Legacy",
-   "sha256": "ddbbf60354fdd2649545f20b428bc69b3d483a8eb420d0305245347924196dac"
-  },
-  {
-   "bytes": 6081,
-   "class": "Script",
-   "disabled": true,
-   "draftDiffers": "false",
-   "file": "src/ServerStorage/Archive/MatchService_noGear.server.luau",
-   "instancePath": "game.ServerStorage.Archive.MatchService_noGear",
-   "runContext": "Legacy",
-   "sha256": "6d9cb918b980feb26e20c8bcdbd891bb3fe31e0605033bf40804795c14c48364"
-  },
-  {
-   "bytes": 8880,
-   "class": "LocalScript",
-   "disabled": true,
-   "draftDiffers": "false",
-   "file": "src/ServerStorage/Archive/RifleClient_beforeAnimations.client.luau",
-   "instancePath": "game.ServerStorage.Archive.RifleClient_beforeAnimations",
-   "runContext": "Legacy",
-   "sha256": "6bb107d38c924053622918c1fa97f17cf73362c8c2a22c8aed577ae176bda2b9"
-  },
-  {
-   "bytes": 8628,
-   "class": "LocalScript",
-   "disabled": true,
-   "draftDiffers": "false",
-   "file": "src/ServerStorage/Archive/RifleClient_beforeMovement.client.luau",
-   "instancePath": "game.ServerStorage.Archive.RifleClient_beforeMovement",
-   "runContext": "Legacy",
-   "sha256": "e6a8eee453f14bb19178d2f0c4cfe0d7f2a4f66a3b5f00e839ddaa50c3a2642b"
-  },
-  {
-   "bytes": 7728,
-   "class": "LocalScript",
-   "disabled": true,
-   "draftDiffers": "false",
-   "file": "src/ServerStorage/Archive/RifleClient_noBots.client.luau",
-   "instancePath": "game.ServerStorage.Archive.RifleClient_noBots",
-   "runContext": "Legacy",
-   "sha256": "af4f4c106159c90f883811c8324f8d31bd6a60e06631b0238d461c5640e5ab7b"
-  },
-  {
-   "bytes": 8481,
-   "class": "LocalScript",
-   "disabled": true,
-   "draftDiffers": "false",
-   "file": "src/ServerStorage/Archive/RifleClient_singleRifle.client.luau",
-   "instancePath": "game.ServerStorage.Archive.RifleClient_singleRifle",
-   "runContext": "Legacy",
-   "sha256": "06708e7e080d2a9dd011601e7dc1c1c24b993d83bfb0a74799540605c332b11a"
-  },
-  {
-   "bytes": 192,
-   "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/ServerStorage/Archive/RifleConfig.luau",
-   "instancePath": "game.ServerStorage.Archive.RifleConfig",
-   "runContext": null,
-   "sha256": "24c79623749ad31acc6a3e963f51a0eab58caf8a82f388bb5c3c2d95aed85fe3"
-  },
-  {
    "bytes": 31,
+   "sha256": "96fe5e0e4ca3e7631e87786c1e894476c544ddbbc6da9da33041efbfe37ce275",
+   "runContext": "Server"
+  },
+  {
+   "file": "src/ReplicatedStorage/Simulation/Weapon.luau",
+   "instancePath": "game.ReplicatedStorage.Simulation.Weapon",
+   "class": "ModuleScript",
+   "bytes": 5458,
+   "sha256": "8f71ab9ae6238a90c63439c37bbbb3ff64888c51b1f3bbff7d4da5d0f757b16c"
+  },
+  {
+   "file": "src/ServerScriptService/PairTest.server.luau",
+   "instancePath": "game.ServerScriptService.PairTest",
    "class": "Script",
-   "disabled": true,
-   "draftDiffers": "false",
-   "file": "src/ServerStorage/Archive/Simulation_noGear/Client.run-client.luau",
-   "instancePath": "game.ServerStorage.Archive.Simulation_noGear.Client",
-   "runContext": "Client",
-   "sha256": "96fe5e0e4ca3e7631e87786c1e894476c544ddbbc6da9da33041efbfe37ce275"
+   "bytes": 6895,
+   "sha256": "e78465935608329d0aa04a5310b5a2c27eb4e21ab257e2b01670b392cd0a569f"
   },
   {
-   "bytes": 8845,
-   "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/ServerStorage/Archive/Simulation_noGear/Combat.luau",
-   "instancePath": "game.ServerStorage.Archive.Simulation_noGear.Combat",
-   "runContext": null,
-   "sha256": "09109d6336deee0c159d0ba481b3d1137696b1348054e07954c4a4236fefd497"
-  },
-  {
-   "bytes": 2876,
-   "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/ServerStorage/Archive/Simulation_noGear/Movement.luau",
-   "instancePath": "game.ServerStorage.Archive.Simulation_noGear.Movement",
-   "runContext": null,
-   "sha256": "af6bfc89a7e19725b69050589af67c00f28379038a54eebeef6cfed5942e8211"
-  },
-  {
-   "bytes": 31,
+   "file": "src/ServerScriptService/Range.server.luau",
+   "instancePath": "game.ServerScriptService.Range",
    "class": "Script",
-   "disabled": true,
-   "draftDiffers": "false",
-   "file": "src/ServerStorage/Archive/Simulation_noGear/Server.run-server.luau",
-   "instancePath": "game.ServerStorage.Archive.Simulation_noGear.Server",
-   "runContext": "Server",
-   "sha256": "96fe5e0e4ca3e7631e87786c1e894476c544ddbbc6da9da33041efbfe37ce275"
+   "bytes": 1199,
+   "sha256": "8ef2afbf9c0a00f786cba8a79379ee8c50ec8c0d0ee356e2bedc70bcaaa16fb4"
   },
   {
-   "bytes": 2278,
-   "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/ServerStorage/Archive/Simulation_noGear/init.luau",
-   "instancePath": "game.ServerStorage.Archive.Simulation_noGear",
-   "runContext": null,
-   "sha256": "a805d8e43f66d78da2303cc69c3bc6d03538dc034db3befcaaa4d97051797be3"
+   "file": "src/ServerScriptService/Shots.server.luau",
+   "instancePath": "game.ServerScriptService.Shots",
+   "class": "Script",
+   "bytes": 7859,
+   "sha256": "81deaf51dd806d509647283a535ea1d03a01117e61f912a8f0385f732c3988d2"
   },
   {
-   "bytes": 1227,
+   "file": "src/ServerStorage/UnitTest/Cases/Ballistics_Test.luau",
+   "instancePath": "game.ServerStorage.UnitTest.Cases.Ballistics_Test",
    "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/ServerStorage/Archive/WeaponConfig_semiAuto.luau",
-   "instancePath": "game.ServerStorage.Archive.WeaponConfig_semiAuto",
-   "runContext": null,
-   "sha256": "575005f96f53e50e85fb40495c3c30519af671f51be2aa7d6b2ef95aef717502"
+   "bytes": 2427,
+   "sha256": "ae81a122678f33f4b0a9fa01ae05b400245857d45a8e1326dd79e2172cf12206"
   },
   {
-   "bytes": 627,
+   "file": "src/ServerStorage/UnitTest/Cases/Footing_Test.luau",
+   "instancePath": "game.ServerStorage.UnitTest.Cases.Footing_Test",
    "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/ServerStorage/Archive/WeaponConfig_threeGuns.luau",
-   "instancePath": "game.ServerStorage.Archive.WeaponConfig_threeGuns",
-   "runContext": null,
-   "sha256": "b6f5743b6de3fbf2371b0de42ec8bc0dd0ae1144acece9b92ba7631307095de1"
+   "bytes": 2683,
+   "sha256": "99e2067e434c799fe6b65c31160f45e9bb7219815ffcebd33b3273e86fdad013"
   },
   {
-   "bytes": 3767,
+   "file": "src/ServerStorage/UnitTest/Cases/Glide_Test.luau",
+   "instancePath": "game.ServerStorage.UnitTest.Cases.Glide_Test",
    "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/ServerStorage/Archive/WeaponModels_blocky.luau",
-   "instancePath": "game.ServerStorage.Archive.WeaponModels_blocky",
-   "runContext": null,
-   "sha256": "92f34f88b6de4674d4a4b93a279ccdff818b1b941ab116c55a0522b3c3df8ccc"
+   "bytes": 1471,
+   "sha256": "d7d8db4292b61a2d3bd1a089506418099effa2f872541c27c961f75dac954d7e"
   },
   {
-   "bytes": 7452,
+   "file": "src/ServerStorage/UnitTest/Cases/MagazineRules_Test.luau",
+   "instancePath": "game.ServerStorage.UnitTest.Cases.MagazineRules_Test",
    "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/ServerStorage/Archive/WeaponModels_threeGuns.luau",
-   "instancePath": "game.ServerStorage.Archive.WeaponModels_threeGuns",
-   "runContext": null,
-   "sha256": "7c4022aab7b720fdd21d2f542c5a679b4dbc777c58ac202ee5af6a35b17f8a65"
+   "bytes": 1578,
+   "sha256": "c75834712f2fda05639955890dc0c61f3f9342f5b00f56a8f07415949a643bdf"
   },
   {
-   "bytes": 1666,
+   "file": "src/ServerStorage/UnitTest/Cases/Momentum_Test.luau",
+   "instancePath": "game.ServerStorage.UnitTest.Cases.Momentum_Test",
    "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/ServerStorage/UnitTest/Cases/CombatRules_Test.luau",
-   "instancePath": "game.ServerStorage.UnitTest.Cases.CombatRules_Test",
-   "runContext": null,
-   "sha256": "ce8719331d8c84bce11eab926f9145c91bee2559cd7590e74505d053a43ebca0"
+   "bytes": 1572,
+   "sha256": "4333e7e7282173315c74718b3ce5881b12b39cc02cb0bd2c7d6293dae9925f7c"
   },
   {
-   "bytes": 2497,
+   "file": "src/ServerStorage/UnitTest/Cases/MovementRules_Test.luau",
+   "instancePath": "game.ServerStorage.UnitTest.Cases.MovementRules_Test",
    "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/ServerStorage/UnitTest/Cases/Damage_Test.luau",
-   "instancePath": "game.ServerStorage.UnitTest.Cases.Damage_Test",
-   "runContext": null,
-   "sha256": "b6cdc20a67daf3c33dd227ac8acfb4a0516de6e12742e3c0aad44fec2e92eaa1"
+   "bytes": 2763,
+   "sha256": "6be2154320e6d8178b07e5ad9526b0250ad213eaf2a9877d9f8094e19e25bd0c"
   },
   {
-   "bytes": 2362,
+   "file": "src/ServerStorage/UnitTest/Cases/Rewind_Test.luau",
+   "instancePath": "game.ServerStorage.UnitTest.Cases.Rewind_Test",
    "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/ServerStorage/UnitTest/Cases/Hitboxes_Test.luau",
-   "instancePath": "game.ServerStorage.UnitTest.Cases.Hitboxes_Test",
-   "runContext": null,
-   "sha256": "1c85eb6bb4fba451ec03d045575f95ba71d36e29f20f01d24083461fa6dcdb3f"
+   "bytes": 862,
+   "sha256": "2d4eb03eb5698df9b6303ca146f2a03fa55a582fbf48548c32f0f5929acb7804"
   },
   {
-   "bytes": 6483,
+   "file": "src/ServerStorage/UnitTest/Cases/Sight_Test.luau",
+   "instancePath": "game.ServerStorage.UnitTest.Cases.Sight_Test",
    "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/ServerStorage/UnitTest/Cases/MatchRules_Test.luau",
-   "instancePath": "game.ServerStorage.UnitTest.Cases.MatchRules_Test",
-   "runContext": null,
-   "sha256": "4371823f43aa68a7e0ea3f583431dc4be6568c00a8869a2d9defbbdbc9f93f60"
+   "bytes": 524,
+   "sha256": "9c7870677bea36fdd7f93cbf4df4d3df20f7624d1680bf1ad1b71258caaf188a"
   },
   {
-   "bytes": 3390,
+   "file": "src/ServerStorage/UnitTest/Drive.luau",
+   "instancePath": "game.ServerStorage.UnitTest.Drive",
    "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/ServerStorage/UnitTest/Cases/PlayerData_Test.luau",
-   "instancePath": "game.ServerStorage.UnitTest.Cases.PlayerData_Test",
-   "runContext": null,
-   "sha256": "6b51d5cbfe20bb3020a87e3d2ea6bcc8609266de01c603e3ce8bd611cdc24624"
+   "bytes": 1025,
+   "sha256": "0edcf45eafbb349ef7abf41f0a66549be1af09edfa0260fb4043bded84624d45"
   },
   {
-   "bytes": 2673,
-   "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/ServerStorage/UnitTest/Cases/Weapons_Test.luau",
-   "instancePath": "game.ServerStorage.UnitTest.Cases.Weapons_Test",
-   "runContext": null,
-   "sha256": "c0b65a4f7d39945e55083338b29a468e09ac746be5b111959fe57240ed318dc7"
-  },
-  {
-   "bytes": 1394,
-   "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
    "file": "src/ServerStorage/UnitTest/RunUnitTest.luau",
    "instancePath": "game.ServerStorage.UnitTest.RunUnitTest",
-   "runContext": null,
-   "sha256": "597a7cb16279b9345f15cff0582462c6bc843b22982af8f9a3df3bb3ff067883"
+   "class": "ModuleScript",
+   "bytes": 1448,
+   "sha256": "b8292607c3eccf640df252561faf1463dab52471da227263cbd540b28138eadc"
   },
   {
-   "bytes": 660,
-   "class": "Script",
-   "disabled": false,
-   "draftDiffers": "false",
+   "file": "src/StarterPlayer/StarterCharacter/Animate.luau",
+   "instancePath": "game.StarterPlayer.StarterCharacter.Animate",
+   "class": "ModuleScript",
+   "bytes": 101,
+   "sha256": "03e40c8083b2538b2f524309ffcb2b19d7f17bbb7eedc19cf01fe9fb8209fd3e"
+  },
+  {
    "file": "src/StarterPlayer/StarterCharacterScripts/Health.server.luau",
    "instancePath": "game.StarterPlayer.StarterCharacterScripts.Health",
-   "runContext": "Legacy",
-   "sha256": "c84a0b9fda1ae700b6c70a0aaef104cc3f71eb2d6103e9a3ee270047d6fe52c8"
+   "class": "Script",
+   "bytes": 138,
+   "sha256": "a2b65bdc386a346887cd016721df4bb6a3e8cc2943b47a3a4d0b30428ee1c9ae"
   },
   {
-   "bytes": 4222,
+   "file": "src/StarterPlayer/StarterPlayerScripts/Client/CameraController.luau",
+   "instancePath": "game.StarterPlayer.StarterPlayerScripts.Client.CameraController",
+   "class": "ModuleScript",
+   "bytes": 9870,
+   "sha256": "c7b4fb1ba7ca1317e13b08befef6dea3fda480755968a39318ae96f6e030b449"
+  },
+  {
+   "file": "src/StarterPlayer/StarterPlayerScripts/Client/FairCorners.luau",
+   "instancePath": "game.StarterPlayer.StarterPlayerScripts.Client.FairCorners",
+   "class": "ModuleScript",
+   "bytes": 2670,
+   "sha256": "e3ccac39846d04d6d3abd2aab86f681f816913b4985f230521408d50456238ff"
+  },
+  {
+   "file": "src/StarterPlayer/StarterPlayerScripts/Client/Glide.luau",
+   "instancePath": "game.StarterPlayer.StarterPlayerScripts.Client.Glide",
+   "class": "ModuleScript",
+   "bytes": 3245,
+   "sha256": "efa270298c04c0ba0d41869be1e942d496a22fb972b9e88d96d7e585115068d5"
+  },
+  {
+   "file": "src/StarterPlayer/StarterPlayerScripts/Client/GunPose.luau",
+   "instancePath": "game.StarterPlayer.StarterPlayerScripts.Client.GunPose",
+   "class": "ModuleScript",
+   "bytes": 5788,
+   "sha256": "c568aa68d73a36c7366578f39847b830925879e848e76df73296830e45a5bc7c"
+  },
+  {
+   "file": "src/StarterPlayer/StarterPlayerScripts/Client/Hud.luau",
+   "instancePath": "game.StarterPlayer.StarterPlayerScripts.Client.Hud",
+   "class": "ModuleScript",
+   "bytes": 8598,
+   "sha256": "6d8e26ae837fb6e842b308c4909cf4092e9c3edb9b81aedcb6e6d684b239b027"
+  },
+  {
+   "file": "src/StarterPlayer/StarterPlayerScripts/Client/Hurt.luau",
+   "instancePath": "game.StarterPlayer.StarterPlayerScripts.Client.Hurt",
+   "class": "ModuleScript",
+   "bytes": 4384,
+   "sha256": "14057230e861afd6860f0a92ad495289fa84de1f0c0ae9caff945944bdb3d516"
+  },
+  {
+   "file": "src/StarterPlayer/StarterPlayerScripts/Client/init.client.luau",
+   "instancePath": "game.StarterPlayer.StarterPlayerScripts.Client",
    "class": "LocalScript",
-   "disabled": false,
-   "draftDiffers": "false",
-   "file": "src/StarterPlayer/StarterPlayerScripts/AdminPanel.client.luau",
-   "instancePath": "game.StarterPlayer.StarterPlayerScripts.AdminPanel",
-   "runContext": "Legacy",
-   "sha256": "46acaaec52456252663fb3770b0adeae7b43493336c61e9a6314f5a5051e99de"
+   "bytes": 321,
+   "sha256": "2ebc8f43fa3174578874aa71ad3a7e4bb2a3263eebb641c96fa82221eb602c24"
   },
   {
-   "bytes": 15301,
+   "file": "src/StarterPlayer/StarterPlayerScripts/Client/Ragdoll.luau",
+   "instancePath": "game.StarterPlayer.StarterPlayerScripts.Client.Ragdoll",
    "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/StarterPlayer/StarterPlayerScripts/ArcadeStage.luau",
-   "instancePath": "game.StarterPlayer.StarterPlayerScripts.ArcadeStage",
-   "runContext": null,
-   "sha256": "562b5d40bc033f2d1ec21b5e0ce06fa2d8da9a2e3d00c3da4c6221a483997243"
+   "bytes": 8356,
+   "sha256": "901658e83a3bac7efcd7117d69338c73a6381af697f708596d1e1a3f2c24dd12"
   },
   {
-   "bytes": 21443,
+   "file": "src/StarterPlayer/StarterPlayerScripts/Client/ShotEffects.luau",
+   "instancePath": "game.StarterPlayer.StarterPlayerScripts.Client.ShotEffects",
+   "class": "ModuleScript",
+   "bytes": 5396,
+   "sha256": "6450730ccbaeb79028df4e4f013ea04a4d438326aa7ef9f8f404646af3ef8efe"
+  },
+  {
+   "file": "src/StarterPlayer/StarterPlayerScripts/Client/Sounds.luau",
+   "instancePath": "game.StarterPlayer.StarterPlayerScripts.Client.Sounds",
+   "class": "ModuleScript",
+   "bytes": 6332,
+   "sha256": "de6980f03687bf3ff8e59e5ae10167808d20c064e872969b6982a91819bef245"
+  },
+  {
+   "file": "src/StarterPlayer/StarterPlayerScripts/Client/Weight.luau",
+   "instancePath": "game.StarterPlayer.StarterPlayerScripts.Client.Weight",
+   "class": "ModuleScript",
+   "bytes": 2921,
+   "sha256": "7906d4fc6c3a9075645e3c45b344a2cb297291321207c57f438fa410d43a117f"
+  },
+  {
+   "file": "src/StarterPlayer/StarterPlayerScripts/PairTestClient.client.luau",
+   "instancePath": "game.StarterPlayer.StarterPlayerScripts.PairTestClient",
    "class": "LocalScript",
-   "disabled": false,
-   "draftDiffers": "false",
-   "file": "src/StarterPlayer/StarterPlayerScripts/BattleHud.client.luau",
-   "instancePath": "game.StarterPlayer.StarterPlayerScripts.BattleHud",
-   "runContext": "Legacy",
-   "sha256": "b72e7fe7b6eec2b5d960e2faf2d23a10b1d99ae6376d33bced57bfd8fb92d97c"
+   "bytes": 2737,
+   "sha256": "3ccc8e2234d32f17ee7a72e900e63dd754b4d3f3763e4b115dcaf56c5006a3e5"
   },
   {
-   "bytes": 4621,
+   "file": "src/StarterPlayer/StarterPlayerScripts/RbxCharacterSounds.client.luau",
+   "instancePath": "game.StarterPlayer.StarterPlayerScripts.RbxCharacterSounds",
    "class": "LocalScript",
-   "disabled": false,
-   "draftDiffers": "false",
-   "file": "src/StarterPlayer/StarterPlayerScripts/CameraController.client.luau",
-   "instancePath": "game.StarterPlayer.StarterPlayerScripts.CameraController",
-   "runContext": "Legacy",
-   "sha256": "7cc0f9412a679a14f2ee1ee027f7d169977146aac1827f3380676892d6122f7d"
-  },
-  {
-   "bytes": 5993,
-   "class": "LocalScript",
-   "disabled": false,
-   "draftDiffers": "false",
-   "file": "src/StarterPlayer/StarterPlayerScripts/CharacterAnimator.client.luau",
-   "instancePath": "game.StarterPlayer.StarterPlayerScripts.CharacterAnimator",
-   "runContext": "Legacy",
-   "sha256": "61355145e7dfc3affe09dd4c2cf4d471596f7d17d25129e5d6c32b295e857be8"
-  },
-  {
-   "bytes": 1400,
-   "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/StarterPlayer/StarterPlayerScripts/Device.luau",
-   "instancePath": "game.StarterPlayer.StarterPlayerScripts.Device",
-   "runContext": null,
-   "sha256": "141e6e44cee67f4aa7fc9094dab61b2b5cfa67bcdcbd49a33d771dd5a6eda7bd"
-  },
-  {
-   "bytes": 3387,
-   "class": "LocalScript",
-   "disabled": false,
-   "draftDiffers": "false",
-   "file": "src/StarterPlayer/StarterPlayerScripts/EquipmentEffects.client.luau",
-   "instancePath": "game.StarterPlayer.StarterPlayerScripts.EquipmentEffects",
-   "runContext": "Legacy",
-   "sha256": "f278c6af95dc1da99f46bd119329de82193b8b5b7f24cc4d1aa5740726655886"
-  },
-  {
-   "bytes": 12806,
-   "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/StarterPlayer/StarterPlayerScripts/Intro.luau",
-   "instancePath": "game.StarterPlayer.StarterPlayerScripts.Intro",
-   "runContext": null,
-   "sha256": "1aff8d655c66c9e9a6e53f3e35e3a06c8559edde35ac5375cfc3ab28dffa563d"
-  },
-  {
-   "bytes": 2243,
-   "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/StarterPlayer/StarterPlayerScripts/Kit.luau",
-   "instancePath": "game.StarterPlayer.StarterPlayerScripts.Kit",
-   "runContext": null,
-   "sha256": "9fa8f0bee4524d6db1a0ab4a85b8588381ff8206ae30da9b8af3d44c726d154b"
-  },
-  {
-   "bytes": 4903,
-   "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/StarterPlayer/StarterPlayerScripts/LobbyAvatar.luau",
-   "instancePath": "game.StarterPlayer.StarterPlayerScripts.LobbyAvatar",
-   "runContext": null,
-   "sha256": "9e88c0f2c357208fbd4602fe16c7af4876dba42e717cc099d0811e754918687e"
-  },
-  {
-   "bytes": 2476,
-   "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/StarterPlayer/StarterPlayerScripts/Logo.luau",
-   "instancePath": "game.StarterPlayer.StarterPlayerScripts.Logo",
-   "runContext": null,
-   "sha256": "504183d80eb205e2d092e0fe57319b2377ce388b85846ee513484b98087d0f64"
-  },
-  {
-   "bytes": 25799,
-   "class": "LocalScript",
-   "disabled": false,
-   "draftDiffers": "false",
-   "file": "src/StarterPlayer/StarterPlayerScripts/MainMenu.client.luau",
-   "instancePath": "game.StarterPlayer.StarterPlayerScripts.MainMenu",
-   "runContext": "Legacy",
-   "sha256": "7478fda548649d692747fb50a9c57464d83130d8caa3cf225f73c8c76d57c9f0"
-  },
-  {
-   "bytes": 1609,
-   "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/StarterPlayer/StarterPlayerScripts/MapLook.luau",
-   "instancePath": "game.StarterPlayer.StarterPlayerScripts.MapLook",
-   "runContext": null,
-   "sha256": "3952aecf88c486eab42267d95fb398236583cbacbd26d6b63506b5088a79964f"
-  },
-  {
-   "bytes": 752,
-   "class": "LocalScript",
-   "disabled": false,
-   "draftDiffers": "false",
-   "file": "src/StarterPlayer/StarterPlayerScripts/MatchTestClient.client.luau",
-   "instancePath": "game.StarterPlayer.StarterPlayerScripts.MatchTestClient",
-   "runContext": "Legacy",
-   "sha256": "7cb04de4085732a853cfd2afd6e8d434aba8586dcace355e913d681c336d1e8f"
-  },
-  {
-   "bytes": 8202,
-   "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/StarterPlayer/StarterPlayerScripts/Neon.luau",
-   "instancePath": "game.StarterPlayer.StarterPlayerScripts.Neon",
-   "runContext": null,
-   "sha256": "c0ec724971aca2113d7a875c85779d630220340c69d09d2253e43e1f674af6ee"
-  },
-  {
-   "bytes": 4344,
-   "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/StarterPlayer/StarterPlayerScripts/Plates.luau",
-   "instancePath": "game.StarterPlayer.StarterPlayerScripts.Plates",
-   "runContext": null,
-   "sha256": "c115cd8fcb2cc16458dee9bcb6c7365113b61c14c0970dceda111b67cc828436"
-  },
-  {
-   "bytes": 15251,
-   "class": "LocalScript",
-   "disabled": false,
-   "draftDiffers": "false",
-   "file": "src/StarterPlayer/StarterPlayerScripts/RifleClient.client.luau",
-   "instancePath": "game.StarterPlayer.StarterPlayerScripts.RifleClient",
-   "runContext": "Legacy",
-   "sha256": "cd6186593bd9b1eacd81a6b9b2c19c5ca628980e5a824b8da8b8044e23a902fc"
-  },
-  {
-   "bytes": 6354,
-   "class": "ModuleScript",
-   "disabled": null,
-   "draftDiffers": "false",
-   "file": "src/StarterPlayer/StarterPlayerScripts/Sfx.luau",
-   "instancePath": "game.StarterPlayer.StarterPlayerScripts.Sfx",
-   "runContext": null,
-   "sha256": "433380b74ffc45eb203082f60cc2afda74093869ce285525409095d3baf8ce5d"
+   "bytes": 105,
+   "sha256": "eb661d2a31ce66e324b1c12aa292b4c3c80bd7c93d901bd05f1c455625b17b3b"
   }
- ],
- "universeId": 10792953636,
- "unsavedStudioChanges": true
+ ]
 }
