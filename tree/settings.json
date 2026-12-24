@@ -1,0 +1,19 @@
+{
+ "Players": {
+  "RespawnTime": 5
+ },
+ "StarterPlayer": {
+  "CharacterWalkSpeed": 16,
+  "CharacterUseJumpPower": false,
+  "CameraMode": "Classic"
+ },
+ "Workspace": {
+  "Gravity": 196.1999969482422,
+  "AuthorityMode": "Server",
+  "StreamingEnabled": true
+ },
+ "CollisionGroups": [
+  "Soldier and Fallen do not collide",
+  "Fallen and Fallen do not collide"
+ ]
+}

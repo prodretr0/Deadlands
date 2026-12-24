@@ -1,0 +1,1361 @@
+{
+ "children": [
+  {
+   "name": "Humanoid",
+   "children": [
+    {
+     "name": "Animator",
+     "class": "Animator"
+    }
+   ],
+   "class": "Humanoid",
+   "WalkSpeed": 10,
+   "HipHeight": 2.7
+  },
+  {
+   "Material": "SmoothPlastic",
+   "name": "RightLowerArm",
+   "CanCollide": false,
+   "Color": "#eab892",
+   "class": "Part",
+   "CFrame": [
+    0.74,
+    2.892,
+    0
+   ],
+   "Size": [
+    0.377,
+    1.295,
+    0.404
+   ]
+  },
+  {
+   "CFrame": [
+    -0.74,
+    4.122,
+    0
+   ],
+   "Material": "SmoothPlastic",
+   "name": "LeftUpperArm",
+   "CanCollide": false,
+   "Color": "#eab892",
+   "class": "Part",
+   "children": [
+    {
+     "Part1": "LeftLowerArm",
+     "name": "LeftLowerArm",
+     "Part0": "LeftUpperArm",
+     "class": "Motor6D",
+     "C1": [
+      0,
+      0.631,
+      0
+     ],
+     "C0": [
+      0,
+      -0.598,
+      0
+     ]
+    }
+   ],
+   "Size": [
+    0.377,
+    1.164,
+    0.404
+   ]
+  },
+  {
+   "Material": "SmoothPlastic",
+   "name": "LeftPupil",
+   "CanCollide": false,
+   "Color": "#000000",
+   "class": "Part",
+   "CFrame": [
+    -0.142,
+    5.339,
+    -0.318,
+    0,
+    0,
+    -1,
+    -1,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "Size": [
+    0.038,
+    0.057,
+    0.045
+   ]
+  },
+  {
+   "CFrame": [
+    0,
+    4.832,
+    0
+   ],
+   "Material": "SmoothPlastic",
+   "name": "Neck",
+   "CanCollide": false,
+   "Color": "#eab892",
+   "class": "Part",
+   "children": [
+    {
+     "Part1": "Head",
+     "name": "Head",
+     "Part0": "Neck",
+     "class": "Motor6D",
+     "C1": [
+      0.331,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+     ],
+     "C0": [
+      0,
+      0.129,
+      0,
+      0,
+      0,
+      -1,
+      -1,
+      0,
+      0,
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "Size": [
+    0.425,
+    0.255,
+    0.393
+   ]
+  },
+  {
+   "CFrame": [
+    0,
+    5.103,
+    -0.324,
+    0,
+    0,
+    -1,
+    -1,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "Material": "SmoothPlastic",
+   "name": "Mouth",
+   "CanCollide": false,
+   "Color": "#000000",
+   "class": "Part",
+   "children": [
+    {
+     "Part1": "Head",
+     "name": "Mouth \ud83e\udc6a Head",
+     "Part0": "Mouth",
+     "class": "Weld",
+     "C0": [
+      -0.189,
+      0.324,
+      0
+     ]
+    }
+   ],
+   "Size": [
+    0.019,
+    0.057,
+    0.072
+   ]
+  },
+  {
+   "CFrame": [
+    0,
+    3.966,
+    0
+   ],
+   "Material": "SmoothPlastic",
+   "name": "UpperTorso",
+   "CanCollide": false,
+   "Color": "#eab892",
+   "class": "UnionOperation",
+   "children": [
+    {
+     "Part1": "Neck",
+     "name": "Neck",
+     "Part0": "UpperTorso",
+     "class": "Motor6D",
+     "C1": [
+      0,
+      -0.16,
+      0
+     ],
+     "C0": [
+      0,
+      0.706,
+      0
+     ]
+    },
+    {
+     "Part1": "RightUpperArm",
+     "name": "RightUpperArm",
+     "Part0": "UpperTorso",
+     "class": "Motor6D",
+     "C1": [
+      -0.18,
+      0.32,
+      0
+     ],
+     "C0": [
+      0.56,
+      0.476,
+      0
+     ]
+    },
+    {
+     "Part1": "LeftUpperArm",
+     "name": "LeftUpperArm",
+     "Part0": "UpperTorso",
+     "class": "Motor6D",
+     "C1": [
+      0.18,
+      0.32,
+      0
+     ],
+     "C0": [
+      -0.56,
+      0.476,
+      0
+     ]
+    }
+   ],
+   "Size": [
+    1.103,
+    1.477,
+    0.772
+   ]
+  },
+  {
+   "CFrame": [
+    0,
+    2.962,
+    0
+   ],
+   "Material": "SmoothPlastic",
+   "name": "LowerTorso",
+   "CanCollide": false,
+   "Color": "#eab892",
+   "class": "Part",
+   "children": [
+    {
+     "Part1": "RightUpperLeg",
+     "name": "RightUpperLeg",
+     "Part0": "LowerTorso",
+     "class": "Motor6D",
+     "C1": [
+      0,
+      0.6,
+      0
+     ],
+     "C0": [
+      0.304,
+      -0.263,
+      0
+     ]
+    },
+    {
+     "Part1": "LeftUpperLeg",
+     "name": "LeftUpperLeg",
+     "Part0": "LowerTorso",
+     "class": "Motor6D",
+     "C1": [
+      0,
+      0.6,
+      0
+     ],
+     "C0": [
+      -0.304,
+      -0.263,
+      0
+     ]
+    },
+    {
+     "Part1": "UpperTorso",
+     "name": "UpperTorso",
+     "Part0": "LowerTorso",
+     "class": "Motor6D",
+     "C1": [
+      0,
+      -0.74,
+      0
+     ],
+     "C0": [
+      0,
+      0.264,
+      0
+     ]
+    },
+    {
+     "Part1": "RightUpperLegJoint",
+     "name": "LowerTorso \ud83e\udc6a RightUpperLegJoint",
+     "Part0": "LowerTorso",
+     "class": "Weld",
+     "C0": [
+      0.304,
+      -0.264,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "Part1": "LeftUpperLegJoint",
+     "name": "LowerTorso \ud83e\udc6a LeftUpperLegJoint",
+     "Part0": "LowerTorso",
+     "class": "Weld",
+     "C0": [
+      -0.304,
+      -0.264,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "Size": [
+    1.072,
+    0.53,
+    0.592
+   ]
+  },
+  {
+   "Material": "SmoothPlastic",
+   "name": "LeftLowerArm",
+   "CanCollide": false,
+   "Color": "#eab892",
+   "class": "Part",
+   "CFrame": [
+    -0.74,
+    2.892,
+    0
+   ],
+   "Size": [
+    0.377,
+    1.295,
+    0.404
+   ]
+  },
+  {
+   "Material": "SmoothPlastic",
+   "name": "RightEyelid",
+   "CanCollide": false,
+   "Color": "#eab892",
+   "class": "Part",
+   "CFrame": [
+    0.143,
+    5.47,
+    -0.323,
+    0,
+    0,
+    -1,
+    -1,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "Size": [
+    0.122,
+    0.057,
+    0.211
+   ]
+  },
+  {
+   "Material": "SmoothPlastic",
+   "name": "LeftBrow",
+   "CanCollide": false,
+   "Color": "#111111",
+   "class": "Part",
+   "CFrame": [
+    -0.142,
+    5.46,
+    -0.325,
+    0,
+    0,
+    -1,
+    -1,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "Size": [
+    0.038,
+    0.057,
+    0.194
+   ]
+  },
+  {
+   "Material": "SmoothPlastic",
+   "name": "RightPupil",
+   "CanCollide": false,
+   "Color": "#000000",
+   "class": "Part",
+   "CFrame": [
+    0.143,
+    5.339,
+    -0.318,
+    0,
+    0,
+    -1,
+    -1,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "Size": [
+    0.038,
+    0.057,
+    0.045
+   ]
+  },
+  {
+   "CFrame": [
+    0.304,
+    2.1,
+    0
+   ],
+   "Material": "SmoothPlastic",
+   "name": "RightUpperLeg",
+   "CanCollide": false,
+   "Color": "#eab892",
+   "class": "Part",
+   "children": [
+    {
+     "Part1": "RightLowerLeg",
+     "name": "RightLowerLeg",
+     "Part0": "RightUpperLeg",
+     "class": "Motor6D",
+     "C1": [
+      0,
+      0.62,
+      0
+     ],
+     "C0": [
+      0,
+      -0.576,
+      0
+     ]
+    },
+    {
+     "Part1": "RightLowerLegJoint",
+     "name": "RightUpperLeg \ud83e\udc6a RightLowerLegJoint",
+     "Part0": "RightUpperLeg",
+     "class": "Weld",
+     "C0": [
+      0,
+      -0.598,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "Size": [
+    0.465,
+    1.196,
+    0.501
+   ]
+  },
+  {
+   "CFrame": [
+    -0.304,
+    2.1,
+    0
+   ],
+   "Material": "SmoothPlastic",
+   "name": "LeftUpperLeg",
+   "CanCollide": false,
+   "Color": "#eab892",
+   "class": "Part",
+   "children": [
+    {
+     "Part1": "LeftLowerLeg",
+     "name": "LeftLowerLeg",
+     "Part0": "LeftUpperLeg",
+     "class": "Motor6D",
+     "C1": [
+      0,
+      0.6,
+      0
+     ],
+     "C0": [
+      0,
+      -0.596,
+      0
+     ]
+    },
+    {
+     "Part1": "LeftLowerLegJoint",
+     "name": "LeftUpperLeg \ud83e\udc6a LeftLowerLegJoint",
+     "Part0": "LeftUpperLeg",
+     "class": "Weld",
+     "C0": [
+      0,
+      -0.598,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "Size": [
+    0.465,
+    1.196,
+    0.501
+   ]
+  },
+  {
+   "CFrame": [
+    0.304,
+    0.904,
+    0
+   ],
+   "Material": "SmoothPlastic",
+   "name": "RightLowerLeg",
+   "CanCollide": false,
+   "Color": "#eab892",
+   "class": "Part",
+   "children": [
+    {
+     "Part1": "RightFoot",
+     "name": "RightFoot",
+     "Part0": "RightLowerLeg",
+     "class": "Motor6D",
+     "C1": [
+      0,
+      0.14,
+      0.18
+     ],
+     "C0": [
+      0,
+      -0.604,
+      0.019
+     ]
+    },
+    {
+     "Part1": "RightFootJoint",
+     "name": "RightLowerLeg \ud83e\udc6a RightFootJoint",
+     "Part0": "RightLowerLeg",
+     "class": "Weld",
+     "C0": [
+      0,
+      -0.598,
+      -0.001,
+      -1,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "Size": [
+    0.419,
+    1.196,
+    0.447
+   ]
+  },
+  {
+   "CFrame": [
+    -0.304,
+    0.904,
+    0
+   ],
+   "Material": "SmoothPlastic",
+   "name": "LeftLowerLeg",
+   "CanCollide": false,
+   "Color": "#eab892",
+   "class": "Part",
+   "children": [
+    {
+     "Part1": "LeftFoot",
+     "name": "LeftFoot",
+     "Part0": "LeftLowerLeg",
+     "class": "Motor6D",
+     "C1": [
+      0,
+      0.12,
+      0.18
+     ],
+     "C0": [
+      0,
+      -0.624,
+      0.019
+     ]
+    },
+    {
+     "Part1": "LeftFootJoint",
+     "name": "LeftLowerLeg \ud83e\udc6a LeftFootJoint",
+     "Part0": "LeftLowerLeg",
+     "class": "Weld",
+     "C0": [
+      0,
+      -0.598,
+      -0.001,
+      -1,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "Size": [
+    0.419,
+    1.196,
+    0.447
+   ]
+  },
+  {
+   "Material": "SmoothPlastic",
+   "name": "LeftFoot",
+   "CanCollide": false,
+   "Color": "#eab892",
+   "class": "Part",
+   "CFrame": [
+    -0.304,
+    0.159,
+    -0.161
+   ],
+   "Size": [
+    0.419,
+    0.292,
+    0.769
+   ]
+  },
+  {
+   "Material": "SmoothPlastic",
+   "name": "RightFoot",
+   "CanCollide": false,
+   "Color": "#eab892",
+   "class": "Part",
+   "CFrame": [
+    0.304,
+    0.159,
+    -0.161
+   ],
+   "Size": [
+    0.419,
+    0.292,
+    0.769
+   ]
+  },
+  {
+   "Material": "SmoothPlastic",
+   "name": "Ears",
+   "CanCollide": false,
+   "Color": "#eab892",
+   "class": "UnionOperation",
+   "CFrame": [
+    -0.001,
+    5.289,
+    0.151,
+    0,
+    0,
+    -1,
+    -1,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "Size": [
+    0.181,
+    0.099,
+    0.797
+   ]
+  },
+  {
+   "CFrame": [
+    0.74,
+    4.122,
+    0
+   ],
+   "Material": "SmoothPlastic",
+   "name": "RightUpperArm",
+   "CanCollide": false,
+   "Color": "#eab892",
+   "class": "Part",
+   "children": [
+    {
+     "Part1": "RightLowerArm",
+     "name": "RightLowerArm",
+     "Part0": "RightUpperArm",
+     "class": "Motor6D",
+     "C1": [
+      0,
+      0.64,
+      0
+     ],
+     "C0": [
+      0,
+      -0.59,
+      0
+     ]
+    }
+   ],
+   "Size": [
+    0.377,
+    1.164,
+    0.404
+   ]
+  },
+  {
+   "CFrame": [
+    0,
+    3.71,
+    0
+   ],
+   "Transparency": 1,
+   "name": "HumanoidRootPart",
+   "CanCollide": false,
+   "Material": "SmoothPlastic",
+   "class": "Part",
+   "children": [
+    {
+     "Part1": "LowerTorso",
+     "name": "LowerTorso",
+     "Part0": "HumanoidRootPart",
+     "class": "Motor6D",
+     "C0": [
+      0,
+      -0.748,
+      0
+     ]
+    },
+    {
+     "name": "RootAttachment",
+     "class": "Attachment"
+    }
+   ],
+   "Size": [
+    1.14,
+    2.024,
+    0.793
+   ]
+  },
+  {
+   "CFrame": [
+    -0.304,
+    1.502,
+    0,
+    -1,
+    0,
+    0,
+    0,
+    -1,
+    0,
+    0,
+    0,
+    1
+   ],
+   "Material": "SmoothPlastic",
+   "name": "LeftLowerLegJoint",
+   "CanCollide": false,
+   "Color": "#eab892",
+   "class": "Part",
+   "Shape": "Cylinder",
+   "Size": [
+    0.419,
+    0.571,
+    0.447
+   ]
+  },
+  {
+   "CFrame": [
+    -0.304,
+    2.698,
+    0,
+    -1,
+    0,
+    0,
+    0,
+    -1,
+    0,
+    0,
+    0,
+    1
+   ],
+   "Material": "SmoothPlastic",
+   "name": "LeftUpperLegJoint",
+   "CanCollide": false,
+   "Color": "#eab892",
+   "class": "Part",
+   "Shape": "Cylinder",
+   "Size": [
+    0.465,
+    0.837,
+    0.501
+   ]
+  },
+  {
+   "CFrame": [
+    -0.304,
+    0.305,
+    -0.001,
+    -1,
+    0,
+    0,
+    0,
+    -1,
+    0,
+    0,
+    0,
+    1
+   ],
+   "Material": "SmoothPlastic",
+   "name": "LeftFootJoint",
+   "CanCollide": false,
+   "Color": "#eab892",
+   "class": "Part",
+   "Shape": "Cylinder",
+   "Size": [
+    0.419,
+    0.614,
+    0.448
+   ]
+  },
+  {
+   "CFrame": [
+    0.304,
+    0.305,
+    -0.001,
+    -1,
+    0,
+    0,
+    0,
+    -1,
+    0,
+    0,
+    0,
+    1
+   ],
+   "Material": "SmoothPlastic",
+   "name": "RightFootJoint",
+   "CanCollide": false,
+   "Color": "#eab892",
+   "class": "Part",
+   "Shape": "Cylinder",
+   "Size": [
+    0.419,
+    0.614,
+    0.448
+   ]
+  },
+  {
+   "CFrame": [
+    0.304,
+    2.698,
+    0,
+    -1,
+    0,
+    0,
+    0,
+    -1,
+    0,
+    0,
+    0,
+    1
+   ],
+   "Material": "SmoothPlastic",
+   "name": "RightUpperLegJoint",
+   "CanCollide": false,
+   "Color": "#eab892",
+   "class": "Part",
+   "Shape": "Cylinder",
+   "Size": [
+    0.465,
+    0.837,
+    0.501
+   ]
+  },
+  {
+   "CFrame": [
+    0.304,
+    1.502,
+    0,
+    -1,
+    0,
+    0,
+    0,
+    -1,
+    0,
+    0,
+    0,
+    1
+   ],
+   "Material": "SmoothPlastic",
+   "name": "RightLowerLegJoint",
+   "CanCollide": false,
+   "Color": "#eab892",
+   "class": "Part",
+   "Shape": "Cylinder",
+   "Size": [
+    0.419,
+    0.571,
+    0.447
+   ]
+  },
+  {
+   "Material": "SmoothPlastic",
+   "name": "RightSclera",
+   "CanCollide": false,
+   "Color": "#dfdfde",
+   "class": "Part",
+   "CFrame": [
+    0.143,
+    5.339,
+    -0.293,
+    0,
+    0,
+    -1,
+    -1,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "Size": [
+    0.112,
+    0.104,
+    0.194
+   ]
+  },
+  {
+   "Material": "SmoothPlastic",
+   "name": "RightBrow",
+   "CanCollide": false,
+   "Color": "#111111",
+   "class": "Part",
+   "CFrame": [
+    0.143,
+    5.46,
+    -0.325,
+    0,
+    0,
+    -1,
+    -1,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "Size": [
+    0.038,
+    0.057,
+    0.194
+   ]
+  },
+  {
+   "CFrame": [
+    0,
+    5.292,
+    0,
+    0,
+    0,
+    -1,
+    -1,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "Material": "SmoothPlastic",
+   "name": "Head",
+   "CanCollide": false,
+   "Color": "#eab892",
+   "class": "UnionOperation",
+   "children": [
+    {
+     "Part1": "RightBrow",
+     "name": "RightBrow",
+     "Part0": "Head",
+     "class": "Motor6D",
+     "C0": [
+      -0.167,
+      -0.325,
+      -0.143
+     ]
+    },
+    {
+     "Part1": "LeftBrow",
+     "name": "LeftBrow",
+     "Part0": "Head",
+     "class": "Motor6D",
+     "C0": [
+      -0.167,
+      -0.325,
+      0.142
+     ]
+    },
+    {
+     "Part1": "RightEyelid",
+     "name": "RightEyelid",
+     "Part0": "Head",
+     "class": "Motor6D",
+     "C0": [
+      -0.177,
+      -0.323,
+      -0.143
+     ]
+    },
+    {
+     "Part1": "LeftEyelid",
+     "name": "LeftEyelid",
+     "Part0": "Head",
+     "class": "Motor6D",
+     "C0": [
+      -0.177,
+      -0.323,
+      0.142
+     ]
+    },
+    {
+     "Part1": "LeftPupil",
+     "name": "LeftPupil",
+     "Part0": "Head",
+     "class": "Motor6D",
+     "C0": [
+      -0.047,
+      -0.318,
+      0.142
+     ]
+    },
+    {
+     "Part1": "RightPupil",
+     "name": "RightPupil",
+     "Part0": "Head",
+     "class": "Motor6D",
+     "C0": [
+      -0.047,
+      -0.318,
+      -0.143
+     ]
+    },
+    {
+     "Part1": "Ears",
+     "name": "Ears",
+     "Part0": "Head",
+     "class": "Weld",
+     "C0": [
+      0.003,
+      0.151,
+      0.001
+     ]
+    },
+    {
+     "Part1": "LeftSclera",
+     "name": "LeftSclera",
+     "Part0": "Head",
+     "class": "Weld",
+     "C0": [
+      -0.047,
+      -0.293,
+      0.142
+     ]
+    },
+    {
+     "Part1": "RightSclera",
+     "name": "RightSclera",
+     "Part0": "Head",
+     "class": "Weld",
+     "C0": [
+      -0.047,
+      -0.293,
+      -0.143
+     ]
+    }
+   ],
+   "Size": [
+    0.704,
+    0.704,
+    0.704
+   ]
+  },
+  {
+   "Material": "SmoothPlastic",
+   "name": "LeftSclera",
+   "CanCollide": false,
+   "Color": "#dfdfde",
+   "class": "Part",
+   "CFrame": [
+    -0.142,
+    5.339,
+    -0.293,
+    0,
+    0,
+    -1,
+    -1,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "Size": [
+    0.112,
+    0.104,
+    0.194
+   ]
+  },
+  {
+   "Material": "SmoothPlastic",
+   "name": "LeftEyelid",
+   "CanCollide": false,
+   "Color": "#eab892",
+   "class": "Part",
+   "CFrame": [
+    -0.142,
+    5.47,
+    -0.323,
+    0,
+    0,
+    -1,
+    -1,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "Size": [
+    0.122,
+    0.057,
+    0.211
+   ]
+  },
+  {
+   "class": "Folder",
+   "name": "Collider",
+   "children": [
+    {
+     "CanQuery": false,
+     "class": "Part",
+     "CanTouch": false,
+     "children": [
+      {
+       "Part1": "Stand",
+       "name": "Weld",
+       "Part0": "HumanoidRootPart",
+       "class": "Weld",
+       "C0": [
+        0,
+        -0.31,
+        0,
+        0,
+        -1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     ],
+     "Transparency": 1,
+     "name": "Stand",
+     "Shape": "Cylinder",
+     "Massless": true,
+     "CFrame": [
+      0,
+      3.4,
+      0,
+      0,
+      -1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "CastShadow": false,
+     "Size": [
+      4.2,
+      1.2,
+      1.2
+     ]
+    },
+    {
+     "CanQuery": false,
+     "CanCollide": false,
+     "class": "Part",
+     "CanTouch": false,
+     "children": [
+      {
+       "Part1": "Crouch",
+       "name": "Weld",
+       "Part0": "HumanoidRootPart",
+       "class": "Weld",
+       "C0": [
+        0,
+        -1.01,
+        0,
+        0,
+        -1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     ],
+     "Transparency": 1,
+     "name": "Crouch",
+     "Shape": "Cylinder",
+     "Massless": true,
+     "CFrame": [
+      0,
+      2.7,
+      0,
+      0,
+      -1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "CastShadow": false,
+     "Size": [
+      3,
+      1.2,
+      1.2
+     ]
+    },
+    {
+     "CanQuery": false,
+     "CanCollide": false,
+     "class": "Part",
+     "CanTouch": false,
+     "children": [
+      {
+       "Part1": "Low",
+       "name": "Weld",
+       "Part0": "HumanoidRootPart",
+       "class": "Weld",
+       "C0": [
+        0,
+        0,
+        0,
+        0,
+        -1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     ],
+     "Transparency": 1,
+     "name": "Low",
+     "Shape": "Cylinder",
+     "Massless": true,
+     "CFrame": [
+      0,
+      3.71,
+      0,
+      0,
+      -1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "CastShadow": false,
+     "Size": [
+      0.8,
+      1.2,
+      1.2
+     ]
+    }
+   ]
+  }
+ ],
+ "class": "Model",
+ "name": "StarterCharacter",
+ "PrimaryPart": "HumanoidRootPart"
+}

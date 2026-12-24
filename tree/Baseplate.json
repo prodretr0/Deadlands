@@ -1,0 +1,22 @@
+{
+ "CFrame": [
+  0,
+  -8,
+  0
+ ],
+ "name": "Baseplate",
+ "Anchored": true,
+ "Color": "#5b5b5b",
+ "class": "Part",
+ "children": [
+  {
+   "name": "Texture",
+   "class": "Texture"
+  }
+ ],
+ "Size": [
+  2048,
+  16,
+  2048
+ ]
+}

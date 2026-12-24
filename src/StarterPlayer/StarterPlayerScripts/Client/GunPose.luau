@@ -1,0 +1,118 @@
+--!strict
+-- Your own arms and rifle in first person. They follow the camera exactly, so the sight never lags behind it.
+-- Everyone else's rifle, and yours over the shoulder, is posed in Simulation.Pose.
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local Simulation = ReplicatedStorage:WaitForChild("Simulation")
+local Body = require(Simulation:WaitForChild("Body"))
+local Hold = require(Simulation:WaitForChild("Hold"))
+local Weight = require(script.Parent:WaitForChild("Weight"))
+local CameraController = require(script.Parent:WaitForChild("CameraController"))
+
+local player = Players.LocalPlayer
+local GunPose = {}
+
+type Arm = { upper: BasePart, lower: BasePart, upperC1: CFrame, lowerC1: CFrame, sign: number }
+local view: Model? = nil
+local arms: { Arm } = {}
+local owner: Instance? = nil
+local stride, kick, sway, dip = 0, 0, Vector2.zero, 0
+local lastLook = CFrame.identity
+local magazine: Weld?, magazineHome = nil, CFrame.identity
+local dot: BasePart? = nil
+local wasGrounded, lastY = true, 0
+
+function GunPose.muzzle(): Vector3?
+	if view and view.Parent and view.PrimaryPart then return view.PrimaryPart.CFrame:PointToWorldSpace(Hold.MUZZLE) end
+	return nil
+end
+
+function GunPose.kick() kick = math.min(kick + 1, 1.6) end
+
+local function build(character: Model)
+	if view then view:Destroy() end
+	arms, owner = {}, character
+	local model = ReplicatedStorage:WaitForChild("Models"):WaitForChild("Rifle"):Clone()
+	model.Name = "FirstPerson"
+	model.PrimaryPart.Anchored = true
+	for _, side in { "Left", "Right" } do
+		local made = {}
+		for _, name in { "UpperArm", "LowerArm" } do
+			local source = character:WaitForChild(side .. name) :: BasePart
+			local copy = source:Clone()
+			copy:ClearAllChildren()
+			local mesh = source:FindFirstChildWhichIsA("DataModelMesh")
+			if mesh then mesh:Clone().Parent = copy end
+			copy.Anchored, copy.CanCollide, copy.CanQuery, copy.CanTouch, copy.LocalTransparencyModifier = true, false, false, false, 0
+			copy.Parent = model
+			made[name] = copy
+		end
+		local shoulder = character:WaitForChild("UpperTorso"):WaitForChild(side .. "UpperArm") :: Motor6D
+		local elbow = character:WaitForChild(side .. "UpperArm"):WaitForChild(side .. "LowerArm") :: Motor6D
+		table.insert(arms, { upper = made.UpperArm, lower = made.LowerArm, upperC1 = shoulder.C1, lowerC1 = elbow.C1, sign = if side == "Left" then -1 else 1 })
+	end
+	for _, part in model:GetDescendants() do
+		if part:IsA("BasePart") then part.CastShadow = false end
+	end
+	magazine = model:WaitForChild("Magazine"):FindFirstChildOfClass("Weld")
+	if magazine then magazineHome = magazine.C0 end
+	dot = model:FindFirstChild("Dot") :: BasePart?
+	view = model
+end
+
+local function update(dt: number)
+	local character = player.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
+	local camera = workspace.CurrentCamera
+	if not character or not root or not view or owner ~= character then return end
+	local show = CameraController.isFirstPerson()
+	view.Parent = if show then camera else nil
+	if not show then lastLook = camera.CFrame return end
+
+	-- small movements on top. Aiming calms them, so the sight stays honest.
+	local function number(name: string): number return (root:GetAttribute(name) or 0) :: number end
+	local aim, speed = number("AimBlend"), number("Speed")
+	local calm = 1 - 0.92 * aim
+	stride += speed * dt * 1.45
+	local walk = math.clamp(speed / 17, 0, 1)
+	local bob = Vector3.new(math.sin(stride) * 0.05, -math.abs(math.cos(stride)) * 0.05, 0) * walk * calm
+	local tired = 1 - number("Stamina") / 100
+	local clock = os.clock()
+	local breath = Vector2.new(math.sin(clock * 0.9), math.sin(clock * 1.7)) * (0.004 + 0.01 * tired) * calm
+	local turned = lastLook:ToObjectSpace(camera.CFrame).LookVector
+	lastLook = camera.CFrame
+	sway = sway:Lerp(Vector2.new(math.clamp(turned.X, -0.05, 0.05), math.clamp(turned.Y, -0.05, 0.05)) * -1.4 * calm, 1 - math.exp(-12 * dt))
+	kick *= math.exp(-16 * dt)
+	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	local grounded = humanoid ~= nil and humanoid.FloorMaterial ~= Enum.Material.Air
+	if grounded and not wasGrounded then dip = math.clamp((lastY - root.Position.Y) * 0.6, 0.05, 0.22) end
+	if not wasGrounded or not grounded then lastY = math.max(lastY, root.Position.Y) end
+	if grounded then lastY = root.Position.Y end
+	wasGrounded = grounded
+	dip *= math.exp(-8 * dt)
+
+	local eye = camera.CFrame * CFrame.new(bob - Vector3.new(0, dip * calm, 0) + Weight.push * calm) * CFrame.Angles(breath.Y + sway.Y, breath.X - sway.X, 0)
+	local gun, right, left = Hold.pose(root, eye, eye * CFrame.new(0, -1, 0.9), dt)
+	-- straight back when aiming, so the dot stays in the middle
+	local push = CFrame.new(0, 0, 0.09 * kick) * CFrame.Angles(math.rad(1.6) * kick * (1 - aim), 0, 0)
+	local moved = gun * push
+	view.PrimaryPart.CFrame = moved
+	if magazine then magazine.C0 = CFrame.new(Hold.magazineOffset(root)) * magazineHome end
+	if dot then dot.Transparency = 1 - math.clamp((aim - 0.6) / 0.4, 0, 1) end
+	for _, arm in arms do
+		local hand = moved * gun:PointToObjectSpace(if arm.sign > 0 then right else left)
+		local shoulder = camera.CFrame:PointToWorldSpace(Vector3.new(0.62 * arm.sign, -0.85, 0.25))
+		local upper, lower = Body.arm(shoulder, hand, arm.sign, camera.CFrame:VectorToWorldSpace(Vector3.new(0.6 * arm.sign, -1, 0.1)))
+		arm.upper.CFrame = upper * arm.upperC1:Inverse()
+		arm.lower.CFrame = lower * arm.lowerC1:Inverse()
+	end
+end
+
+function GunPose.Start()
+	player.CharacterAdded:Connect(build)
+	if player.Character then task.spawn(build, player.Character) end
+	RunService:BindToRenderStep("SoldierGun", Enum.RenderPriority.Camera.Value + 2, update)
+end
+
+return GunPose

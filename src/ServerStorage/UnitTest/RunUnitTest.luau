@@ -1,30 +1,41 @@
--- Runs every module in Cases. During a playtest, on the server:
---   require(game.ServerStorage.UnitTest.RunUnitTest)()
-local function show(value) return if type(value) == "string" then `"{value}"` else tostring(value) end
-local function same(a, b)
-	if type(a) ~= "table" or type(b) ~= "table" then return a == b end
-	for key, value in a do if not same(value, b[key]) then return false end end
-	for key in b do if a[key] == nil then return false end end
-	return true
+-- Runs the cases in ServerStorage.UnitTest.Cases. A case module returns function(t), using t.test(name, fn) and t.expect.
+-- Usage: require(ServerStorage.UnitTest.RunUnitTest)(filter), on the server during a playtest.
+local expect = {}
+function expect.equal(actual, expected)
+	if actual ~= expected then error(`expected {expected}, got {actual}`, 2) end
 end
-local expect = {
-	equal = function(a, b) if a ~= b then error(`expected {show(b)}, got {show(a)}`, 2) end end,
-	truthy = function(a) if not a then error(`expected something truthy, got {show(a)}`, 2) end end,
-	falsy = function(a) if a then error(`expected something falsy, got {show(a)}`, 2) end end,
-	near = function(a, b, margin) if math.abs(a - b) > (margin or 1e-4) then error(`expected about {b}, got {a}`, 2) end end,
-	deepEqual = function(a, b) if not same(a, b) then error("tables differ", 2) end end,
-}
+function expect.near(actual, expected, tolerance)
+	if type(actual) ~= "number" or not (math.abs(actual - expected) <= tolerance) then error(`expected {expected} within {tolerance}, got {actual}`, 2) end
+end
+function expect.truthy(value)
+	if not value then error(`expected truthy, got {value}`, 2) end
+end
+function expect.falsy(value)
+	if value then error(`expected falsy, got {value}`, 2) end
+end
 
-return function()
-	local passed, failures = 0, {}
-	for _, case in script.Parent.Cases:GetChildren() do
-		require(case)({
-			expect = expect,
-			test = function(name, run)
-				local ok, problem = xpcall(run, debug.traceback)
-				if ok then passed += 1 else table.insert(failures, `{case.Name} > {name}: {problem}`) end
-			end,
-		})
+return function(filter: string?)
+	local result = { passed = 0, failed = 0, failures = {} }
+	for _, module in script.Parent.Cases:GetChildren() do
+		if filter and not string.find(module.Name, filter, 1, true) then continue end
+		local ok, message = pcall(function()
+			(require(module) :: any)({
+				expect = expect,
+				test = function(name, fn)
+					local passed, why = pcall(fn)
+					if passed then
+						result.passed += 1
+					else
+						result.failed += 1
+						table.insert(result.failures, `{module.Name} > {name}: {why}`)
+					end
+				end,
+			})
+		end)
+		if not ok then
+			result.failed += 1
+			table.insert(result.failures, `{module.Name}: {message}`)
+		end
 	end
-	return { passed = passed, failed = #failures, failures = failures }
+	return result
 end
