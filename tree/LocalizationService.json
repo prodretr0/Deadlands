@@ -1,0 +1,16 @@
+{
+ "class": "LocalizationService",
+ "name": "LocalizationService",
+ "properties": {
+  "Archivable": true,
+  "Capabilities": {
+   "type": "SecurityCapabilities",
+   "value": ""
+  },
+  "RobloxLocaleId": "en-us",
+  "Sandboxed": false,
+  "SystemLocaleId": "en-us",
+  "archivable": true,
+  "className": "LocalizationService"
+ }
+}

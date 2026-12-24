@@ -1,0 +1,20 @@
+{
+ "class": "Players",
+ "name": "Players",
+ "properties": {
+  "Archivable": true,
+  "BubbleChat": false,
+  "Capabilities": {
+   "type": "SecurityCapabilities",
+   "value": ""
+  },
+  "CharacterAutoLoads": false,
+  "ClassicChat": true,
+  "MaxPlayers": 60,
+  "PreferredPlayers": 60,
+  "RespawnTime": 2,
+  "Sandboxed": false,
+  "archivable": true,
+  "className": "Players"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "class": "StarterPack",
+ "name": "StarterPack",
+ "properties": {
+  "Archivable": true,
+  "Capabilities": {
+   "type": "SecurityCapabilities",
+   "value": ""
+  },
+  "Sandboxed": false,
+  "archivable": true,
+  "className": "StarterPack"
+ }
+}

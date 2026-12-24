@@ -1,0 +1,36 @@
+{
+ "children": [
+  {
+   "class": "Script",
+   "name": "MatchService"
+  },
+  {
+   "class": "ModuleScript",
+   "name": "Bots"
+  },
+  {
+   "class": "ModuleScript",
+   "name": "BotSettings"
+  },
+  {
+   "class": "ModuleScript",
+   "name": "AdminConfig"
+  },
+  {
+   "class": "Script",
+   "name": "AdminService"
+  }
+ ],
+ "class": "ServerScriptService",
+ "name": "ServerScriptService",
+ "properties": {
+  "Archivable": true,
+  "Capabilities": {
+   "type": "SecurityCapabilities",
+   "value": ""
+  },
+  "Sandboxed": false,
+  "archivable": true,
+  "className": "ServerScriptService"
+ }
+}
