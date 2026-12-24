@@ -8,6 +8,7 @@ local ContentProvider = game:GetService("ContentProvider")
 local Keep = require(game:GetService("ReplicatedStorage"):WaitForChild("Rules"):WaitForChild("Keep"))
 local Config = require(ReplicatedStorage:WaitForChild("Config"):WaitForChild("Sounds")) :: { [string]: { { number } } }
 local Rifle = require(ReplicatedStorage.Config:WaitForChild("Rifle"))
+local State = require(ReplicatedStorage:WaitForChild("Simulation"):WaitForChild("State"))
 local ShotEffects = require(script.Parent:WaitForChild("ShotEffects"))
 local Ragdoll = require(script.Parent:WaitForChild("Ragdoll"))
 
@@ -84,7 +85,7 @@ local function follow(other: Player, dt: number)
 	params.FilterDescendantsInstances = { character }
 	params.CollisionGroup = "Soldier"
 	local floor = workspace:Raycast(root.Position, Vector3.new(0, -4.3, 0), params)
-	local speed = (root:GetAttribute("Speed") or 0) :: number
+	local speed = State.speed(root)
 	local function step(loud: number)
 		if not floor then return end
 		Sounds.play(if WOOD[floor.Material] then "StepWood" elseif SOFT[floor.Material] then "StepSoft" else "Step", at, loud)

@@ -2,6 +2,16 @@
 
 Newest first. For the retired arcade game, see [its own changelog](https://github.com/prodretr0/Deadlands/blob/dbcc338/CHANGELOG.md).
 
+## 2026-12-24: loading screen and lighter networking
+
+**Added**
+- A loading screen that fetches every animation before the game shows. It retries clips that fail and lets players in after 12 seconds at most.
+- If two of another player's shots arrive together, both are drawn
+
+**Changed**
+- Stamina, speed and weapon readiness are worked out on each machine instead of sent 60 times a second. A sprinting soldier sends 80 updates a second, down from 333.
+- Soldiers far away or out of view are posed less often on players' machines. The server still poses everyone fully.
+
 ## 2026-12-24: momentum and loose bodies
 
 **Added**

@@ -5,11 +5,13 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Players = game:GetService("Players")
 local PhysicsService = game:GetService("PhysicsService")
+local ContentProvider = game:GetService("ContentProvider")
 local RunService = game:GetService("RunService")
 local Config = require(ReplicatedStorage:WaitForChild("Config"):WaitForChild("Movement"))
 local Body = require(script.Parent:WaitForChild("Body"))
 local Keep = require(ReplicatedStorage:WaitForChild("Rules"):WaitForChild("Keep"))
 local Hold = require(script.Parent:WaitForChild("Hold"))
+local Sync = require(ReplicatedStorage.Rules:WaitForChild("SyncRules"))
 local Footing = require(script.Parent:WaitForChild("Footing"))
 local Clips = ReplicatedStorage:WaitForChild("Animations"):WaitForChild("Movement")
 
@@ -48,7 +50,9 @@ function group.SimulatePlayer(_player: Player, humanoid: Humanoid, root: BasePar
 		wanted, rate = "Walk", speed / WALK_STRIDE
 	end
 	if speed > 0.5 and velocity.Unit:Dot(root.CFrame.LookVector) < -0.3 then rate = -rate end
+	rate = math.round(rate * 20) / 20 -- small changes are not worth sending
 	for name, clip in CLIPS do
+		-- looked up every step: a rollback can replace a track, and Roblox drops the ones that are not playing
 		local track = animator:GetTrackByAnimationId(clip.AnimationId)
 		if name == wanted then
 			if not track then track = animator:LoadAnimation(clip) end
@@ -57,7 +61,7 @@ function group.SimulatePlayer(_player: Player, humanoid: Humanoid, root: BasePar
 					track.Looped = true
 					track:Play(FADE)
 				end
-				track:AdjustSpeed(rate)
+				if track.Speed ~= rate then track:AdjustSpeed(rate) end
 			end
 		elseif track and track.IsPlaying then
 			track:Stop(FADE)
@@ -69,7 +73,7 @@ end
 
 type Rig = {
 	root: BasePart, joints: { [string]: Motor6D }, base: { [Motor6D]: CFrame }, wrote: { [Motor6D]: CFrame },
-	yaw: number, back: number, crawl: number, footing: Footing.State,
+	yaw: number, back: number, crawl: number, footing: Footing.State, pitch: number, skipped: number, waited: number,
 	clip: { [string]: Vector3 }, jump: { [string]: Vector3 },
 }
 local rigs: { [Model]: Rig } = Keep.new()
@@ -98,7 +102,7 @@ local function rigFor(character: Model): Rig?
 		if not joint then return nil end
 		joints[name] = joint
 	end
-	local rig: Rig = { root = character:FindFirstChild("HumanoidRootPart") :: BasePart, joints = joints, base = {}, wrote = {}, yaw = 0, back = 1, crawl = 0, footing = Footing.new(), clip = {}, jump = {} }
+	local rig: Rig = { root = character:FindFirstChild("HumanoidRootPart") :: BasePart, joints = joints, base = {}, wrote = {}, yaw = 0, back = 1, crawl = 0, footing = Footing.new(), clip = {}, jump = {}, pitch = 0, skipped = 99, waited = 0 }
 	rigs[character] = rig
 	return rig
 end
@@ -126,7 +130,8 @@ local function pose(character: Model, dt: number)
 	local function solve(parent: CFrame, name: string, frame: CFrame) T[name] = (parent * joints[name].C0):Inverse() * frame end
 
 	local low, drop, lean, slide = attribute("Low"), attribute("Drop"), attribute("Lean"), attribute("SlideBlend")
-	local pitch = attribute("Pitch")
+	rig.pitch = ease(rig.pitch, attribute("Pitch"), 22, dt) -- it arrives in small jumps
+	local pitch = rig.pitch
 	local velocity = root.CFrame:VectorToObjectSpace((root:GetAttribute("Velocity") or Vector3.zero) :: Vector3)
 
 	-- everything below is relative to HumanoidRootPart
@@ -245,6 +250,36 @@ local function pose(character: Model, dt: number)
 	end
 end
 
+-- How many steps to go between poses of this soldier. The server needs every one, for bullets.
+local function detail(player: Player, character: Model): number
+	if RunService:IsServer() then return 1 end
+	local me = Players.LocalPlayer
+	local test = RunService:IsStudio() and me:GetAttribute("TestDetail")
+	if typeof(test) == "number" then return test end
+	local camera, root = workspace.CurrentCamera, character:FindFirstChild("HumanoidRootPart") :: BasePart?
+	if player == me or not camera or not root then return 1 end
+	local offset = camera.CFrame:PointToObjectSpace(root.Position)
+	local half = math.tan(math.rad(camera.FieldOfView / 2))
+	local wide = half * camera.ViewportSize.X / math.max(camera.ViewportSize.Y, 1)
+	local inView = offset.Z < 0 and math.abs(offset.X) < -offset.Z * wide + 8 and math.abs(offset.Y) < -offset.Z * half + 8
+	return Sync.detail(offset.Magnitude * half / math.tan(math.rad(37.5)), inView) -- zooming in counts as being closer
+end
+
+local function update(player: Player, character: Model, dt: number)
+	local rig = rigs[character]
+	if not rig then pose(character, dt) return end
+	rig.skipped += 1
+	rig.waited += dt
+	if rig.skipped >= detail(player, character) then
+		local waited = rig.waited
+		rig.skipped, rig.waited = 0, 0
+		pose(character, waited)
+	else
+		-- the clips have just moved the joints, so put the last pose back
+		for joint, last in rig.wrote do joint.Transform = last end
+	end
+end
+
 local function dressed(character: Model)
 	-- Roblox adds its own animation script to every body, which would fight this one
 	local function remove(item: Instance)
@@ -277,6 +312,9 @@ end
 
 function group.Start()
 	if RunService:IsServer() then
+		local clips = {}
+		for _, clip in CLIPS do table.insert(clips, clip) end
+		task.spawn(function() ContentProvider:PreloadAsync(clips) end) -- bullets meet the server's pose
 		for _, name in { "Soldier", "Fallen" } do
 			if not PhysicsService:IsCollisionGroupRegistered(name) then PhysicsService:RegisterCollisionGroup(name) end
 		end
@@ -296,7 +334,7 @@ function group.Start()
 		for _, player in Players:GetPlayers() do
 			local character = player.Character
 			local humanoid = character and character:FindFirstChildOfClass("Humanoid")
-			if character and humanoid and humanoid.Health > 0 and character:IsDescendantOf(workspace) then pose(character, dt) end
+			if character and humanoid and humanoid.Health > 0 and character:IsDescendantOf(workspace) then update(player, character, dt) end
 		end
 	end, Enum.StepFrequency.Hz60, 4000)
 end

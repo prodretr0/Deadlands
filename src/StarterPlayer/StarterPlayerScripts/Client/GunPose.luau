@@ -7,6 +7,7 @@ local RunService = game:GetService("RunService")
 local Simulation = ReplicatedStorage:WaitForChild("Simulation")
 local Body = require(Simulation:WaitForChild("Body"))
 local Hold = require(Simulation:WaitForChild("Hold"))
+local State = require(Simulation:WaitForChild("State"))
 local Weight = require(script.Parent:WaitForChild("Weight"))
 local CameraController = require(script.Parent:WaitForChild("CameraController"))
 
@@ -72,12 +73,12 @@ local function update(dt: number)
 
 	-- small movements on top. Aiming calms them, so the sight stays honest.
 	local function number(name: string): number return (root:GetAttribute(name) or 0) :: number end
-	local aim, speed = number("AimBlend"), number("Speed")
+	local aim, speed = number("AimBlend"), State.speed(root)
 	local calm = 1 - 0.92 * aim
 	stride += speed * dt * 1.45
 	local walk = math.clamp(speed / 17, 0, 1)
 	local bob = Vector3.new(math.sin(stride) * 0.05, -math.abs(math.cos(stride)) * 0.05, 0) * walk * calm
-	local tired = 1 - number("Stamina") / 100
+	local tired = 1 - State.stamina(root) / 100
 	local clock = os.clock()
 	local breath = Vector2.new(math.sin(clock * 0.9), math.sin(clock * 1.7)) * (0.004 + 0.01 * tired) * calm
 	local turned = lastLook:ToObjectSpace(camera.CFrame).LookVector

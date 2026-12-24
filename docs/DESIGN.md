@@ -146,6 +146,9 @@ Each step ends with something you can play, and your OK before the next.
 - Hits show red edges and a mark toward the shooter. The edges stay while health is low.
 - The camera moves by drawing frames between steps, on every machine, so strafing is smooth.
 - Roblox's ladder climbing is off, because it grabbed the edge of thin roofs. Real ladders would need our own climbing.
+- A short loading screen fetches every clip under `ReplicatedStorage.Animations` before showing the game, new clips included. A clip that fails is tried three times, and nobody waits longer than 12 seconds.
+- State that follows from a start time is worked out, not sent: stamina is a value and a time (`Simulation.State`), speed comes from velocity, and being busy is a mark instead of a new time every step. Pitch goes out 20 times a second and poses smooth it.
+- Soldiers far away or out of view are posed less often on players' machines. Zooming in counts as being closer. The server always poses everyone fully, because bullets meet that pose.
 - Test results: `docs/TESTING.md`. Two-player test: `ServerScriptService.PairTest`.
 
 ## Yours to decide later
