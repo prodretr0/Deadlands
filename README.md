@@ -1,6 +1,12 @@
 # Deadlands
 
-A fast, third-person arena shooter for Roblox with a neon arcade look. Pick two of 24 guns and a gadget, press DEPLOY, and fight short rounds of Free-For-All or Team Deathmatch. Playing alone? Bots fill the match.
+Deadlands is a fast, third-person arena shooter for Roblox, set in a neon arcade. Pick two of 24 original guns and a gadget, press DEPLOY, and fight short rounds of Free-For-All or Team Deathmatch. Sprint, slide and dash between cover, earn XP and level up. Playing alone? Bots fill the match.
+
+- **24 guns in six categories**, from the quiet Hushpenny pistol to the slow, heavy Coldparish sniper
+- **Five gadgets:** Damage Boost, Grenade, Shield, Light Dash and Cloak
+- **Two modes**, with bots that keep every match full and the teams even
+- **A 3D arcade lobby** where your own avatar holds the gun you picked
+- **Keyboard, touch and gamepad** controls
 
 ![The lobby, with the player's own avatar in a neon arcade](art/game/menu.jpg)
 
@@ -9,7 +15,7 @@ A fast, third-person arena shooter for Roblox with a neon arcade look. Pick two 
 ## How a round plays
 
 1. **Arrive.** A short intro plays, then the lobby opens with your own avatar on the platform. Any key, click or tap skips the intro.
-2. **Set up.** Choose a primary, a secondary and a gadget on the loadout screen.
+2. **Set up.** Open LOADOUT, pick a category, then choose a primary, a secondary and a gadget.
 3. **Deploy.** A short countdown starts when someone is ready. You can also join a round that is already running.
 4. **Fight.** The game picks a mode. First to 25 kills wins Free-For-All, and first team to 40 wins Team Deathmatch. Rounds last up to 4 minutes.
 5. **Results.** See who won, earn XP toward your next level, then return to the menu.
@@ -18,15 +24,17 @@ A fast, third-person arena shooter for Roblox with a neon arcade look. Pick two 
 |---|---|
 | ![The DEADLANDS logo in the intro](art/game/intro-logo.jpg) | ![The avatar with arms out in the arcade hall](art/game/intro-hall.jpg) |
 
-| Loadout | A round |
+| Loadout | Team Deathmatch |
 |---|---|
 | ![The loadout screen showing the Thornvolt rifle](art/game/loadout.jpg) | ![A Team Deathmatch round in the arena](art/game/round.jpg) |
 
-| Phone | Settings |
+| Free-For-All, with a pair of Twin Tokens | Phone |
 |---|---|
-| ![A Team Deathmatch round with touch buttons](art/game/phone.jpg) | ![The settings screen](art/game/settings.jpg) |
+| ![A Free-For-All round, holding a gun in each hand](art/game/match-ffa.jpg) | ![A Free-For-All round with touch buttons](art/game/phone.jpg) |
 
-The phone picture is from before the new guns.
+| Settings |
+|---|
+| ![The settings screen](art/game/settings.jpg) |
 
 ## The guns
 

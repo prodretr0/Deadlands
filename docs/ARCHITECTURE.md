@@ -1,6 +1,6 @@
 # Architecture
 
-A third-person arena shooter with Free-For-All and Team Deathmatch. Bots fill empty places.
+A third-person arena shooter with 24 guns, five gadgets, Free-For-All and Team Deathmatch. Bots fill empty places.
 
 ## Game loop
 

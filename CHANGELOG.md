@@ -29,7 +29,7 @@ Full list with reasons: [fix log](docs/FIX_LOG.md).
 - Bots fill empty places and keep teams even.
 - Weapon models are built on each client.
 - Admins are matched by user ID.
-- New screenshots.
+- New screenshots of the menu, loadout, both modes and the phone layout, and a new game description.
 
 ### Fixed
 - Deaths that were undone, and kills that were lost, when the server froze just as someone died.

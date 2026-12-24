@@ -22,7 +22,7 @@ Everything marked Tested was run in Studio on one PC, with simulated devices.
 | Sliders | Tested | Three of the four changed on the server. Field of view was clicked at its default, so no change could show. |
 | Rounds: start, goal, time limit, results, back to menu | Tested | Both modes, three rounds in a row |
 | Joining, leaving and resetting at bad moments | Tested | Two clients. Also with the server frozen for 2 seconds. |
-| Firing, headshots, reloading, swapping | Tested | Ashwrit and Lastcoin measured, under their old names. Thornvolt was fired by hand. The others share the same code. |
+| Firing, headshots, reloading, swapping | Tested | Ashwrit and Lastcoin measured, under their old names. Thornvolt and the Twin Tokens pair were fired by hand. The others share the same code. |
 | All 24 guns: models, names, stats, choosing them in the menu | Tested | Balance was calculated, not judged by players |
 | Damage Boost | Tested | Used in play |
 | Grenade, Shield, Light Dash, Cloak | Not tested | Maths has unit tests. The gadgets were not used in play. |
@@ -44,6 +44,7 @@ Everything marked Tested was run in Studio on one PC, with simulated devices.
 - **Fixed:** with `StarterCharacterScripts.Health` in its place, all 8 of 8 deaths counted. Healing measured 5.0 health in 6 seconds from half health, the 1 a second it was before.
 - **Unit tests:** 32 passed, 0 failed.
 - **Match tests:** solo 19 of 19, including a new freeze check. Countdown 3 of 3. Pair 15 of 15, twice in a row.
+- **New screenshots:** Free-For-All on desktop and on a simulated iPhone 7. The Twin Tokens pair fired five shots by hand, with no script errors.
 - **Not checked:** a published server.
 
 ### 2026-12-23: 24 guns in six categories (built on place version 26)
@@ -55,7 +56,7 @@ Everything marked Tested was run in Studio on one PC, with simulated devices.
 - **Cause, from numbers added to the test:** the hit landed and health was set to 0. The server then stalled, and 2.4 seconds later the same body had 2.4 health and no death was counted. That matches Roblox's built-in regeneration, which restores 1% a second and does not check whether the fighter is dead. No gun code is involved. Fixed in the entry above.
 - **Loadout screen:** all 24 guns were chosen in turn. The server accepted each one, the avatar held it, four guns were listed each time and no text overflowed. Checked by eye on desktop, iPhone 7 and iPad (9th generation), simulated.
 - **In a round:** Thornvolt was fired from 20 rounds down to 1, and bots used new guns. 55 frames a second over 8 seconds with six fighters, with a worst frame of 40 ms. The PC was busy with other programs.
-- **Not checked:** firing a pair by hand, how the pitched shot sounds sound, balance with real players, and real devices.
+- **Not checked:** how the pitched shot sounds sound, balance with real players, and real devices.
 
 ### 2026-12-23: intro, lobby and the DEADLANDS title (built on place version 26)
 

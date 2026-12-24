@@ -4,7 +4,7 @@ This page describes the game as it is built today, built on place version 26. Nu
 
 ## 1. The game in one paragraph
 
-An arcade-style, third-person arena shooter with a 3D neon arcade lobby and blocky weapons. Players pick two guns and a gadget, press DEPLOY, and fight short rounds of Free-For-All or Team Deathmatch. Bots fill empty places.
+A fast, third-person arena shooter set in a neon arcade. Players pick two of 24 original guns and a gadget in a 3D lobby, press DEPLOY, and fight short rounds of Free-For-All or Team Deathmatch. Bots fill empty places. Kills, assists and finished rounds earn XP toward the next level.
 
 ## 2. A round
 
@@ -20,6 +20,8 @@ An arcade-style, third-person arena shooter with a 3D neon arcade lobby and bloc
 |---|---|---|
 | Free-For-All | None | 25 kills |
 | Team Deathmatch | Red and Blue, no friendly fire | 40 team kills |
+
+Fighters have 100 health and heal 1 a second.
 
 A kill counts for whoever hit the victim last in the past 10 seconds, even if the victim resets or leaves. Helping with 25 damage or more is an assist.
 
