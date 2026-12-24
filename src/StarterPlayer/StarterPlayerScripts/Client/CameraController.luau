@@ -50,7 +50,10 @@ end
 local function send(context: Instance?, name: string, direction: Vector3)
 	local action = context and context:FindFirstChild(name)
 	local binding = action and action:FindFirstChild("Scriptable")
-	if binding then (binding :: any):Fire(direction) end
+	if not binding then return end
+	-- only when it has moved: 0.0002 is 0.1 studs at 500
+	local before = (action :: InputAction):GetState() :: any
+	if typeof(before) ~= "Vector3" or (before - direction).Magnitude > 0.0002 then (binding :: any):Fire(direction) end
 end
 
 local function turn(context: Instance?, dt: number, fov: number)

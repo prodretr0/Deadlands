@@ -7,9 +7,11 @@ local Rules = ReplicatedStorage:WaitForChild("Rules")
 local MagazineRules = require(Rules:WaitForChild("MagazineRules"))
 local MovementRules = require(Rules:WaitForChild("MovementRules"))
 local Body = require(script.Parent:WaitForChild("Body"))
+local State = require(script.Parent:WaitForChild("State"))
 
 local group = {}
 local BOOL = Enum.InputActionType.Bool
+local BUSY = -1 -- in ReadyAt while the hands are busy, instead of a new time every step
 
 group.Actions = {
 	{ Name = "FireAction", Type = BOOL, Keys = { Enum.KeyCode.MouseLeftButton, Enum.KeyCode.ButtonR2 } },
@@ -31,7 +33,7 @@ function group.spread(root: BasePart): number
 	local aim = (root:GetAttribute("AimBlend") or 0) :: number
 	local stance = root:GetAttribute("Stance")
 	local hip = Rifle.HipSpread * (if stance == "Prone" then 0.6 elseif stance == "Crouch" then 0.8 else 1)
-	hip += math.min((root:GetAttribute("Speed") or 0) :: number, 10) * 0.12
+	hip += math.min(State.speed(root), 10) * 0.12
 	return hip + (Rifle.AimSpread - hip) * aim
 end
 
@@ -67,8 +69,10 @@ function group.SimulatePlayer(player: Player, humanoid: Humanoid, root: BasePart
 		or now < ((root:GetAttribute("VaultEndsAt") or -99) :: number)
 		or (drop > 0 and drop < 1)
 	if busy then
-		readyAt = now + Rifle.ReadyTime
+		readyAt = BUSY
 		reloadEndsAt = 0 -- given up. No rounds have moved yet.
+	elseif readyAt == BUSY then
+		readyAt = now - dt + Rifle.ReadyTime -- counted from the last busy step
 	end
 
 	if reloadEndsAt > 0 and now >= reloadEndsAt then
@@ -108,7 +112,6 @@ function group.SimulatePlayer(player: Player, humanoid: Humanoid, root: BasePart
 	root:SetAttribute("ReadyAt", readyAt)
 	root:SetAttribute("NextShotAt", nextShotAt)
 	root:SetAttribute("Auto", auto)
-	root:SetAttribute("WeaponReady", ready)
 end
 
 return group

@@ -10,6 +10,7 @@ local Ballistics = require(ReplicatedStorage:WaitForChild("Rules"):WaitForChild(
 local Simulation = ReplicatedStorage:WaitForChild("Simulation")
 local Weapon = require(Simulation:WaitForChild("Weapon"))
 local Body = require(Simulation:WaitForChild("Body"))
+local State = require(Simulation:WaitForChild("State"))
 local CameraController = require(script.Parent:WaitForChild("CameraController"))
 local GunPose = require(script.Parent:WaitForChild("GunPose"))
 
@@ -39,7 +40,7 @@ local function piece(size: Vector3, color: Color3): Part
 	return part
 end
 
-local function shoot(from: Player, root: BasePart)
+local function shoot(from: Player, root: BasePart, shot: number)
 	local character = root.Parent :: Model
 	local aim = root:GetAttribute("ShotAim") :: Vector3?
 	if not aim then return end
@@ -48,7 +49,7 @@ local function shoot(from: Player, root: BasePart)
 	local rifle = character:FindFirstChild("Rifle") :: Model?
 	local muzzle = (mine and CameraController.isFirstPerson() and GunPose.muzzle())
 		or (rifle and rifle.PrimaryPart and (rifle.PrimaryPart :: any).Muzzle.WorldPosition) or eye
-	local direction = Ballistics.spread(aim.Unit, Weapon.spread(root), (root:GetAttribute("ShotCount") or 1) :: number)
+	local direction = Ballistics.spread(aim.Unit, Weapon.spread(root), shot)
 	local flash = piece(Vector3.new(0.35, 0.35, 0.5), Color3.fromRGB(255, 214, 140))
 	flash.Shape = Enum.PartType.Ball
 	flash.Size = Vector3.one * 0.3
@@ -61,8 +62,8 @@ local function shoot(from: Player, root: BasePart)
 	table.insert(tracers, { pos = eye, vel = direction * Rifle.BulletSpeed, age = 0, part = piece(Vector3.new(0.05, 0.05, 6), Color3.fromRGB(255, 225, 170)), offset = muzzle - eye, ignore = { character }, mine = mine })
 	fired:Fire(from, root, muzzle)
 	if mine then
-		local tired = (root:GetAttribute("Stamina") or 100) :: number
-		CameraController.kick(Ballistics.recoil((root:GetAttribute("ShotIndex") or 1) :: number, (root:GetAttribute("Stance") or "Stand") :: string, root:GetAttribute("Aiming") == true, ((root:GetAttribute("Speed") or 0) :: number) > 1, tired))
+		local tired = State.stamina(root)
+		CameraController.kick(Ballistics.recoil((root:GetAttribute("ShotIndex") or 1) :: number, (root:GetAttribute("Stance") or "Stand") :: string, root:GetAttribute("Aiming") == true, State.speed(root) > 1, tired))
 		GunPose.kick()
 	end
 end
@@ -75,8 +76,9 @@ local function update(dt: number)
 			if seen[root] == nil then seen[root] = count end
 			-- a corrected prediction can count the same shot twice, so only go up
 			if count > seen[root] then
+				-- news of two quick shots can arrive together. Draw both, but not a whole burst after a long gap.
+				for shot = if other == player then count else math.max(seen[root] + 1, count - 2), count do shoot(other, root, shot) end
 				seen[root] = count
-				shoot(other, root)
 			end
 		end
 	end

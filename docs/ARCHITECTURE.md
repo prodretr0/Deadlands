@@ -6,6 +6,7 @@ The game uses Roblox's Server Authority: the same movement and weapon code runs 
 
 | Folder | Job |
 |---|---|
+| `ReplicatedFirst/Loading` | The loading screen. Fetches every clip under `ReplicatedStorage.Animations`. |
 | `ReplicatedStorage/Config` | Every tuning number |
 | `ReplicatedStorage/Rules` | Small, pure functions with unit tests |
 | `ReplicatedStorage/Simulation` | Movement, weapon and poses, run 60 times a second on both sides |
@@ -28,6 +29,16 @@ The game uses Roblox's Server Authority: the same movement and weapon code runs 
 - Use `Rules.Keep` for tables keyed by characters. Weak tables get cleared while the character is still there.
 - Bullets start at the eye. What moves the picture (`Weight`, `Glide`) must never move that point.
 - Anything that looks for ground or walls uses the `Soldier` collision group, so loose bodies do not get in the way.
+
+## What gets sent
+
+Attributes on `HumanoidRootPart` go to every player each time they change, so change them rarely.
+
+- If a value follows from a start time, send the start time. Stamina is `Stamina` plus `StaminaAt`. Read it with `Simulation.State.stamina`, never from the attribute alone.
+- Speed is not sent. `Simulation.State.speed` takes it from `Velocity`.
+- `ReadyAt` is -1 while the hands are busy, and a time once they are free.
+- `Pitch` goes out 20 times a second and `Pose` smooths it.
+- `Rules.SyncRules` holds these rules and how often distant soldiers are posed.
 
 ## Dying
 

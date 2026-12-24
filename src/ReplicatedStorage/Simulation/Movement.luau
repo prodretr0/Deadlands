@@ -6,6 +6,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Config = require(ReplicatedStorage:WaitForChild("Config"):WaitForChild("Movement"))
 local Rules = require(ReplicatedStorage:WaitForChild("Rules"):WaitForChild("MovementRules"))
 local Momentum = require(ReplicatedStorage.Rules:WaitForChild("MomentumRules"))
+local Sync = require(ReplicatedStorage.Rules:WaitForChild("SyncRules"))
+local State = require(script.Parent:WaitForChild("State"))
 local GROUP = "Soldier" -- queries hit what a soldier would, so nobody trips over the fallen
 
 local group = {}
@@ -124,8 +126,9 @@ function group.SimulatePlayer(player: Player, humanoid: Humanoid, root: BasePart
 	-- 2. what was going on
 	local stance = (root:GetAttribute("Stance") or "Stand") :: string
 	local velocity = (root:GetAttribute("Velocity") or Vector3.zero) :: Vector3
-	local stamina = (root:GetAttribute("Stamina") or Config.StaminaMax) :: number
+	local stamina = State.stamina(root)
 	local sprinting = root:GetAttribute("Sprinting") == true
+	local sprintedBefore, staminaBefore = sprinting, stamina
 	local drop = (root:GetAttribute("Drop") or 0) :: number -- 0 upright, 1 lying down
 	local slideEndsAt = (root:GetAttribute("SlideEndsAt") or -99) :: number
 	local vaultEndsAt = (root:GetAttribute("VaultEndsAt") or -99) :: number
@@ -236,10 +239,11 @@ function group.SimulatePlayer(player: Player, humanoid: Humanoid, root: BasePart
 			velocity = Momentum.air(velocity, wish, dt)
 		end
 	end
-	humanoid.WalkSpeed = velocity.Magnitude
+	humanoid.WalkSpeed = math.round(velocity.Magnitude * 100) / 100 -- tiny rounding noise would be sent every step
 	humanoid:Move(if velocity.Magnitude > 0.05 then velocity.Unit else Vector3.zero)
 
 	-- 7. jump or vault
+	local staminaFrom = now
 	if jump and grounded and stance == "Stand" and drop == 0 and low == 0 then
 		local to, peak = findVault(root, feet, flat)
 		if to and peak then
@@ -252,6 +256,7 @@ function group.SimulatePlayer(player: Player, humanoid: Humanoid, root: BasePart
 			root:SetAttribute("VaultSpan", span)
 			root:SetAttribute("VaultSpeed", out)
 			vaultEndsAt = now + span
+			staminaFrom = vaultEndsAt -- no change until the climb is over
 		elseif now >= jumpReadyAt and stamina >= Config.JumpCost then
 			-- Humanoid jumps went almost twice as high as asked with this body, so set the speed ourselves
 			tookOffAt = now
@@ -270,9 +275,12 @@ function group.SimulatePlayer(player: Player, humanoid: Humanoid, root: BasePart
 	end
 	root:SetAttribute("TookOffAt", tookOffAt)
 
-	-- 8. stamina
-	if sprinting then tiredAt = now end
-	stamina = Rules.stamina(stamina, sprinting, now - tiredAt, dt)
+	-- 8. stamina: only written when what it does changes, and worked out from then on
+	if sprintedBefore and not sprinting then tiredAt = now end
+	if sprinting ~= sprintedBefore or stamina ~= staminaBefore or staminaFrom ~= now then
+		root:SetAttribute("Stamina", stamina)
+		root:SetAttribute("StaminaAt", staminaFrom)
+	end
 
 	-- 9. how high the body rides, the solid cylinder, and which way it faces
 	local solid = if drop > 0 then Config.SolidProne elseif stance == "Stand" then Config.SolidStand else Config.SolidCrouch
@@ -292,8 +300,6 @@ function group.SimulatePlayer(player: Player, humanoid: Humanoid, root: BasePart
 	root:SetAttribute("Heavy", heavy)
 	root:SetAttribute("Stance", stance)
 	root:SetAttribute("Velocity", velocity)
-	root:SetAttribute("Speed", velocity.Magnitude)
-	root:SetAttribute("Stamina", stamina)
 	root:SetAttribute("Sprinting", sprinting)
 	root:SetAttribute("Drop", drop)
 	root:SetAttribute("Low", low)
@@ -305,7 +311,7 @@ function group.SimulatePlayer(player: Player, humanoid: Humanoid, root: BasePart
 	root:SetAttribute("Lean", leaned)
 	root:SetAttribute("Aiming", aiming)
 	root:SetAttribute("AimBlend", toward((root:GetAttribute("AimBlend") or 0) :: number, if aiming then 1 else 0, dt / Config.AimTime))
-	root:SetAttribute("Pitch", math.asin(math.clamp(look.Y, -1, 1)))
+	if Sync.due(now, dt, Sync.PITCH_RATE) then root:SetAttribute("Pitch", math.round(math.asin(math.clamp(look.Y, -1, 1)) * 500) / 500) end
 end
 
 -- Roblox takes the edge of any thin roof for a ladder rung and climbs it. We have our own climbing, so that goes.

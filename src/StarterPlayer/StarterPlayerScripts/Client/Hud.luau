@@ -4,6 +4,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local Rifle = require(ReplicatedStorage:WaitForChild("Config"):WaitForChild("Rifle"))
+local State = require(ReplicatedStorage:WaitForChild("Simulation"):WaitForChild("State"))
 local Weapon = require(ReplicatedStorage:WaitForChild("Simulation"):WaitForChild("Weapon"))
 
 local player = Players.LocalPlayer
@@ -104,7 +105,7 @@ function Hud.Start()
 		local function number(name: string): number return (root:GetAttribute(name) or 0) :: number end
 		local now = os.clock()
 		local pose = (root:GetAttribute("Stance") or "Stand") :: string
-		local stamina, ammo, reloading = number("Stamina"), number("Ammo"), number("ReloadEndsAt") > 0
+		local stamina, ammo, reloading = State.stamina(root), number("Ammo"), number("ReloadEndsAt") > 0
 		local bag = (root:GetAttribute("Pouch") or "") :: string
 		local auto = root:GetAttribute("Auto") ~= false
 

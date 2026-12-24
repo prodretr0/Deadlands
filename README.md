@@ -15,6 +15,7 @@ A boots-on-the-ground squad shooter for Roblox that mixes first and third person
 - **Feet that meet the ground:** legs adjust to stairs and slopes, stay planted while turning, and give on landing
 - **One rifle:** bullets take time to travel, drop, and pass through thin wood and metal. Reloads track each magazine.
 - **Loose bodies:** a soldier who dies falls the way they were moving, pushed by the shot, and drops the rifle
+- **Quick to join:** a short loading screen gets every animation ready first
 - **Server-run:** the server decides movement, shots and damage, and each player's machine predicts them so controls feel instant
 
 | First person | After a fall on the stairs |
