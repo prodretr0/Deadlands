@@ -67,11 +67,16 @@ function group.SimulatePlayer(player: Player, humanoid: Humanoid, root: BasePart
 	local now = time()
 	local primary = (player:GetAttribute("Primary") or 1) :: number
 	local secondary = (player:GetAttribute("Secondary") or 2) :: number
+	local only = player:GetAttribute("OnlyGun") :: number? -- Gun Game hands out the gun; the loadout stays as it was
+	if only then primary, secondary = only, only end
 	local index = (root:GetAttribute("Weapon") or primary) :: number
-	-- only the two chosen guns can ever be held
-	if index ~= primary and index ~= secondary then index = primary end
 	local swapReadyAt = (root:GetAttribute("SwapReadyAt") or 0) :: number
 	local reloadEndsAt = (root:GetAttribute("ReloadEndsAt") or 0) :: number
+	-- only the two chosen guns can ever be held
+	if index ~= primary and index ~= secondary then
+		index, reloadEndsAt, swapReadyAt = primary, 0, now + Rules.SWAP_DELAY
+		root:SetAttribute("Holstered", false)
+	end
 
 	-- switching weapons cancels a reload
 	local wanted = index

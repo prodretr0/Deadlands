@@ -45,20 +45,46 @@ function Rules.team(red: number, blue: number): string
 	return if red <= blue then "Red" else "Blue"
 end
 
--- Prefers spawns far from enemies, with a little variety so they cannot be camped.
-function Rules.spawn(points: { Vector3 }, enemies: { Vector3 }, random: Random): number?
-	if #points == 0 then return nil end
-	local ranked = {}
-	for i, point in points do
-		local nearest = math.huge
-		for _, enemy in enemies do nearest = math.min(nearest, (enemy - point).Magnitude) end
-		table.insert(ranked, { index = i, distance = nearest, tie = random:NextNumber() })
+-- One place to spawn, from the point of view of whoever is about to use it.
+-- theirs: it belongs to the other team. seen: an enemy can see it. used: someone spawned there a moment ago.
+export type Spot = { position: Vector3, home: boolean?, theirs: boolean?, seen: boolean?, used: boolean? }
+
+local function nearest(from: Vector3, others: { Vector3 }): number
+	local best = math.huge
+	for _, other in others do best = math.min(best, (other - from).Magnitude) end
+	return best
+end
+
+-- Picks where to spawn. A team starts the round lined up at its own base (opening). After that people come back
+-- behind their living teammates, far from enemies and out of their sight, and on the other team's side only when
+-- their own is overrun. Without teams, friends is empty and only the enemies matter.
+function Rules.spawn(spots: { Spot }, enemies: { Vector3 }, friends: { Vector3 }, opening: boolean, random: Random): number?
+	local choice, best = nil :: number?, -math.huge
+	for i, spot in spots do
+		local enemy, friend = nearest(spot.position, enemies), nearest(spot.position, friends)
+		local score = random:NextNumber(0, 25) + math.min(enemy, 120)
+		if enemy < 35 then score -= (35 - enemy) * 6 end
+		if math.min(enemy, friend) < 5 then score -= 500 end -- someone is standing there
+		if spot.used then score -= 150 end
+		if spot.seen then score -= 90 end
+		if spot.theirs then score -= 300 end
+		if opening then
+			if spot.home then score += 400 end
+		else
+			score += math.max(60 - math.max(friend - 25, 0), 0)
+			if spot.home then score += 15 end
+		end
+		if score > best then choice, best = i, score end
 	end
-	table.sort(ranked, function(a, b)
-		if a.distance == b.distance then return a.tie < b.tie end
-		return a.distance > b.distance
-	end)
-	return ranked[random:NextInteger(1, math.min(3, #ranked))].index
+	return choice
+end
+
+-- Gun Game: which rung a fighter is on after a kill, and whether that kill won the round.
+-- Only kills with the gun they are holding count, so one lucky blast cannot skip a gun.
+function Rules.climb(rung: number, goal: number, withOwnGun: boolean): (number, boolean)
+	if not withOwnGun then return rung, false end
+	if rung >= goal then return rung, true end
+	return rung + 1, false
 end
 
 -- The winning team or fighter when time runs out, or nil for a draw.

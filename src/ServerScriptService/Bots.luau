@@ -19,7 +19,7 @@ local function setting(name)
 end
 local WALK, SPRINT = 17, 24
 local FLAT = Vector3.new(1, 0, 1)
-local NAMES = { "Pixel", "Turbo", "Glitch", "Nova", "Zigzag", "Cobalt", "Mango", "Static", "Rocket", "Bingo", "Quartz", "Fizz" }
+local NAMES = { "Pixel", "Turbo", "Glitch", "Nova", "Zigzag", "Cobalt", "Mango", "Static", "Rocket", "Bingo", "Quartz", "Fizz", "Comet", "Jinx", "Rivet", "Echo" }
 
 local Bots = {}
 local folder = Instance.new("Folder")
@@ -30,6 +30,12 @@ local brains = {} -- [model] = brain
 local byId = {}
 local noises = {} -- [model] = { count, at }
 local template, preparing
+local area = { x = 70, z = 70, hunt = 0 } -- where bots wander on the current map
+
+-- hunt is how often a bot with nothing to do walks toward an enemy instead of somewhere random
+function Bots.setArea(sizeX, sizeZ, hunt)
+	area = { x = sizeX / 2 - 10, z = sizeZ / 2 - 10, hunt = hunt }
+end
 
 -- The body comes from a web call, so it can fail. Returns true once a body is ready.
 function Bots.prepare()
@@ -61,7 +67,7 @@ local function spawnModel(attributes, at)
 	model.Name = attributes.DisplayName
 	for key, value in attributes do model:SetAttribute(key, value) end
 	local root, humanoid = model.HumanoidRootPart, model.Humanoid
-	local weaponIndex = math.random(#Weapons)
+	local weaponIndex = attributes.OnlyGun or math.random(#Weapons)
 	local weapon = Weapons[weaponIndex]
 	root:SetAttribute("Weapon", weaponIndex)
 	root:SetAttribute("Holstered", false)
@@ -83,12 +89,23 @@ local function spawnModel(attributes, at)
 end
 
 -- Returns nil if no body is ready yet; the match loop simply asks again.
-function Bots.spawn(team, at)
+function Bots.spawn(team, at, extra)
 	if not template then return nil end
 	local number = 1
 	while byId[-1000 - number] do number += 1 end
 	local name = NAMES[(number - 1) % #NAMES + 1]
-	return spawnModel({ BotId = -1000 - number, DisplayName = "[BOT] " .. name, Team = team, Kills = 0, Deaths = 0, Assists = 0 }, at)
+	local attributes = { BotId = -1000 - number, DisplayName = "[BOT] " .. name, Team = team, Kills = 0, Deaths = 0, Assists = 0 }
+	for key, value in extra or {} do attributes[key] = value end
+	return spawnModel(attributes, at)
+end
+
+-- hands a living bot a different gun
+function Bots.arm(model, weaponIndex)
+	local brain, root = brains[model], model:FindFirstChild("HumanoidRootPart")
+	if not brain or not root then return end
+	local weapon = Weapons[weaponIndex]
+	brain.weapon, brain.ammo, brain.reloadEnds, brain.nextShot = weapon, weapon.MagazineSize, 0, os.clock() + 0.5
+	root:SetAttribute("Weapon", weaponIndex)
 end
 
 -- a fresh body that keeps the old name, team and score
@@ -280,6 +297,17 @@ local function unstick(model, brain, now)
 	end
 end
 
+local function wander(model, scene)
+	if math.random() < area.hunt then
+		local enemies = {}
+		for _, other in scene.models do
+			if other ~= model and Hitboxes.alive(other) and not Hitboxes.friends(model:GetAttribute("Team"), Hitboxes.teamOf(other)) then table.insert(enemies, Hitboxes.rootOf(other).Position) end
+		end
+		if #enemies > 0 then return enemies[math.random(#enemies)] end
+	end
+	return Vector3.new((math.random() * 2 - 1) * area.x, 4, (math.random() * 2 - 1) * area.z)
+end
+
 local function think(model, brain, scene, now, dt)
 	if not Hitboxes.alive(model) then return end
 	local humanoid, root, weapon = model.Humanoid, model.HumanoidRootPart, brain.weapon
@@ -313,8 +341,8 @@ local function think(model, brain, scene, now, dt)
 			travel(model, brain, brain.lastKnown, now)
 		else
 			if not brain.patrol or (brain.patrol - root.Position).Magnitude < 6 or now > brain.patrolUntil then
-				brain.patrol = Vector3.new(math.random(-70, 70), 4, math.random(-70, 70))
-				brain.patrolUntil = now + 8
+				brain.patrol = wander(model, scene)
+				brain.patrolUntil = now + math.max(8, (brain.patrol - root.Position).Magnitude / WALK * 1.2)
 			end
 			humanoid.WalkSpeed = WALK
 			travel(model, brain, brain.patrol, now)

@@ -28,7 +28,7 @@ State of the whole game after the engineering pass of 2026-12-23. The first audi
 | M4 | Late players had to wait | COMPLETE AND VERIFIED | They join a running round if 15 seconds or more are left |
 | M5 | Memory leak in `RifleClient` | IMPLEMENTED BUT NOT RUNTIME VERIFIED | The tables are now cleaned, but held memory was not measured again |
 | M6 | Unsafe spawns | COMPLETE AND VERIFIED | Unit tests cover spawn choice and protection. The feel in a real match was not judged. |
-| M7 | 60 players allowed in a small arena | PARTIALLY IMPLEMENTED | Rounds are capped at 12 fighters. The owner still has to lower Max Players. |
+| M7 | 60 players allowed in a small arena | PARTIALLY IMPLEMENTED | Rounds are capped at 12 people on Coinfall and 16 on Hollow Row. The owner still has to lower Max Players. |
 | M8 | Nothing was saved | IMPLEMENTED BUT NOT RUNTIME VERIFIED | Logic passes seven tests against a stand-in store. The live DataStore was never touched. |
 | M9 | Weapons built from many parts | COMPLETE AND VERIFIED | Each gun is two meshes and one invisible muzzle part, twice that for pairs. They are built on each client. |
 | M10 | No combat sounds | IMPLEMENTED BUT NOT RUNTIME VERIFIED | Sounds play without errors. Nobody has listened to the mix. |

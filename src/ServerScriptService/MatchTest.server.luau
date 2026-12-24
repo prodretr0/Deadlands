@@ -45,8 +45,9 @@ local function enemyBot(team)
 	end
 	return nil
 end
-local function start(mode, players)
+local function start(mode, players, map)
 	ServerStorage:SetAttribute("NextMode", mode)
+	ServerStorage:SetAttribute("NextMap", map or "Coinfall")
 	for _, player in players do order:FireClient(player, "Ready") end
 	-- slow computers take a while to run a second window, so that delay is not held against the game
 	for _, player in players do wait(60, function() return player:GetAttribute("Ready") end) end
@@ -116,18 +117,94 @@ function parts.solo(p)
 	ServerStorage:SetAttribute("Goal", nil)
 	wait(12, phase("Lobby"))
 	check("third round in a row starts", start(2, { p[1] }) and wait(8, function() return alive(p[1]) and bots() == 5 end))
-	local arena = workspace.TestArena
-	arena.Name = "Broken"
+	ServerStorage:SetAttribute("NextMap", "Coinfall")
+	workspace.Map.Name = "Broken"
 	workspace.Bots:GetChildren()[1]:Destroy()
 	check("server error: round is reset, player kept ready", wait(6, phase("Lobby")) and not p[1]:GetAttribute("InMatch") and p[1]:GetAttribute("Ready"))
-	arena.Name = "TestArena"
-	check("the next round starts by itself", wait(20, phase("Playing")) and wait(8, function() return alive(p[1]) end))
+	check("the next round starts by itself", wait(20, phase("Playing")) and wait(8, function() return alive(p[1]) end) and workspace:FindFirstChild("Map") ~= nil and not workspace:FindFirstChild("Broken"))
+end
+
+-- One window: the big maps, team spawns and Gun Game.
+function parts.modes(p)
+	local function living()
+		local list = { p[1].Character }
+		for _, bot in workspace.Bots:GetChildren() do table.insert(list, bot) end
+		return list
+	end
+	local function teamsApart(width)
+		for _, model in living() do
+			local team = if model == p[1].Character then p[1]:GetAttribute("Team") else model:GetAttribute("Team")
+			local x = model.HumanoidRootPart.Position.X
+			if (team == "Red") ~= (x < 0) or math.abs(x) < width then return false end
+		end
+		return true
+	end
+	check("Hollow Row: starts", start(2, p, "HollowRow") and Match:GetAttribute("MapName") == "Hollow Row")
+	check("Hollow Row: 8 against 8, each team at its own base", wait(10, function() return alive(p[1]) and bots() == 15 and teamsApart(120) end), `{bots("Red")} / {bots("Blue")} bots`)
+	local clashes = 0
+	for i, a in living() do
+		for j, b in living() do
+			if j > i and (a.HumanoidRootPart.Position - b.HumanoidRootPart.Position).Magnitude < 3 then clashes += 1 end
+		end
+	end
+	check("nobody spawned inside anyone", clashes == 0, clashes)
+	task.wait(12)
+	local low, far = 0, 0
+	for _, model in living() do
+		local at = model:FindFirstChild("HumanoidRootPart") and model.HumanoidRootPart.Position
+		if at and at.Y < 1 then low += 1 end
+		if at and model ~= p[1].Character and math.abs(at.X) < 130 then far += 1 end
+	end
+	check("nobody fell through the map, and bots leave their base", low == 0 and far >= 5, `{low} fell, {far} of 15 moved out`)
+	-- come back a few times and look at where
+	local mine, wrong, close = p[1]:GetAttribute("Team"), 0, 0
+	for _ = 1, 3 do
+		p[1].Character.Humanoid.Health = 0
+		if not wait(8, function() return alive(p[1]) and (root(p[1]):GetAttribute("ProtectedUntil") or 0) > time() end) then wrong += 1 continue end
+		task.wait(0.2)
+		local at = root(p[1]).Position
+		if (mine == "Red") ~= (at.X < 0) then wrong += 1 end
+		for _, bot in workspace.Bots:GetChildren() do
+			if bot:GetAttribute("Team") ~= mine and bot.Humanoid.Health > 0 and (bot.HumanoidRootPart.Position - at).Magnitude < 30 then close += 1 end
+		end
+	end
+	check("respawns stay on your side and away from enemies", wrong == 0 and close == 0, `{wrong} wrong, {close} close`)
+	ServerStorage:SetAttribute("EndRound", true)
+	check("back to the lobby", wait(15, phase("Lobby")) and bots() == 0)
+
+	ServerStorage:SetAttribute("Goal", 3)
+	check("Gun Game: starts on Coinfall with 8 fighters", start(3, p, "Coinfall") and wait(10, function() return alive(p[1]) and bots() == 7 end) and Match:GetAttribute("Map") == "Coinfall", bots())
+	local ladder, guns = require(ReplicatedStorage.GunLadder), require(ReplicatedStorage.WeaponConfig)
+	local saved = p[1]:GetAttribute("Primary")
+	local same = p[1]:GetAttribute("OnlyGun") == ladder[1]
+	for _, bot in workspace.Bots:GetChildren() do same = same and bot.HumanoidRootPart:GetAttribute("Weapon") == ladder[1] end
+	check("everyone starts with the same pistol", same and wait(3, function() return root(p[1]):GetAttribute("Weapon") == ladder[1] end))
+	local function kill(source)
+		local target = enemyBot(nil).HumanoidRootPart
+		target:SetAttribute("ProtectedUntil", 0)
+		Damage.deal(target, p[1].UserId, 1000, source, false)
+		task.wait(0.4)
+	end
+	kill("Grenade")
+	check("a grenade kill does not give a gun", p[1]:GetAttribute("Rung") == 1 and p[1]:GetAttribute("Kills") == 1)
+	kill(guns[ladder[1]].Name)
+	check("a gun kill gives the next gun, with a full magazine", p[1]:GetAttribute("Rung") == 2 and wait(2, function() return root(p[1]):GetAttribute("Weapon") == ladder[2] end)
+		and root(p[1]):GetAttribute("Ammo" .. ladder[2]) == guns[ladder[2]].MagazineSize)
+	kill(guns[ladder[1]].Name)
+	check("a late hit from the old gun does not skip one", p[1]:GetAttribute("Rung") == 2)
+	p[1].Character.Humanoid.Health = 0
+	check("dying keeps your gun", wait(8, function() return alive(p[1]) and root(p[1]):GetAttribute("Weapon") == ladder[2] end))
+	kill(guns[ladder[2]].Name)
+	kill(guns[ladder[3]].Name)
+	check("a kill with the last gun wins", wait(3, phase("Results")) and p[1]:GetAttribute("Result") == "Won", Match:GetAttribute("Message"))
+	check("your own loadout is back afterwards", wait(12, phase("Lobby")) and p[1]:GetAttribute("OnlyGun") == nil and p[1]:GetAttribute("Primary") == saved)
 end
 
 -- Two clients: joining, credit between people, teams and leaving in combat.
 function parts.pair(p)
 	order:FireClient(p[1], "Ready")
 	ServerStorage:SetAttribute("NextMode", 1)
+	ServerStorage:SetAttribute("NextMap", "Coinfall")
 	local heard1, delay1 = wait(60, function() return p[1]:GetAttribute("Ready") end)
 	check("the first client's request arrives", heard1, `{math.round(delay1 * 10) / 10} s`)
 	local began, delay2 = wait(20, phase("Playing"))
@@ -166,6 +243,8 @@ end
 
 -- Two clients, short: someone readies up and leaves before the round.
 function parts.countdown(p)
+	ServerStorage:SetAttribute("NextMode", 1)
+	ServerStorage:SetAttribute("NextMap", "Coinfall")
 	order:FireClient(p[1], "Ready")
 	order:FireClient(p[2], "Ready")
 	check("both ready", wait(60, function() return p[1]:GetAttribute("Ready") and p[2]:GetAttribute("Ready") end))
@@ -180,7 +259,8 @@ end)
 
 local function run()
 	ServerStorage:SetAttribute("BotDamageScale", 0) -- bots move and shoot but do not disturb the counts
-	local want = if args.part == "solo" then 1 else 2
+	if args.part ~= "modes" then ServerStorage:SetAttribute("MatchSize", 6) end
+	local want = if args.part == "solo" or args.part == "modes" then 1 else 2
 	local joined, seconds = wait(240, function() return #Players:GetPlayers() == want end)
 	check("clients connect", joined, `{#Players:GetPlayers()} in {math.round(seconds)} s`)
 	if not joined then return end

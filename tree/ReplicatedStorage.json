@@ -7608,6 +7608,14 @@
    ],
    "class": "Folder",
    "name": "GunKit"
+  },
+  {
+   "class": "ModuleScript",
+   "name": "GunLadder"
+  },
+  {
+   "class": "ModuleScript",
+   "name": "MapConfig"
   }
  ],
  "class": "ReplicatedStorage",

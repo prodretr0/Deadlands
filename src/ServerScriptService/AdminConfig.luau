@@ -61,8 +61,23 @@ Config.Commands = {
 		ServerStorage:SetAttribute("NextMode", 2)
 		return "Next round is Team Deathmatch"
 	end },
-	{ Name = "More fighters", Run = function() return adjust("MatchSize", 6, 1, 1, 12) .. " (next round)" end },
-	{ Name = "Fewer fighters", Run = function() return adjust("MatchSize", 6, -1, 1, 12) .. " (next round)" end },
+	{ Name = "Next: Gun Game", Run = function()
+		ServerStorage:SetAttribute("NextMode", 3)
+		return "Next round is Gun Game"
+	end },
+	{ Name = "Next map", Run = function()
+		-- each click moves on to the next map, starting after the one being played
+		local maps, order = require(game:GetService("ReplicatedStorage").MapConfig), {}
+		for name in maps do table.insert(order, name) end
+		table.sort(order)
+		local now = ServerStorage:GetAttribute("NextMap") or game:GetService("ReplicatedStorage").Match:GetAttribute("Map")
+		local new = order[(table.find(order, now) or 0) % #order + 1]
+		ServerStorage:SetAttribute("NextMap", new)
+		return "Next map is " .. maps[new].Name
+	end },
+	-- until one of these is used, each map fills up to its own size (MapConfig)
+	{ Name = "More fighters", Run = function() return adjust("MatchSize", 6, 1, 1, 16) .. " (next round)" end },
+	{ Name = "Fewer fighters", Run = function() return adjust("MatchSize", 6, -1, 1, 16) .. " (next round)" end },
 	{ Name = "Bots: next difficulty", Run = function()
 		local order = { "Easy", "Normal", "Hard" }
 		local now = ServerStorage:GetAttribute("BotDifficulty") or require(script.Parent.BotSettings).Difficulty

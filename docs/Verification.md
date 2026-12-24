@@ -20,7 +20,10 @@ Everything marked Tested was run in Studio on one PC, with simulated devices.
 | Lobby avatar: showing the chosen gun, turning by drag | Tested | |
 | Menu, loadout and settings | Tested | Desktop, three phones, two tablets |
 | Sliders | Tested | Three of the four changed on the server. Field of view was clicked at its default, so no change could show. |
-| Rounds: start, goal, time limit, results, back to menu | Tested | Both modes, three rounds in a row |
+| Rounds: start, goal, time limit, results, back to menu | Tested | All three modes, three rounds in a row |
+| Maps: Coinfall and Hollow Row | Tested | Every spawn point can reach the other base. Seen on desktop and a simulated phone. |
+| Gun Game | Tested | One player with seven bots |
+| Team spawns | Tested | One player with 15 bots |
 | Joining, leaving and resetting at bad moments | Tested | Two clients. Also with the server frozen for 2 seconds. |
 | Firing, headshots, reloading, swapping | Tested | Ashwrit and Lastcoin measured, under their old names. Thornvolt and the Twin Tokens pair were fired by hand. The others share the same code. |
 | All 24 guns: models, names, stats, choosing them in the menu | Tested | Balance was calculated, not judged by players |
@@ -37,6 +40,16 @@ Everything marked Tested was run in Studio on one PC, with simulated devices.
 | Real phones, consoles, more than two players, network delay | Not tested | |
 
 ## Log
+
+### 2026-12-23: two maps, team spawns, Gun Game and lighting (built on place version 26)
+
+- **Unit tests:** 36 passed, 0 failed. New ones cover spawn choice, the gun ladder and the map list.
+- **Match tests:** solo 19 of 19, modes 15 of 15, pair 15 of 15 and countdown 3 of 3. The solo, pair and countdown tests now run on Coinfall. The modes test ran twice, the second time after giving bots 16 different names.
+- **Walking:** a path exists from every spawn point to the other base on both maps. In the 8 against 8 round, all 15 bots left their base and nobody fell through the ground.
+- **Speed:** 56 and 44 frames a second on Hollow Row with 16 fighters, worst frames 46 and 90 ms. 43 and 46 on Coinfall with 8, worst 63 ms. That is on a busy PC with 8 GB of memory, with Studio running the server too.
+- **Camera:** with a house behind the player it came in from 10.2 to 7.6 studs and stayed out of the wall.
+- **By eye:** lighting on both maps, the NEXT ROUND card, the Gun Game banner and "NEXT GUN" notice, and the 16-row scoreboard on desktop and on a simulated iPhone 7.
+- **Not checked:** real devices, more than two real players, the balance of the Gun Game order and of the maps, and the maps and skies on a published server.
 
 ### 2026-12-23: deaths undone by healing (built on place version 26)
 

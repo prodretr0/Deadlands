@@ -22,10 +22,10 @@ Date: 2026-12-23.
 ## Before a private test
 
 - [ ] In Studio, use **File > Save to File** to keep a copy. Keep the `.rbxl` off GitHub while this repo is public.
-- [ ] Set Max Players to about 12.
+- [ ] Set Max Players to 16. With more than 12 people in the server, the game stays on Hollow Row.
 - [ ] Check that the avatar type is R6. The server prints a warning if it is not.
 - [ ] Publish to a private experience.
-- [ ] Check that the intro, the lobby models and the music load there. They were only seen in Studio.
+- [ ] Check that the intro, the lobby models, the maps, the skies and the music load there. They were only seen in Studio.
 - [ ] Join, change a setting and your loadout, play a round, leave and rejoin. All of it should still be there.
 
 ## Before a public launch

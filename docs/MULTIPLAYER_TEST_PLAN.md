@@ -8,6 +8,7 @@ Paste one line at a time into the Studio command bar while the game is stopped.
 
 ```lua
 print(game:GetService("StudioTestService"):ExecutePlayModeAsync({ suite = "deadlands", part = "solo" }))
+print(game:GetService("StudioTestService"):ExecutePlayModeAsync({ suite = "deadlands", part = "modes" }))
 print(game:GetService("StudioTestService"):ExecuteMultiplayerTestAsync(2, { suite = "deadlands", part = "pair" }))
 print(game:GetService("StudioTestService"):ExecuteMultiplayerTestAsync(2, { suite = "deadlands", part = "countdown" }))
 ```
@@ -24,7 +25,7 @@ print(require(game.ServerStorage.UnitTest.RunUnitTest)())
 
 ## Scenarios
 
-Last run: 2026-12-23, with the new guns. After the healing fix, all 19 solo and 3 countdown checks passed, and all 15 pair checks passed twice in a row. See [Verification](Verification.md).
+Last run: 2026-12-23, on the new maps. All 19 solo, 15 modes, 15 pair and 3 countdown checks passed. See [Verification](Verification.md).
 
 | # | Scenario | Test | Result |
 |---|---|---|---|
@@ -43,12 +44,15 @@ Last run: 2026-12-23, with the new guns. After the healing fix, all 19 solo and 
 | 12 | Several rounds in a row | solo | Pass. Three rounds. |
 | 13 | A bot breaks | solo | Pass. It is replaced. |
 | 14 | The server hits an error in a round | solo | Pass. The round resets and the next one starts. |
+| 16 | 8 against 8 on Hollow Row | modes | Pass. Each team starts at its own base, and nobody spawns inside anyone. |
+| 17 | Respawning in Team Deathmatch | modes | Pass. On your own side, away from enemies. |
+| 18 | A whole Gun Game round | modes | Pass. Grenades and late hits do not count, dying keeps the gun, and the last gun wins. |
 
-The solo test removes the arena on purpose for scenario 14, so one red error in the Output window is expected.
+The solo test removes the map on purpose for scenario 14, so one red error in the Output window is expected.
 
 ## Still to do with real people
 
-- [ ] 4 to 12 players in one published private server
+- [ ] 4 to 16 players in one published private server
 - [ ] A player on a slow connection: do their shots land where they aim?
 - [ ] Someone on a phone against someone on a PC
 - [ ] A controller: every button in the README table, and every menu screen

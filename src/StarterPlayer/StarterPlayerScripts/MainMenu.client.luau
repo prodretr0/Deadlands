@@ -113,9 +113,10 @@ local toSettings = button(home, 0, 324, 300, 64, "SETTINGS", 28, PINK, function(
 
 local nextCard = card(home, 0, 500, 340, 140, PINK)
 text(nextCard, "NEXT ROUND", 18, CYAN, { Position = UDim2.fromOffset(26, 14), Size = UDim2.fromOffset(200, 22), TextXAlignment = LEFT })
-text(nextCard, "FFA / TDM", 18, WHITE, { Position = UDim2.fromOffset(180, 14), Size = UDim2.fromOffset(136, 22), TextXAlignment = RIGHT })
+local nextMap = text(nextCard, "", 18, WHITE, { Position = UDim2.fromOffset(160, 14), Size = UDim2.fromOffset(156, 22), TextXAlignment = RIGHT })
+local nextMode = text(nextCard, "", 15, YELLOW, { Position = UDim2.fromOffset(136, 92), Size = UDim2.fromOffset(180, 24), TextXAlignment = RIGHT })
 local message = text(nextCard, "", 18, WHITE, { Position = UDim2.fromOffset(26, 42), Size = UDim2.fromOffset(290, 24), TextXAlignment = LEFT })
-local timer = text(nextCard, "", 42, YELLOW, { Position = UDim2.fromOffset(26, 74), Size = UDim2.fromOffset(290, 50), TextXAlignment = LEFT })
+local timer = text(nextCard, "", 42, YELLOW, { Position = UDim2.fromOffset(26, 74), Size = UDim2.fromOffset(120, 50), TextXAlignment = LEFT })
 
 local profile = card(home, 840, 0, 340, 118, CYAN)
 local portrait = make("ImageLabel", { Position = UDim2.fromOffset(22, 20), Size = UDim2.fromOffset(78, 78), BackgroundColor3 = BG, BorderSizePixel = 0 }, profile)
@@ -476,6 +477,8 @@ RunService:BindToRenderStep("MainMenu", Enum.RenderPriority.Camera.Value + 3, fu
 	local clock = if seconds > 0 then string.format("%d:%02d", seconds // 60, seconds % 60) else "-:--"
 	local say = if Match:GetAttribute("Phase") == "Playing" then (if player:GetAttribute("Ready") then "ROUND FULL OR ENDING" else "DEPLOY TO JOIN") else string.upper(Match:GetAttribute("Message") or "")
 	if message.Text ~= say then message.Text = say end
+	nextMap.Text = string.upper(Match:GetAttribute("MapName") or "")
+	nextMode.Text = string.upper(Match:GetAttribute("NextMode") or "")
 	if timer.Text ~= clock then
 		timer.Text = clock
 		if seconds > 0 and Match:GetAttribute("Phase") == "Lobby" then Neon.pop(timer, 1.3) end

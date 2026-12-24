@@ -1,10 +1,11 @@
 # Deadlands
 
-Deadlands is a fast, third-person arena shooter for Roblox, set in a neon arcade. Pick two of 24 original guns and a gadget, press DEPLOY, and fight short rounds of Free-For-All or Team Deathmatch. Sprint, slide and dash between cover, earn XP and level up. Playing alone? Bots fill the match.
+Deadlands is a fast, third-person arena shooter for Roblox, set in a neon arcade. Pick two of 24 original guns and a gadget, press DEPLOY, and fight short rounds of Free-For-All, Team Deathmatch or Gun Game on two low-poly maps. Sprint, slide and dash between cover, earn XP and level up. Playing alone? Bots fill the match.
 
 - **24 guns in six categories**, from the quiet Hushpenny pistol to the slow, heavy Coldparish sniper
 - **Five gadgets:** Damage Boost, Grenade, Shield, Light Dash and Cloak
-- **Two modes**, with bots that keep every match full and the teams even
+- **Two maps:** Coinfall, a scrap canyon at sunset, and Hollow Row, a whole town for 8 against 8
+- **Three modes**, with bots that keep every match full and the teams even
 - **A 3D arcade lobby** where your own avatar holds the gun you picked
 - **Keyboard, touch and gamepad** controls
 
@@ -17,20 +18,20 @@ Deadlands is a fast, third-person arena shooter for Roblox, set in a neon arcade
 1. **Arrive.** A short intro plays, then the lobby opens with your own avatar on the platform. Any key, click or tap skips the intro.
 2. **Set up.** Open LOADOUT, pick a category, then choose a primary, a secondary and a gadget.
 3. **Deploy.** A short countdown starts when someone is ready. You can also join a round that is already running.
-4. **Fight.** The game picks a mode. First to 25 kills wins Free-For-All, and first team to 40 wins Team Deathmatch. Rounds last up to 4 minutes.
+4. **Fight.** The game picks a map and a mode. The menu shows the next map and mode. First to 25 kills wins Free-For-All. Team Deathmatch goes to 50 on Coinfall and 75 on Hollow Row. In Gun Game, each kill gives you the next of 12 guns. Rounds last 4 to 6 minutes.
 5. **Results.** See who won, earn XP toward your next level, then return to the menu.
 
 | Intro | Inside the hall |
 |---|---|
 | ![The DEADLANDS logo in the intro](art/game/intro-logo.jpg) | ![The avatar with arms out in the arcade hall](art/game/intro-hall.jpg) |
 
-| Loadout | Team Deathmatch |
+| Loadout | Team Deathmatch on Hollow Row |
 |---|---|
-| ![The loadout screen showing the Thornvolt rifle](art/game/loadout.jpg) | ![A Team Deathmatch round in the arena](art/game/round.jpg) |
+| ![The loadout screen showing the Thornvolt rifle](art/game/loadout.jpg) | ![A team at its base on Hollow Row](art/game/round.jpg) |
 
-| Free-For-All, with a pair of Twin Tokens | Phone |
+| Gun Game on Coinfall | Phone |
 |---|---|
-| ![A Free-For-All round, holding a gun in each hand](art/game/match-ffa.jpg) | ![A Free-For-All round with touch buttons](art/game/phone.jpg) |
+| ![The first gun of a Gun Game round](art/game/gun-game.jpg) | ![A Team Deathmatch round with touch buttons](art/game/phone.jpg) |
 
 | Settings |
 |---|
@@ -75,7 +76,7 @@ AIM, SPRINT and CROUCH stay on until you tap them again. Gamepad controls are in
 
 | Path | What |
 |---|---|
-| [`docs/Game-Design.md`](docs/Game-Design.md) | Rounds, modes, weapons, gadgets, movement, bots and the arena |
+| [`docs/Game-Design.md`](docs/Game-Design.md) | Rounds, modes, weapons, gadgets, movement, bots and maps |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | What each script does and how they talk to each other |
 | [`docs/Roadmap.md`](docs/Roadmap.md) | What to fix and build next, in order |
 | [`docs/MASTER_AUDIT.md`](docs/MASTER_AUDIT.md) | Where every system and finding stands now |
@@ -88,10 +89,10 @@ AIM, SPRINT and CROUCH stay on until you tap them again. Gamepad controls are in
 | [`docs/Verification.md`](docs/Verification.md) | What has been tested, and what has not |
 | [`docs/Dev-Workflow.md`](docs/Dev-Workflow.md) | How to make, test and record a change |
 | [`docs/RESTORE.md`](docs/RESTORE.md) | What the backup covers and how to restore it |
-| [`src/`](src/) | All 89 scripts, in folders that match the game tree |
+| [`src/`](src/) | All 92 scripts, in folders that match the game tree |
 | [`tree/`](tree/) | Objects and properties for each Roblox service |
 | [`art/game/`](art/game/) | In-game screenshots |
-| [`art/blender/`](art/blender/) | The scripts and models for the guns and the 3D menu |
+| [`art/blender/`](art/blender/) | The scripts and models for the guns, the maps, the skies and the 3D menu |
 | [`tools/verify.py`](tools/verify.py) | Checks every script against the hash taken in Studio |
 | [`CHANGELOG.md`](CHANGELOG.md) | What changed, newest first |
 
@@ -111,5 +112,7 @@ The game is edited in Roblox Studio, so changing a file in `src/` does not chang
 | Intro timing and camera shots | The top of `StarterPlayerScripts.Intro` |
 | Menu and HUD colours | The top of `StarterPlayerScripts.Neon` |
 | Round length and kill goals | The top of `ServerScriptService.MatchService` |
+| Map sizes, modes per map, lighting and skies | `ReplicatedStorage.MapConfig` |
+| Gun Game order | `ReplicatedStorage.GunLadder` |
 | Movement speeds | The top of `ReplicatedStorage.Simulation.Movement` |
 | Admin commands | `ServerScriptService.AdminConfig` |

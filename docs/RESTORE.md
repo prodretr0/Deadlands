@@ -6,10 +6,10 @@ Source: Studio place "Arcade Shooter", place 78504500204643, built on version 26
 
 ## What is here
 
-- `src/`: all 89 scripts with full source (57 active, 32 archived), in folders that match the game tree
+- `src/`: all 92 scripts with full source (60 active, 32 archived), in folders that match the game tree
 - `manifest.json`: each script's place in the game, class, enabled state, size and SHA-256 hash
-- `tree/`: one file per service, listing instances, attributes, tags, asset ids and property values that differ from the default. Services list all readable values.
-- `art/blender/`: the scripts and models for the guns and the 3D menu
+- `tree/`: one file per service, listing instances, attributes, tags, asset ids and property values that differ from the default. Services list all readable values. The pieces of the two maps are not listed one by one: `art/blender/place_maps.luau` puts them together.
+- `art/blender/`: the scripts and models for the guns, the maps, the skies and the 3D menu
 - `docs/`: the audit, architecture, game design, workflow and this guide
 - `tools/verify.py`: checks every script against its hash
 
@@ -28,7 +28,7 @@ File endings show the script type:
 ## What is not here
 
 - **A place file.** Text cannot rebuild the place in one step. In Studio, use **File > Save to File** and keep the `.rbxl` somewhere safe. That is the full backup of the map, models and settings.
-- **Asset contents.** Only the ids of images, sounds and meshes are listed. The gun and menu meshes are private uploads on the owner's account. Their source is in `art/blender/`.
+- **Asset contents.** Only the ids of images, sounds and meshes are listed. The gun, map and menu meshes and the skies are private uploads on the owner's account. Their source is in `art/blender/`.
 - **Creator Dashboard settings**, such as name, icon, access, server size and avatar type (R6).
 - **Some hidden properties** that scripts cannot read.
 - **Live data.** Saved player data lives in the DataStore `DeadlandsPlayers` and is not copied here.

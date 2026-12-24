@@ -7,6 +7,7 @@ local StarterGui = game:GetService("StarterGui")
 local Match = ReplicatedStorage:WaitForChild("Match")
 local Weapons = require(ReplicatedStorage:WaitForChild("WeaponConfig"))
 local Gear = require(ReplicatedStorage:WaitForChild("EquipmentConfig"))
+local Ladder = require(ReplicatedStorage:WaitForChild("GunLadder"))
 local Sfx = require(script.Parent:WaitForChild("Sfx"))
 local Device = require(script.Parent:WaitForChild("Device"))
 local Neon = require(script.Parent:WaitForChild("Neon"))
@@ -98,6 +99,17 @@ Match:WaitForChild("Feed").OnClientEvent:Connect(function(killer, victim, source
 	end
 end)
 
+local function gunGame() return Match:GetAttribute("Mode") == "Gun Game" end
+local function rungOf(item) return item:GetAttribute("Rung") or 1 end
+player:GetAttributeChangedSignal("Rung"):Connect(function()
+	local rung = player:GetAttribute("Rung")
+	if not rung or rung == 1 then return end
+	local name = string.upper(Weapons[Ladder[rung]].Name)
+	notice.Text = if rung >= (Match:GetAttribute("Goal") or #Ladder) then `LAST GUN  {name}` else `NEXT GUN  {name}`
+	noticeUntil = os.clock() + 2.2
+	Neon.pop(notice, 1.6)
+end)
+
 local hurt = make("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(110, 9), BackgroundColor3 = RED, BorderSizePixel = 0, Visible = false }, gui)
 make("UIGradient", { Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.5, 0), NumberSequenceKeypoint.new(1, 1) }) }, hurt)
 -- red closing in from the edges when hurt
@@ -140,7 +152,7 @@ end
 local header = boardRow(54, CYAN)
 for i, column in COLUMNS do header[i].Text = column[1] end
 local boardRows = {}
-for i = 1, 12 do boardRows[i] = boardRow(84 + (i - 1) * 28, WHITE) end
+for i = 1, 16 do boardRows[i] = boardRow(84 + (i - 1) * 28, WHITE) end
 local footer = text(board, "", 18, YELLOW, { Position = UDim2.new(0, 0, 1, -40), Size = UDim2.new(1, 0, 0, 28), ZIndex = 6 })
 
 local holding = false
@@ -165,7 +177,9 @@ local function everyone()
 	end
 	local bots = workspace:FindFirstChild("Bots")
 	for _, bot in if bots then bots:GetChildren() else {} do table.insert(list, { name = bot:GetAttribute("DisplayName") or bot.Name, item = bot }) end
+	local ladder = gunGame()
 	table.sort(list, function(a, b)
+		if ladder and rungOf(a.item) ~= rungOf(b.item) then return rungOf(a.item) > rungOf(b.item) end
 		local x, y = a.item:GetAttribute("Kills") or 0, b.item:GetAttribute("Kills") or 0
 		if x == y then return a.name < b.name end
 		return x > y
@@ -173,7 +187,10 @@ local function everyone()
 	return list
 end
 
+local STATS, LADDER_STATS = { "", "Kills", "Deaths", "Assists" }, { "", "Rung", "Kills", "Deaths" }
 local function fillBoard(list)
+	local stats = if gunGame() then LADDER_STATS else STATS
+	for c = 2, 4 do put(header[c], if stats[c] == "Rung" then "GUN" else string.upper(stats[c])) end
 	for i, row in boardRows do
 		local entry = list[i]
 		local team = entry and entry.item:GetAttribute("Team")
@@ -181,7 +198,7 @@ local function fillBoard(list)
 		row.back.BackgroundColor3 = if mine then YELLOW else TEAM[team] or CYAN
 		row.back.BackgroundTransparency = if not entry then 1 elseif mine then 0.7 else 0.82
 		for c, cell in ipairs(row) do
-			put(cell, if not entry then "" elseif c == 1 then entry.name else tostring(entry.item:GetAttribute(({ "", "Kills", "Deaths", "Assists" })[c]) or 0))
+			put(cell, if not entry then "" elseif c == 1 then entry.name else tostring(entry.item:GetAttribute(stats[c]) or 0))
 			cell.TextColor3 = if mine then YELLOW else TEAM[team] or WHITE
 		end
 	end
@@ -199,7 +216,7 @@ local function layout()
 	-- the buttons are on the right of a touch screen, so the kill feed goes on the left
 	feed.AnchorPoint = Vector2.new(if touch then 0 else 1, 0)
 	feed.Position = if touch then UDim2.new(0, 12, 0, if small then 78 else 120) else UDim2.new(1, -12, 0, 64)
-	boardScale.Scale = math.min(1, screen.Y / 560, screen.X / 680)
+	boardScale.Scale = math.min(1, screen.Y / math.max(560, board.Size.Y.Offset + 90), screen.X / 680)
 end
 gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(layout)
 Device.watch(layout)
@@ -251,7 +268,8 @@ RunService:BindToRenderStep("BattleHud", Enum.RenderPriority.Camera.Value + 4, f
 	-- banner
 	local team = player:GetAttribute("Team")
 	local goal = math.max(Match:GetAttribute("Goal") or 1, 1)
-	put(modeText, string.upper(`{Match:GetAttribute("Mode") or ""}  -  first to {goal}`))
+	local ladder = gunGame()
+	put(modeText, string.upper(`{Match:GetAttribute("Mode") or ""}  -  {if ladder then "gun" else "first to"} {if ladder then `{rungOf(player)} of ` else ""}{goal}`))
 	put(clockText, string.format("%d:%02d", left // 60, left % 60))
 	clockText.TextColor3 = if phase == "Playing" and left <= 10 then RED else YELLOW
 	local a, b
@@ -260,9 +278,10 @@ RunService:BindToRenderStep("BattleHud", Enum.RenderPriority.Camera.Value + 4, f
 		put(sides[1].name, "RED")
 		put(sides[2].name, "BLUE")
 	else
-		a, b = player:GetAttribute("Kills") or 0, 0
+		local function points(item) return if ladder then rungOf(item) else item:GetAttribute("Kills") or 0 end
+		a, b = points(player), 0
 		for _, entry in list do
-			if entry.item ~= player then b = entry.item:GetAttribute("Kills") or 0 break end -- the list is sorted
+			if entry.item ~= player then b = points(entry.item) break end -- the list is sorted
 		end
 		put(sides[1].name, "YOU")
 		put(sides[2].name, "BEST")
@@ -357,7 +376,11 @@ RunService:BindToRenderStep("BattleHud", Enum.RenderPriority.Camera.Value + 4, f
 		put(boardTitle, string.upper(if phase == "Results" then Match:GetAttribute("Message") or "" else Match:GetAttribute("Mode") or ""))
 		put(footer, `LEVEL {player:GetAttribute("Level") or 1}   -   {player:GetAttribute("TotalXP") or 0} XP`)
 		fillBoard(list)
-		board.Size = UDim2.fromOffset(620, 134 + math.clamp(#list, 1, 12) * 28)
+		local height = 134 + math.clamp(#list, 1, 16) * 28
+		if board.Size.Y.Offset ~= height then
+			board.Size = UDim2.fromOffset(620, height)
+			layout()
+		end
 	end
 	banner.Visible, feed.Visible = not board.Visible, not board.Visible
 	wasBoard = board.Visible

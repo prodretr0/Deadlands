@@ -7,6 +7,11 @@ All notable changes to the game and this repo. Newest first. "Place version" is 
 Full list with reasons: [fix log](docs/FIX_LOG.md).
 
 ### Added
+- Two maps made in Blender with PBR textures: Coinfall (medium) and Hollow Row (big, 8 against 8).
+- A painted sky and its own lighting for each map.
+- Gun Game: one kill, next gun, from a pistol to the Coldparish sniper.
+- Team bases, and spawns that keep a team together and away from enemies.
+- The menu shows the next map and mode. Admins can pick them.
 - 18 new guns. There are now 24, in six categories of four: rifles, SMGs, shotguns, snipers, pistols and duals.
 - Blender models with PBR textures for every gun, and a category bar on the loadout screen.
 - An intro when a player joins: a studio card, the logo building itself from blocks, and three camera shots of the hall. It can be skipped, and replayed from Settings.
@@ -19,14 +24,16 @@ Full list with reasons: [fix log](docs/FIX_LOG.md).
 - Saved settings, loadout, stats, XP and levels.
 - Touch buttons for aim, sprint and crouch.
 - Joining a running round, spawn protection and bot difficulty.
-- 32 unit tests and 37 match checks.
+- 36 unit tests and 52 match checks.
 - Docs: master audit, security, performance, multiplayer test plan, fix log and production readiness.
 
 ### Changed
 - The six original guns have their own names: Ashwrit, Lastcoin, Gutterbloom, Mournline, Buzzgrave and Salt & Cinder.
 - The title is now DEADLANDS instead of BLOCK BLASTERS.
 - Hitboxes follow crouching and sliding.
-- Bots fill empty places and keep teams even.
+- Bots fill empty places and keep teams even: 8 fighters on Coinfall, 16 on Hollow Row.
+- The camera stays in front of walls, and each life starts looking into the map.
+- Team Deathmatch goes to 50 on Coinfall and 75 on Hollow Row.
 - Weapon models are built on each client.
 - Admins are matched by user ID.
 - New screenshots of the menu, loadout, both modes and the phone layout, and a new game description.
@@ -36,6 +43,9 @@ Full list with reasons: [fix log](docs/FIX_LOG.md).
 - Loadout changes mid-round, faster firing by swapping guns, and dodging kills by resetting or leaving.
 - Rounds that stopped after an error, and rounds with nobody to fight.
 - Overlapping buttons and tiny text on phones.
+
+### Removed
+- The grey box arena.
 
 The numbers of the six original guns and of movement did not change.
 

@@ -19,6 +19,9 @@ The order of work suggested by the [audit](AUDIT.md). The ID after an item is it
 - [x] Replace many-part weapons with meshes (M9)
 - [x] Stop healing from undoing a death when the server stalls
 - [x] Name the guns, sort them into categories and grow to 24
+- [x] Two maps with their own skies and lighting, in place of the grey box arena
+- [x] Team bases and safer team spawns
+- [x] Gun Game
 
 ## 1. Built, but still needs a real test
 
@@ -26,12 +29,12 @@ The order of work suggested by the [audit](AUDIT.md). The ID after an item is it
 - [ ] The menu and controls with a real controller
 - [ ] How the music and combat sounds sound together (M10)
 - [ ] Memory over a long session (M5)
-- [ ] Rounds with 4 to 12 real players, including the balance of the 18 new guns
+- [ ] Rounds with 4 to 16 real players, including the balance of the 18 new guns, the maps and the Gun Game order
 - [ ] A real, weak phone
 
 ## 2. Finish
 
-- [ ] Lower Max Players to about 12 (M7)
+- [ ] Lower Max Players to 16 (M7)
 - [ ] Rename the experience to Deadlands on the Creator Dashboard (L9)
 - [ ] Touch buttons for holster and shoulder swap
 
@@ -40,10 +43,10 @@ The order of work suggested by the [audit](AUDIT.md). The ID after an item is it
 - [ ] Something to unlock with levels
 - [ ] Spectating
 - [ ] Lag compensation, if real players report missed shots
-- [ ] A second map
+- [ ] Let players vote for the next map
 
 ## Decisions for the owner
 
 - What players earn and spend, if anything
-- Whether to add more maps and modes
+- Which maps and modes to add next
 - When to make this repo private
