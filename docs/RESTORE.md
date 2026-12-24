@@ -7,7 +7,7 @@ Source: Studio place "Arcade Shooter", place 78504500204643, version 26, exporte
 - `src/`: all 59 scripts with full source (27 active, 32 archived), in folders that match the game tree
 - `manifest.json`: each script's place in the game, class, enabled state, size and SHA-256 hash
 - `tree/`: one file per service, listing instances, attributes, tags, asset ids and property values that differ from the default. Services list all readable values.
-- `docs/`: the audit, architecture, changelog and this guide
+- `docs/`: the audit, architecture, game design, workflow and this guide
 - `tools/verify.py`: checks every script against its hash
 
 File endings show the script type:
