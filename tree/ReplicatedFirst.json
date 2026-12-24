@@ -1,0 +1,14 @@
+{
+ "class": "ReplicatedFirst",
+ "name": "ReplicatedFirst",
+ "properties": {
+  "Archivable": true,
+  "Capabilities": {
+   "type": "SecurityCapabilities",
+   "value": ""
+  },
+  "Sandboxed": false,
+  "archivable": true,
+  "className": "ReplicatedFirst"
+ }
+}

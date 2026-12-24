@@ -1,0 +1,15 @@
+{
+ "class": "HttpService",
+ "name": "HttpService",
+ "properties": {
+  "Archivable": true,
+  "Capabilities": {
+   "type": "SecurityCapabilities",
+   "value": ""
+  },
+  "HttpEnabled": false,
+  "Sandboxed": false,
+  "archivable": true,
+  "className": "HttpService"
+ }
+}

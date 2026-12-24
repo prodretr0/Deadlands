@@ -1,0 +1,38 @@
+{
+ "class": "SoundService",
+ "name": "SoundService",
+ "properties": {
+  "AcousticSimulationEnabled": false,
+  "AmbientReverb": {
+   "type": "EnumItem",
+   "value": "Enum.ReverbType.NoReverb"
+  },
+  "Archivable": true,
+  "Capabilities": {
+   "type": "SecurityCapabilities",
+   "value": ""
+  },
+  "CharacterSoundsUseNewApi": {
+   "type": "EnumItem",
+   "value": "Enum.RolloutState.Default"
+  },
+  "DiffractionEnabled": true,
+  "DistanceFactor": 3.3299999237060547,
+  "DopplerScale": 1,
+  "ListenerCFrame": {
+   "type": "CFrame",
+   "value": "0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1"
+  },
+  "ListenerType": {
+   "type": "EnumItem",
+   "value": "Enum.ListenerType.Camera"
+  },
+  "OcclusionEnabled": true,
+  "RespectFilteringEnabled": true,
+  "ReverbEnabled": true,
+  "RolloffScale": 1,
+  "Sandboxed": false,
+  "archivable": true,
+  "className": "SoundService"
+ }
+}

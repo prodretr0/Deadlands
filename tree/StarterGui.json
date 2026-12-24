@@ -1,0 +1,20 @@
+{
+ "class": "StarterGui",
+ "name": "StarterGui",
+ "properties": {
+  "Archivable": true,
+  "Capabilities": {
+   "type": "SecurityCapabilities",
+   "value": ""
+  },
+  "ResetPlayerGuiOnSpawn": true,
+  "Sandboxed": false,
+  "ScreenOrientation": {
+   "type": "EnumItem",
+   "value": "Enum.ScreenOrientation.Sensor"
+  },
+  "ShowDevelopmentGui": true,
+  "archivable": true,
+  "className": "StarterGui"
+ }
+}

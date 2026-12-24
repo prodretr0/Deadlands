@@ -1,0 +1,130 @@
+{
+ "children": [
+  {
+   "children": [
+    {
+     "class": "Script",
+     "name": "Client",
+     "properties": {
+      "RunContext": {
+       "type": "EnumItem",
+       "value": "Enum.RunContext.Client"
+      }
+     }
+    },
+    {
+     "class": "Script",
+     "name": "Server",
+     "properties": {
+      "RunContext": {
+       "type": "EnumItem",
+       "value": "Enum.RunContext.Server"
+      }
+     }
+    },
+    {
+     "class": "ModuleScript",
+     "name": "Combat"
+    },
+    {
+     "class": "ModuleScript",
+     "name": "Movement"
+    },
+    {
+     "class": "ModuleScript",
+     "name": "Equipment"
+    }
+   ],
+   "class": "ModuleScript",
+   "name": "Simulation"
+  },
+  {
+   "class": "ModuleScript",
+   "name": "WeaponConfig"
+  },
+  {
+   "class": "ModuleScript",
+   "name": "WeaponModels"
+  },
+  {
+   "class": "ModuleScript",
+   "name": "EquipmentConfig"
+  },
+  {
+   "children": [
+    {
+     "class": "ModuleScript",
+     "name": "Rig"
+    },
+    {
+     "children": [
+      {
+       "class": "ModuleScript",
+       "name": "Idle"
+      },
+      {
+       "class": "ModuleScript",
+       "name": "Walk"
+      },
+      {
+       "class": "ModuleScript",
+       "name": "Run"
+      }
+     ],
+     "class": "Folder",
+     "name": "Unarmed"
+    },
+    {
+     "children": [
+      {
+       "class": "ModuleScript",
+       "name": "Idle"
+      },
+      {
+       "class": "ModuleScript",
+       "name": "Walk"
+      },
+      {
+       "class": "ModuleScript",
+       "name": "Run"
+      }
+     ],
+     "class": "Folder",
+     "name": "Armed"
+    }
+   ],
+   "class": "Folder",
+   "name": "Animations"
+  },
+  {
+   "attributes": {
+    "BlueScore": 0,
+    "Message": "Ready up to start",
+    "Mode": "",
+    "Phase": "Lobby",
+    "RedScore": 0,
+    "TimeLeft": 0
+   },
+   "children": [
+    {
+     "class": "RemoteEvent",
+     "name": "Menu"
+    }
+   ],
+   "class": "Folder",
+   "name": "Match"
+  }
+ ],
+ "class": "ReplicatedStorage",
+ "name": "ReplicatedStorage",
+ "properties": {
+  "Archivable": true,
+  "Capabilities": {
+   "type": "SecurityCapabilities",
+   "value": ""
+  },
+  "Sandboxed": false,
+  "archivable": true,
+  "className": "ReplicatedStorage"
+ }
+}
