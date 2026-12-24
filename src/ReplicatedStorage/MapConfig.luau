@@ -1,6 +1,8 @@
 -- Every map: who it is for and how it is lit. The model with the same key is in ServerStorage.Maps.
--- Size is how many fighters bots fill it up to, Max how many people fit. Goals and RoundTime replace a mode's own.
--- Hunt is how often a bot with nothing to do walks toward an enemy, so big maps do not go quiet.
+-- Min is how many people should be in the server before it is picked, Max how many fit in a round.
+-- Goals and RoundTime replace a mode's own.
+-- Size and Hunt are only for test bots: how many fighters they fill it up to, and how often an idle one goes looking
+-- for an enemy.
 -- Look is applied on each player's screen by MapLook. At clock time 12 the sun stands over the side of a map,
 -- never over an end, so no team has to fight into the glare; Latitude sets how high it is.
 local rgb = Color3.fromRGB
@@ -13,7 +15,7 @@ end
 return {
 	-- medium: scrap canyon at sunset
 	Coinfall = {
-		Name = "Coinfall", Size = 8, Max = 12, Hunt = 0.35,
+		Name = "Coinfall", Min = 0, Max = 12, Size = 8, Hunt = 0.35,
 		Modes = { ["Free-For-All"] = true, ["Team Deathmatch"] = true, ["Gun Game"] = true },
 		Goals = { ["Team Deathmatch"] = 50 },
 		Look = {
@@ -28,7 +30,7 @@ return {
 	},
 	-- big: a whole town on a clear morning
 	HollowRow = {
-		Name = "Hollow Row", Size = 16, Max = 16, Hunt = 0.7,
+		Name = "Hollow Row", Min = 8, Max = 16, Size = 16, Hunt = 0.7,
 		Modes = { ["Team Deathmatch"] = true },
 		Goals = { ["Team Deathmatch"] = 75 }, RoundTime = 360,
 		Look = {

@@ -2,7 +2,7 @@
 
 All notable changes to the game and this repo. Newest first. "Place version" is the Studio version the entry matches.
 
-## [Unreleased]: engineering pass (built on place version 26, not saved or published yet)
+## [Unreleased]: engineering pass (place version 62, plus the change to bots, which is not saved yet)
 
 Full list with reasons: [fix log](docs/FIX_LOG.md).
 
@@ -24,14 +24,16 @@ Full list with reasons: [fix log](docs/FIX_LOG.md).
 - Saved settings, loadout, stats, XP and levels.
 - Touch buttons for aim, sprint and crouch.
 - Joining a running round, spawn protection and bot difficulty.
-- 36 unit tests and 52 match checks.
+- 37 unit tests and 61 match checks.
 - Docs: master audit, security, performance, multiplayer test plan, fix log and production readiness.
 
 ### Changed
 - The six original guns have their own names: Ashwrit, Lastcoin, Gutterbloom, Mournline, Buzzgrave and Salt & Cinder.
 - The title is now DEADLANDS instead of BLOCK BLASTERS.
 - Hitboxes follow crouching and sliding.
-- Bots fill empty places and keep teams even: 8 fighters on Coinfall, 16 on Hollow Row.
+- Bots no longer fill matches. They are a testing tool, only in Studio, and off until switched on in the admin panel.
+- A round needs two ready players and ends when only one is left. Teams stay even by moving the newest player.
+- Hollow Row is only picked with 8 or more people in the server.
 - The camera stays in front of walls, and each life starts looking into the map.
 - Team Deathmatch goes to 50 on Coinfall and 75 on Hollow Row.
 - Weapon models are built on each client.

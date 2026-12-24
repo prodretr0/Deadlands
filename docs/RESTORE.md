@@ -1,8 +1,8 @@
 # What is in this backup, and how to restore it
 
-Source: Studio place "Arcade Shooter", place 78504500204643, built on version 26, exported 2026-12-23.
+Source: Studio place "Deadlands" (called "Arcade Shooter" before), place 78504500204643, built on version 62, exported 2026-12-24.
 
-**The changes in this export were made in Studio but not saved or published when it was taken.** The code of version 26 itself is on the branch `backup/2026-12-23`.
+**The newest change, bots only for testing, was made in Studio but not saved when this export was taken.** The rest matches version 62. The code of version 26 itself is on the branch `backup/2026-12-23`.
 
 ## What is here
 

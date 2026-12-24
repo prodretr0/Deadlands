@@ -45,6 +45,12 @@ function Rules.team(red: number, blue: number): string
 	return if red <= blue then "Red" else "Blue"
 end
 
+-- The team that should give a player to the other one, or nil if they are close enough.
+function Rules.crowded(red: number, blue: number): string?
+	if math.abs(red - blue) < 2 then return nil end
+	return if red > blue then "Red" else "Blue"
+end
+
 -- One place to spawn, from the point of view of whoever is about to use it.
 -- theirs: it belongs to the other team. seen: an enemy can see it. used: someone spawned there a moment ago.
 export type Spot = { position: Vector3, home: boolean?, theirs: boolean?, seen: boolean?, used: boolean? }

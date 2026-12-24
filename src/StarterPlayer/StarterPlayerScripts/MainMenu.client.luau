@@ -147,7 +147,7 @@ for i = 1, LOBBY_ROWS do
 		state = text(back, "", 14, WHITE, { Position = UDim2.fromOffset(210, 0), Size = UDim2.new(0, 88, 1, 0), TextXAlignment = RIGHT }),
 	}
 end
-local lobbyHint = text(lobbyCard, "BOTS FILL EMPTY SPOTS", 14, CYAN, { Position = UDim2.fromOffset(18, 176), Size = UDim2.fromOffset(304, 24) })
+local lobbyHint = text(lobbyCard, "2 PLAYERS NEEDED TO START", 14, CYAN, { Position = UDim2.fromOffset(18, 176), Size = UDim2.fromOffset(304, 24) })
 -- everyone in the server: you first, then whoever is ready
 local function showLobby()
 	local list = Players:GetPlayers()
@@ -157,7 +157,7 @@ local function showLobby()
 		if x ~= y then return x end
 		return a.DisplayName < b.DisplayName
 	end)
-	lobbyHint.Visible = #list < LOBBY_ROWS
+	lobbyHint.Visible = #list < (Match:GetAttribute("Needed") or 2)
 	lobbyCount.Text = if #list == 1 then "1 PLAYER" else `{#list} PLAYERS`
 	for i, row in lobbyRows do
 		local other = list[i]

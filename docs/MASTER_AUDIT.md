@@ -41,7 +41,7 @@ State of the whole game after the engineering pass of 2026-12-23. The first audi
 | L6 | Server wrote hit counts to predicted parts | COMPLETE AND VERIFIED | Feedback moved to the Player, which is not predicted |
 | L7 | Unused practice-dummy code | COMPLETE AND VERIFIED | Removed |
 | L8 | 32 old scripts in `ServerStorage.Archive` | NOT IMPLEMENTED | Kept on purpose. Deleting them is the owner's call. |
-| L9 | Three names in use | PARTIALLY IMPLEMENTED | The owner chose Deadlands, and the title now says it. The place itself is still called Arcade Shooter. |
+| L9 | Three names in use | COMPLETE AND VERIFIED | The title and the place are both called Deadlands. |
 | L10 | Two harmless leftover objects | NOT IMPLEMENTED | Left alone |
 
 ## System by system
