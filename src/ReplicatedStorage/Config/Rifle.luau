@@ -5,6 +5,7 @@ return {
 	RoundsPerMinute = 650,
 	Reload = 2.3, ReloadEmpty = 2.9,
 	ReadyTime = 0.25, -- from sprinting to able to shoot
+	TacReadyTime = 0.35, SlideReadyTime = 0.12,
 
 	BulletSpeed = 2200, BulletDrop = 30.4, BulletLife = 1.2,
 	Body = 27, Head = 60, Limb = 20,

@@ -62,8 +62,8 @@ local function shoot(from: Player, root: BasePart, shot: number)
 	table.insert(tracers, { pos = eye, vel = direction * Rifle.BulletSpeed, age = 0, part = piece(Vector3.new(0.05, 0.05, 6), Color3.fromRGB(255, 225, 170)), offset = muzzle - eye, ignore = { character }, mine = mine })
 	fired:Fire(from, root, muzzle)
 	if mine then
-		local tired = State.stamina(root)
-		CameraController.kick(Ballistics.recoil((root:GetAttribute("ShotIndex") or 1) :: number, (root:GetAttribute("Stance") or "Stand") :: string, root:GetAttribute("Aiming") == true, State.speed(root) > 1, tired))
+		local rested = State.fresh(root) * 100
+		CameraController.kick(Ballistics.recoil((root:GetAttribute("ShotIndex") or 1) :: number, (root:GetAttribute("Stance") or "Stand") :: string, root:GetAttribute("Aiming") == true, State.speed(root) > 1, rested))
 		GunPose.kick()
 	end
 end

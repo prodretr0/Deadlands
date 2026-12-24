@@ -113,6 +113,10 @@ local function fall(character: Model, root: BasePart)
 		end
 	end
 	copy.Parent = folder
+	-- when the server corrects the player, Roblox replays the last steps, and would throw the body back with them
+	for _, item in copy:GetDescendants() do
+		if item:IsA("BasePart") then RunService:SetPredictionMode(item, Enum.PredictionMode.Off) end
+	end
 	for _, item in copy:GetDescendants() do
 		if item:IsA("VectorForce") and item.Name == "Lift" then
 			item.Force = Vector3.new(0, (item.Parent :: BasePart).AssemblyMass * (workspace.Gravity - GRAVITY), 0)

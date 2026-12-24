@@ -4,10 +4,16 @@ return {
 	Accel = 40, Brake = 55,
 	TurnRate = 420, -- degrees a second the body can turn
 
-	StaminaMax = 100, SprintDrain = 14, StaminaRegain = 20, StaminaRest = 1.2, SprintMinimum = 10,
-	JumpHeight = 3.2, JumpCooldown = 0.6, JumpCost = 12, TakeOff = 0.1,
+	StaminaMax = 150, SprintDrain = 5, StaminaRegain = 25, StaminaRest = 1.2, SprintMinimum = 10,
+	JumpHeight = 3.2, JumpCooldown = 0.6, JumpCost = 8, TakeOff = 0.1,
 
-	SlideStart = 20.5, SlideEnd = 6, SlideTime = 0.7, SlideCooldown = 2, SlideCost = 12, SlideNeedsSpeed = 13,
+	-- tactical sprint: tap sprint twice. It drops to a normal sprint at TacReserve, so there is always some run left.
+	Tactical = 23, TacDrain = 24, TacReserve = 25, TacMinimum = 40, TacTap = 0.35,
+
+	-- dolphin dive: prone while sprinting. Its own lighter gravity makes the leap long enough to feel.
+	DiveSpeed = 26, DiveHeight = 1.8, DiveGravity = 105, DiveCost = 15, DiveNeedsSpeed = 13, DiveDown = 0.3,
+
+	SlideStart = 20.5, SlideEnd = 6, SlideTime = 0.7, SlideCooldown = 2, SlideCost = 8, SlideNeedsSpeed = 13,
 
 	CrouchTime = 0.2, ProneDown = 0.5, ProneUp = 0.55,
 	CrouchDepth = 0.9, -- how far to bend past the crouch clip. 0 gives the clip as it was made.

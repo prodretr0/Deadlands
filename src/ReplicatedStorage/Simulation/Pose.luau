@@ -233,7 +233,11 @@ local function pose(character: Model, dt: number)
 	T.Head = headTurn:Inverse() * bent * headTurn
 
 	-- arms and rifle
-	local gun, right, left = Hold.pose(root, CFrame.new(Body.eyeLocal(root)) * look, chestPart, dt)
+	-- the arms work against the legs, and the rifle bounces with each step
+	local swing = math.clamp((feet.Left.Position.Z - feet.Right.Position.Z) / 2.4, -1, 1) * (1 - drop)
+	local bounce = math.clamp(velocity.Magnitude / Config.Sprint, 0, 1) * (1 - 0.9 * attribute("AimBlend")) * (1 - slide)
+	local view = CFrame.new(Body.eyeLocal(root) + Vector3.new(0.05 * swing, 0.03 - 0.08 * math.abs(swing), 0) * bounce) * look
+	local gun, right, left = Hold.pose(root, view, chestPart, dt, swing)
 	for _, item in { { "Right", right, 1 }, { "Left", left, -1 } } :: { any } do
 		local side, hand, sign = item[1], item[2], item[3]
 		local shoulder = (chestPart * joints[side .. "Shoulder"].C0).Position

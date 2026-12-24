@@ -184,13 +184,18 @@ local function update(dt: number)
 		position = shoulder + behind * back
 	end
 	local shift, roll = Weight.update(root, yaw, eased, dt)
+	local sum = shift.X + shift.Y + shift.Z + roll
+	if sum ~= sum then -- not a number. A camera given that never moves again, so start over instead.
+		Weight.reset()
+		shift, roll = Vector3.zero, 0
+	end
 	position += CFrame.Angles(0, yaw, 0):VectorToWorldSpace(shift)
 	local lean = (root:GetAttribute("Lean") or 0) :: number
 	camera.CFrame = CFrame.new(position) * look.Rotation * CFrame.Angles(0, 0, -math.rad(Movement.LeanAngle) * 0.5 * lean * eased + roll)
 	camera.Focus = CFrame.new(eye)
 	local watch = RunService:IsStudio() and player:GetAttribute("TestCamera") -- lets a test look from elsewhere
 	if typeof(watch) == "CFrame" then camera.CFrame = watch end
-	camera.FieldOfView = Config.Fov + (Config.AimFov - Config.Fov) * aim + Config.SprintFov * Weight.running() * (1 - aim)
+	camera.FieldOfView = Config.Fov + (Config.AimFov - Config.Fov) * aim + (Config.SprintFov * Weight.running() + Config.TacFov * Weight.tactical()) * (1 - aim)
 
 	-- where a bullet from the eye has to go to land under the middle of the screen
 	local direction = look.LookVector

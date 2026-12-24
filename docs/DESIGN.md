@@ -32,7 +32,7 @@ Real players only. Test bots exist only in Studio, as you asked for Deadlands.
 ## Moving
 
 - Walk, sprint with stamina, crouch, jump, prone, lean left and right, and vault over low cover.
-- A short slide out of a sprint, since you made one. It costs stamina, and you can't shoot during it, so it gets you into cover but does not win fights.
+- A short slide out of a sprint, since you made one. It costs stamina. You can shoot and aim during it.
 - Speeding up, stopping and turning take a moment. No double jumps, slide chains or bunny hopping.
 - Sprinting lowers the gun, so you need a moment before you can shoot.
 
@@ -149,6 +149,10 @@ Each step ends with something you can play, and your OK before the next.
 - A short loading screen fetches every clip under `ReplicatedStorage.Animations` before showing the game, new clips included. A clip that fails is tried three times, and nobody waits longer than 12 seconds.
 - State that follows from a start time is worked out, not sent: stamina is a value and a time (`Simulation.State`), speed comes from velocity, and being busy is a mark instead of a new time every step. Pitch goes out 20 times a second and poses smooth it.
 - Soldiers far away or out of view are posed less often on players' machines. Zooming in counts as being closer. The server always poses everyone fully, because bullets meet that pose.
+- Tactical sprint: tap Shift twice and hold. 23 studs a second against 18.5, rifle up in the main arm, free arm swinging. It drains 24 stamina a second and drops to a normal sprint at 25 left. Letting go of Shift ends it.
+- Stamina: 150 in total. A normal sprint costs 5 a second, a jump 8, a slide 8, a dive 15.
+- Dolphin dive: the prone key while sprinting. It leaves at 26 studs a second and is over in half a second, with lighter gravity of its own, then slides down to crawling speed. Holding Shift does not get you up from prone, a new press does.
+- Loose bodies are left out of Roblox's prediction, because a correction from the server would throw them back to where they fell from.
 - Test results: `docs/TESTING.md`. Two-player test: `ServerScriptService.PairTest`.
 
 ## Yours to decide later

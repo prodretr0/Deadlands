@@ -8,6 +8,7 @@ return {
 	SwitchTime = 0.2,
 	HideHeadWithin = 1.3,
 	SprintFov = 4, -- wider while sprinting
+	TacFov = 7, -- and this much more in a tactical sprint or a dive
 	Weight = 1, -- how much steps, landings and turns move the camera. 0 turns it off.
 	DeathBack = 8, DeathUp = 1.4, -- the view of your own body
 }

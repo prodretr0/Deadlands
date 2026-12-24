@@ -27,6 +27,15 @@ function Rules.canSprint(stance: string, forward: number, stamina: number, aimin
 	return stance == "Stand" and forward > 0.3 and not aiming and stamina > (if already then 0 else Config.SprintMinimum)
 end
 
+function Rules.doubleTap(before: number, now: number): boolean
+	return now - before <= Config.TacTap
+end
+
+-- `sprinting` is whether a normal sprint is allowed right now.
+function Rules.canTac(sprinting: boolean, stamina: number, already: boolean): boolean
+	return sprinting and stamina > (if already then Config.TacReserve else Config.TacMinimum)
+end
+
 -- Input comes from players' machines, so it may be nonsense on purpose.
 function Rules.validMove(value: any): boolean
 	if typeof(value) ~= "Vector2" then return false end
@@ -45,7 +54,7 @@ end
 
 -- Which of the body's cylinders (StarterCharacter.Collider) is solid. The low one also clears walls while climbing.
 function Rules.solid(stance: string, drop: number, climbing: boolean): string
-	if climbing or drop > 0 or stance == "Prone" then return "Low" end
+	if climbing or drop > 0 or stance == "Prone" or stance == "Dive" then return "Low" end
 	return if stance == "Stand" then "Stand" else "Crouch"
 end
 

@@ -122,13 +122,20 @@ function group.SimulatePlayer(player: Player, humanoid: Humanoid, root: BasePart
 	local crouch = pressed(root, "Crouch", state(context, "CrouchAction") == true)
 	local prone = pressed(root, "Prone", state(context, "ProneAction") == true)
 	local sprintHeld = state(context, "SprintAction") == true
+	local sprintTapped = pressed(root, "Sprint", sprintHeld)
+	local tacWanted = sprintHeld and root:GetAttribute("TacWanted") == true
+	if sprintTapped then
+		if Rules.doubleTap((root:GetAttribute("SprintTapAt") or -99) :: number, now) then tacWanted = true end
+		root:SetAttribute("SprintTapAt", now)
+	end
 
 	-- 2. what was going on
 	local stance = (root:GetAttribute("Stance") or "Stand") :: string
 	local velocity = (root:GetAttribute("Velocity") or Vector3.zero) :: Vector3
 	local stamina = State.stamina(root)
 	local sprinting = root:GetAttribute("Sprinting") == true
-	local sprintedBefore, staminaBefore = sprinting, stamina
+	local tactical = root:GetAttribute("Tactical") == true
+	local sprintedBefore, staminaBefore, tacBefore = sprinting, stamina, tactical
 	local drop = (root:GetAttribute("Drop") or 0) :: number -- 0 upright, 1 lying down
 	local slideEndsAt = (root:GetAttribute("SlideEndsAt") or -99) :: number
 	local vaultEndsAt = (root:GetAttribute("VaultEndsAt") or -99) :: number
@@ -177,16 +184,21 @@ function group.SimulatePlayer(player: Player, humanoid: Humanoid, root: BasePart
 	if sliding and (now >= slideEndsAt or not grounded) then
 		stance, sliding = "Crouch", false
 	end
+	-- down, or caught on something and not falling any more
+	if stance == "Dive" and (grounded or (now - tookOffAt > 0.6 and math.abs(root.AssemblyLinearVelocity.Y) < 0.5)) then stance = "Prone" end
 	local wanted = stance
-	if prone then
+	if stance == "Dive" then
+		jump = false -- nothing to do but land
+	elseif prone then
 		wanted = if stance == "Prone" then "Crouch" else "Prone"
+		if sprinting and grounded and velocity.Magnitude >= Config.DiveNeedsSpeed and stamina >= Config.DiveCost then wanted = "Dive" end
 	elseif crouch then
 		if sprinting and grounded and velocity.Magnitude >= Config.SlideNeedsSpeed and stamina >= Config.SlideCost and now >= slideEndsAt + Config.SlideCooldown then
 			wanted = "Slide"
 		else
 			wanted = if stance == "Crouch" then "Stand" else "Crouch"
 		end
-	elseif stance ~= "Stand" and not sliding and (jump or (sprintHeld and move.Y > 0.3 and stamina > Config.SprintMinimum)) then
+	elseif stance ~= "Stand" and not sliding and (jump or ((if stance == "Prone" then sprintTapped else sprintHeld) and move.Y > 0.3 and stamina > Config.SprintMinimum)) then
 		wanted, jump = "Stand", false
 	end
 	if wanted == "Prone" and not grounded then wanted = stance end
@@ -199,14 +211,24 @@ function group.SimulatePlayer(player: Player, humanoid: Humanoid, root: BasePart
 		root:SetAttribute("SlideDirection", velocity.Unit)
 		sliding = true
 	end
+	if wanted == "Dive" and stance ~= "Dive" then
+		tookOffAt, grounded = now, false
+		stamina -= Config.DiveCost
+		tiredAt = now
+		velocity = velocity.Unit * Momentum.dive(velocity.Magnitude)
+		root.AssemblyLinearVelocity = velocity
+	end
 	stance = wanted
-	drop = toward(drop, if stance == "Prone" then 1 else 0, dt / (if stance == "Prone" then Config.ProneDown else Config.ProneUp))
+	local diving = stance == "Dive"
+	drop = toward(drop, if stance == "Prone" or diving then 1 else 0, dt / (if diving then Config.DiveDown elseif stance == "Prone" then Config.ProneDown else Config.ProneUp))
 	local low = toward((root:GetAttribute("Low") or 0) :: number, if stance == "Crouch" then 1 else 0, dt / Config.CrouchTime)
 	local slideBlend = toward((root:GetAttribute("SlideBlend") or 0) :: number, if sliding then 1 else 0, dt / 0.15)
 
 	-- 5. aiming and leaning
-	local aiming = state(context, "AimAction") == true and not sliding and (drop == 0 or drop == 1) and (root:GetAttribute("ReloadEndsAt") or 0) == 0
+	local aiming = state(context, "AimAction") == true and not diving and (drop == 0 or drop == 1) and (root:GetAttribute("ReloadEndsAt") or 0) == 0
 	sprinting = sprintHeld and grounded and drop == 0 and Rules.canSprint(stance, move.Y, stamina, aiming, sprinting)
+	tactical = tacWanted and Rules.canTac(sprinting, stamina, tactical)
+	if tacBefore and sprinting and not tactical then tacWanted = false end -- run out: tap twice again once rested
 	local lean = 0
 	if stance ~= "Prone" and not sliding and not sprinting and grounded and drop == 0 then
 		if state(context, "LeanLeftAction") == true then lean -= 1 end
@@ -224,6 +246,7 @@ function group.SimulatePlayer(player: Player, humanoid: Humanoid, root: BasePart
 		elseif stance == "Crouch" then Config.Crouch
 		elseif aiming then Config.Aim
 		elseif lean ~= 0 then Config.LeanWalk
+		elseif tactical then Config.Tactical
 		elseif sprinting then Config.Sprint
 		else Config.Walk
 	if sliding then
@@ -268,7 +291,13 @@ function group.SimulatePlayer(player: Player, humanoid: Humanoid, root: BasePart
 
 	-- the legs would pull the body straight back to the floor, so hold the jump until it is clear of it
 	local rising = now - tookOffAt
-	if rising < Config.TakeOff then
+	if diving then
+		-- a dive falls slower than a jump, so give back some of what the game's gravity is about to take
+		local v = root.AssemblyLinearVelocity
+		local up = if rising < Config.TakeOff then Momentum.rise(rising) else v.Y
+		root.AssemblyLinearVelocity = Vector3.new(v.X, up + (workspace.Gravity - Config.DiveGravity) * dt, v.Z)
+		if rising < Config.TakeOff then humanoid:ChangeState(Enum.HumanoidStateType.Freefall) end
+	elseif rising < Config.TakeOff then
 		local v = root.AssemblyLinearVelocity
 		root.AssemblyLinearVelocity = Vector3.new(v.X, math.sqrt(2 * workspace.Gravity * Config.JumpHeight) - workspace.Gravity * rising, v.Z)
 		humanoid:ChangeState(Enum.HumanoidStateType.Freefall)
@@ -277,15 +306,15 @@ function group.SimulatePlayer(player: Player, humanoid: Humanoid, root: BasePart
 
 	-- 8. stamina: only written when what it does changes, and worked out from then on
 	if sprintedBefore and not sprinting then tiredAt = now end
-	if sprinting ~= sprintedBefore or stamina ~= staminaBefore or staminaFrom ~= now then
+	if sprinting ~= sprintedBefore or tactical ~= tacBefore or stamina ~= staminaBefore or staminaFrom ~= now then
 		root:SetAttribute("Stamina", stamina)
 		root:SetAttribute("StaminaAt", staminaFrom)
 	end
 
 	-- 9. how high the body rides, the solid cylinder, and which way it faces
-	local solid = if drop > 0 then Config.SolidProne elseif stance == "Stand" then Config.SolidStand else Config.SolidCrouch
+	local solid = if drop > 0 or diving then Config.SolidProne elseif stance == "Stand" then Config.SolidStand else Config.SolidCrouch
 	if math.abs(root.Size.Y - solid) > 0.01 then root.Size = Vector3.new(root.Size.X, solid, root.Size.Z) end
-	humanoid.HipHeight = Config.Center + (Config.ProneCenter - Config.Center) * drop - solid / 2
+	humanoid.HipHeight = Config.Center + (Config.ProneCenter - Config.Center) * (if diving then 1 else drop) - solid / 2
 	shape(root, stance, drop, now < vaultEndsAt)
 	local facing = Vector3.new(root.CFrame.LookVector.X, 0, root.CFrame.LookVector.Z)
 	if facing.Magnitude > 0.01 then
@@ -301,6 +330,8 @@ function group.SimulatePlayer(player: Player, humanoid: Humanoid, root: BasePart
 	root:SetAttribute("Stance", stance)
 	root:SetAttribute("Velocity", velocity)
 	root:SetAttribute("Sprinting", sprinting)
+	root:SetAttribute("Tactical", tactical)
+	root:SetAttribute("TacWanted", tacWanted)
 	root:SetAttribute("Drop", drop)
 	root:SetAttribute("Low", low)
 	root:SetAttribute("SlideBlend", slideBlend)

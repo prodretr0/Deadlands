@@ -11,7 +11,7 @@ local State = require(script.Parent:WaitForChild("State"))
 
 local group = {}
 local BOOL = Enum.InputActionType.Bool
-local BUSY = -1 -- in ReadyAt while the hands are busy, instead of a new time every step
+local BUSY, BUSY_TAC = -1, -2 -- in ReadyAt while the hands are busy, instead of a new time every step
 
 group.Actions = {
 	{ Name = "FireAction", Type = BOOL, Keys = { Enum.KeyCode.MouseLeftButton, Enum.KeyCode.ButtonR2 } },
@@ -62,17 +62,18 @@ function group.SimulatePlayer(player: Player, humanoid: Humanoid, root: BasePart
 	local reload = pressed(root, "Reload", held(context, "ReloadAction"))
 	if pressed(root, "Mode", held(context, "ModeAction")) then auto = not auto end
 
-	-- the hands are busy while running, sliding, climbing, or getting up and down
+	-- the hands are busy while running, diving, climbing, or getting up and down
 	local drop = (root:GetAttribute("Drop") or 0) :: number
 	local busy = root:GetAttribute("Sprinting") == true
-		or root:GetAttribute("Stance") == "Slide"
+		or root:GetAttribute("Stance") == "Dive"
 		or now < ((root:GetAttribute("VaultEndsAt") or -99) :: number)
 		or (drop > 0 and drop < 1)
 	if busy then
-		readyAt = BUSY
+		readyAt = if root:GetAttribute("Tactical") == true then BUSY_TAC else BUSY
 		reloadEndsAt = 0 -- given up. No rounds have moved yet.
-	elseif readyAt == BUSY then
-		readyAt = now - dt + Rifle.ReadyTime -- counted from the last busy step
+	elseif readyAt == BUSY or readyAt == BUSY_TAC then
+		-- counted from the last busy step. Dropping into a slide brings the rifle up at once.
+		readyAt = now - dt + (if root:GetAttribute("Stance") == "Slide" then Rifle.SlideReadyTime elseif readyAt == BUSY_TAC then Rifle.TacReadyTime else Rifle.ReadyTime)
 	end
 
 	if reloadEndsAt > 0 and now >= reloadEndsAt then

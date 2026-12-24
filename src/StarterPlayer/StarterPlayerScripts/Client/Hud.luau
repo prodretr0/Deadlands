@@ -14,7 +14,7 @@ local WHITE, WARN, KILL = Color3.fromRGB(236, 238, 235), Color3.fromRGB(240, 176
 local QUIET_AFTER = 4
 local FONT = Font.fromEnum(Enum.Font.BuilderSansMedium)
 local KEYS = {
-	{ "W A S D", "Move" }, { "Shift", "Sprint" }, { "C", "Crouch, or slide while sprinting" }, { "Z", "Lie down" },
+	{ "W A S D", "Move" }, { "Shift", "Sprint" }, { "Shift twice", "Tactical sprint" }, { "C", "Crouch, or slide while sprinting" }, { "Z", "Lie down, or dive while sprinting" },
 	{ "Space", "Jump, climb a low wall, or stand up" }, { "Q / E", "Lean" }, { "Right mouse", "Aim" }, { "Left mouse", "Fire" },
 	{ "R", "Reload" }, { "X", "Automatic or single shots" }, { "V", "First or third person" }, { "F1", "Show or hide this list" },
 }
@@ -105,17 +105,17 @@ function Hud.Start()
 		local function number(name: string): number return (root:GetAttribute(name) or 0) :: number end
 		local now = os.clock()
 		local pose = (root:GetAttribute("Stance") or "Stand") :: string
-		local stamina, ammo, reloading = State.stamina(root), number("Ammo"), number("ReloadEndsAt") > 0
+		local fresh, ammo, reloading = State.fresh(root), number("Ammo"), number("ReloadEndsAt") > 0
 		local bag = (root:GetAttribute("Pouch") or "") :: string
 		local auto = root:GetAttribute("Auto") ~= false
 
 		-- anything that changes wakes the HUD for a few seconds
-		local key = pose .. bag .. tostring(auto) .. tostring(stamina >= 99.9) .. ammo .. tostring(reloading)
-		if key ~= last or stamina < 99.9 then last, changedAt = key, now end
+		local key = pose .. bag .. tostring(auto) .. tostring(fresh >= 0.999) .. ammo .. tostring(reloading)
+		if key ~= last or fresh < 0.999 then last, changedAt = key, now end
 		status.GroupTransparency = math.clamp((now - changedAt - QUIET_AFTER) / 0.5, 0, 1)
-		stance.Text = if pose == "Stand" then "Standing" elseif pose == "Crouch" then "Crouched" elseif pose == "Prone" then "Lying down" else "Sliding"
-		fill.Size = UDim2.fromScale(math.clamp(stamina / 100, 0, 1), 1)
-		fill.BackgroundColor3 = if stamina < 25 then WARN else WHITE
+		stance.Text = if pose == "Stand" then "Standing" elseif pose == "Crouch" then "Crouched" elseif pose == "Prone" then "Lying down" elseif pose == "Dive" then "Diving" else "Sliding"
+		fill.Size = UDim2.fromScale(fresh, 1)
+		fill.BackgroundColor3 = if fresh < 0.25 then WARN else WHITE
 		mode.Text = if auto then "Auto" else "Single"
 		local list = string.split(bag, ",")
 		for i, item in slots do
@@ -126,7 +126,7 @@ function Hud.Start()
 		hint.Text = if reloading then "" elseif ammo == 0 then (if bag == "" then "No magazines left" else "Empty. Press R") elseif ammo <= 8 then "Magazine nearly empty" else ""
 
 		local aim = number("AimBlend")
-		local show = aim < 0.5 and root:GetAttribute("Sprinting") ~= true and pose ~= "Slide" and not reloading
+		local show = aim < 0.5 and root:GetAttribute("Sprinting") ~= true and pose ~= "Dive" and not reloading
 		local camera = workspace.CurrentCamera
 		local gap = math.tan(math.rad(Weapon.spread(root))) / math.tan(math.rad(camera.FieldOfView / 2)) * camera.ViewportSize.Y / 2 + 4
 		for _, item in ticks do
