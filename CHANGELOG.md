@@ -2,6 +2,22 @@
 
 Newest first. For the retired arcade game, see [its own changelog](https://github.com/prodretr0/Deadlands/blob/dbcc338/CHANGELOG.md).
 
+## 2026-12-24: tactical sprint and dolphin dive
+
+**Added**
+- Tactical sprint: tap Shift twice and hold. The rifle goes up in one arm, the other swings, and the camera gets a wider view and heavier steps.
+- Dolphin dive: press Z while sprinting to leap forward and slide into lying down
+- You can shoot and aim while sliding
+
+**Changed**
+- Stamina is 150, up from 100. Sprinting costs 5 a second instead of 14, and jumps and slides cost 8 instead of 12. Tactical sprint is now the main drain, at 24 a second.
+- The rifle bounces more with each step
+- Holding Shift no longer gets you up from lying down. Press it again, or jump.
+
+**Fixed**
+- One frame of zero length could leave the camera stuck for good, even after coming back to life
+- Loose bodies jumped when the server corrected the player
+
 ## 2026-12-24: loading screen and lighter networking
 
 **Added**

@@ -1,5 +1,5 @@
 {
- "scriptCount": 54,
+ "scriptCount": 56,
  "scripts": [
   {
    "file": "src/ReplicatedFirst/Loading.client.luau",
@@ -12,22 +12,22 @@
    "file": "src/ReplicatedStorage/Config/Camera.luau",
    "instancePath": "game.ReplicatedStorage.Config.Camera",
    "class": "ModuleScript",
-   "bytes": 488,
-   "sha256": "c6dd744c8dc2d8aa26e3b809af99d0c1e899bac059e09f07c9950af4fb9eaf83"
+   "bytes": 554,
+   "sha256": "150cf7e2f4e67316bf373081a259f52adee7589460c41a24e3d1177a683fdcae"
   },
   {
    "file": "src/ReplicatedStorage/Config/Movement.luau",
    "instancePath": "game.ReplicatedStorage.Config.Movement",
    "class": "ModuleScript",
-   "bytes": 1454,
-   "sha256": "a572bf58e9361d18f308e81d1b298b56884e4c0df7e28372540b7361e02fa31b"
+   "bytes": 1856,
+   "sha256": "59991cafff3d3fb28954922fcefc2bf5eca766975faf8ca234b3487c21626beb"
   },
   {
    "file": "src/ReplicatedStorage/Config/Rifle.luau",
    "instancePath": "game.ReplicatedStorage.Config.Rifle",
    "class": "ModuleScript",
-   "bytes": 771,
-   "sha256": "a24d41df87d323cf6a56fb8e4303c85581346010a1d25da7f1a6c3a8557653df"
+   "bytes": 816,
+   "sha256": "889a9a67780b66b9174a0a2c5113153a5b969fe54378bb66b25b7dedcd50b10d"
   },
   {
    "file": "src/ReplicatedStorage/Config/Sounds.luau",
@@ -75,15 +75,15 @@
    "file": "src/ReplicatedStorage/Rules/MomentumRules.luau",
    "instancePath": "game.ReplicatedStorage.Rules.MomentumRules",
    "class": "ModuleScript",
-   "bytes": 1113,
-   "sha256": "1fa5f51df7579127f742db4abdcc83d223d7731072e4cc4b5ab7dd0a74fec65b"
+   "bytes": 1477,
+   "sha256": "c1452dc88b1770fa469e4c3aca7a2c1d0376410759a1334458f12187fcc97191"
   },
   {
    "file": "src/ReplicatedStorage/Rules/MovementRules.luau",
    "instancePath": "game.ReplicatedStorage.Rules.MovementRules",
    "class": "ModuleScript",
-   "bytes": 2393,
-   "sha256": "d23e9554e025f672de5d0745e2d270f6bb440703f4063cc364bd674517905276"
+   "bytes": 2765,
+   "sha256": "1df7d1e9944843aca75fc7e40db2ef0fa3f4f09c08820204a5bc2061b4abee37"
   },
   {
    "file": "src/ReplicatedStorage/Rules/Rewind.luau",
@@ -103,8 +103,8 @@
    "file": "src/ReplicatedStorage/Rules/SyncRules.luau",
    "instancePath": "game.ReplicatedStorage.Rules.SyncRules",
    "class": "ModuleScript",
-   "bytes": 1429,
-   "sha256": "c345be933d3c93469585a3f65be5f74d08ad7db80d5704380aaf6ad2cabf05fd"
+   "bytes": 1489,
+   "sha256": "4c79edfd52ca4cb63c2f0e0be1e3080ce45588a19225479e26b12184290a4c0c"
   },
   {
    "file": "src/ReplicatedStorage/Simulation/Body.luau",
@@ -132,8 +132,8 @@
    "file": "src/ReplicatedStorage/Simulation/Hold.luau",
    "instancePath": "game.ReplicatedStorage.Simulation.Hold",
    "class": "ModuleScript",
-   "bytes": 3808,
-   "sha256": "2af9d66a5c3c32508f9c14bccc576ba982ec67b9f674eded91c877e2f2b21d7c"
+   "bytes": 4637,
+   "sha256": "2acaa8da027323dc26f0cd719794f878692b6691916a53d7956ecef329c866ed"
   },
   {
    "file": "src/ReplicatedStorage/Simulation/init.luau",
@@ -146,15 +146,15 @@
    "file": "src/ReplicatedStorage/Simulation/Movement.luau",
    "instancePath": "game.ReplicatedStorage.Simulation.Movement",
    "class": "ModuleScript",
-   "bytes": 17236,
-   "sha256": "8f7296ed836f00c5179a933a50972aa79d86f42d1da31b17c3b485d27531f0ae"
+   "bytes": 19172,
+   "sha256": "eedbd9cacaa01a14d91ee7ed33d93952a1870e5b64dac9bacd160020ebfbcfb9"
   },
   {
    "file": "src/ReplicatedStorage/Simulation/Pose.luau",
    "instancePath": "game.ReplicatedStorage.Simulation.Pose",
    "class": "ModuleScript",
-   "bytes": 16779,
-   "sha256": "6f32a10f48cce796abb4c643383ad4d27e97241f5353739f0cffa514946758ac"
+   "bytes": 17168,
+   "sha256": "7fe4f68f5b71187a8e7b92cb1f4e45e4d95078ba4323c1379919141323dab602"
   },
   {
    "file": "src/ReplicatedStorage/Simulation/Server.server.luau",
@@ -168,15 +168,15 @@
    "file": "src/ReplicatedStorage/Simulation/State.luau",
    "instancePath": "game.ReplicatedStorage.Simulation.State",
    "class": "ModuleScript",
-   "bytes": 655,
-   "sha256": "1fd9da9d7114f186199e4666228ae397237c0771213b0744bc2bc769fbadaf31"
+   "bytes": 939,
+   "sha256": "60769ef2d5aa3aae67a2ddfb180779a485f2ce6cfec75ef5d647b2e6bd9b2a6d"
   },
   {
    "file": "src/ReplicatedStorage/Simulation/Weapon.luau",
    "instancePath": "game.ReplicatedStorage.Simulation.Weapon",
    "class": "ModuleScript",
-   "bytes": 5625,
-   "sha256": "82554e5106140402d8e0d421eb06c8986fd6aa646535fcabb64fcb56adaf3f1f"
+   "bytes": 5900,
+   "sha256": "bf89395029b73d30277cfe35c82d8e624729e5a180f86541dd130ffe90ccff1b"
   },
   {
    "file": "src/ServerScriptService/PairTest.server.luau",
@@ -238,8 +238,8 @@
    "file": "src/ServerStorage/UnitTest/Cases/MovementRules_Test.luau",
    "instancePath": "game.ServerStorage.UnitTest.Cases.MovementRules_Test",
    "class": "ModuleScript",
-   "bytes": 2763,
-   "sha256": "6be2154320e6d8178b07e5ad9526b0250ad213eaf2a9877d9f8094e19e25bd0c"
+   "bytes": 2796,
+   "sha256": "da90fe7420edcc89c564a614c6d435ba54f210a665ffdd89703092f718ab3b03"
   },
   {
    "file": "src/ServerStorage/UnitTest/Cases/Rewind_Test.luau",
@@ -261,6 +261,20 @@
    "class": "ModuleScript",
    "bytes": 1603,
    "sha256": "8ca9e4b684264c845e4b14aecbc464ae92e6f2e54a1835bff16fecb35aa503c5"
+  },
+  {
+   "file": "src/ServerStorage/UnitTest/Cases/Tactical_Test.luau",
+   "instancePath": "game.ServerStorage.UnitTest.Cases.Tactical_Test",
+   "class": "ModuleScript",
+   "bytes": 1759,
+   "sha256": "23d451ec530613a6e982cb5c3ef0b72222cc2d9751cc1107e64d216a18dac0ce"
+  },
+  {
+   "file": "src/ServerStorage/UnitTest/Cases/Weight_Test.luau",
+   "instancePath": "game.ServerStorage.UnitTest.Cases.Weight_Test",
+   "class": "ModuleScript",
+   "bytes": 606,
+   "sha256": "bccf67431df84d5a055961767b9d1d5caa7c52e978e6e60a525932e8183942d5"
   },
   {
    "file": "src/ServerStorage/UnitTest/Drive.luau",
@@ -294,8 +308,8 @@
    "file": "src/StarterPlayer/StarterPlayerScripts/Client/CameraController.luau",
    "instancePath": "game.StarterPlayer.StarterPlayerScripts.Client.CameraController",
    "class": "ModuleScript",
-   "bytes": 10078,
-   "sha256": "72ea7e706f7825f5699cae90ee65ca8fb544d5e5ec5d123752d142235941a645"
+   "bytes": 10317,
+   "sha256": "f2e3d423db659514cbe9f7bfa0e8bd089baa60a81513d87c3e3532bf08347480"
   },
   {
    "file": "src/StarterPlayer/StarterPlayerScripts/Client/FairCorners.luau",
@@ -315,15 +329,15 @@
    "file": "src/StarterPlayer/StarterPlayerScripts/Client/GunPose.luau",
    "instancePath": "game.StarterPlayer.StarterPlayerScripts.Client.GunPose",
    "class": "ModuleScript",
-   "bytes": 5848,
-   "sha256": "9d081afbdd3dc43373a9f19b69287611bc2126c84a92f1bfa3f61a0b0951c93f"
+   "bytes": 6267,
+   "sha256": "a95cd08533146b15d683f487c21ab05b3330d9ade4a573def11285d1e5a6efd2"
   },
   {
    "file": "src/StarterPlayer/StarterPlayerScripts/Client/Hud.luau",
    "instancePath": "game.StarterPlayer.StarterPlayerScripts.Client.Hud",
    "class": "ModuleScript",
-   "bytes": 8690,
-   "sha256": "602c1a3ded60fda9fdc88191d01b4b4d83bc9ddfde1dddb198da20fd4b03e176"
+   "bytes": 8756,
+   "sha256": "de467b7794f692cfb5da1ab0f8fb5c96b7198da2a077eb7ab03a7a08a263caa1"
   },
   {
    "file": "src/StarterPlayer/StarterPlayerScripts/Client/Hurt.luau",
@@ -343,29 +357,29 @@
    "file": "src/StarterPlayer/StarterPlayerScripts/Client/Ragdoll.luau",
    "instancePath": "game.StarterPlayer.StarterPlayerScripts.Client.Ragdoll",
    "class": "ModuleScript",
-   "bytes": 8356,
-   "sha256": "901658e83a3bac7efcd7117d69338c73a6381af697f708596d1e1a3f2c24dd12"
+   "bytes": 8609,
+   "sha256": "f4efc059ec28169907720517981686f7b0399d0c350deaafadb1433f3a92d88a"
   },
   {
    "file": "src/StarterPlayer/StarterPlayerScripts/Client/ShotEffects.luau",
    "instancePath": "game.StarterPlayer.StarterPlayerScripts.Client.ShotEffects",
    "class": "ModuleScript",
-   "bytes": 5572,
-   "sha256": "82f2d06ea220fee514ed01b7bec224893b2e3838ee35c140122925e396f1613a"
+   "bytes": 5578,
+   "sha256": "0e6b9caccd35ac529e5cdcd6a2099e3d5c8a3072862b448a1ea04380550dcdec"
   },
   {
    "file": "src/StarterPlayer/StarterPlayerScripts/Client/Sounds.luau",
    "instancePath": "game.StarterPlayer.StarterPlayerScripts.Client.Sounds",
    "class": "ModuleScript",
-   "bytes": 6396,
-   "sha256": "0974d4acbd059ddaf21c409cf8f5a2c61e1623e6b02673bcc01607e16c085e46"
+   "bytes": 6417,
+   "sha256": "8a91d336cdd3b8e71a58e7ea0747e5d107556c840b5423471300bb83ecdb1aa7"
   },
   {
    "file": "src/StarterPlayer/StarterPlayerScripts/Client/Weight.luau",
    "instancePath": "game.StarterPlayer.StarterPlayerScripts.Client.Weight",
    "class": "ModuleScript",
-   "bytes": 2921,
-   "sha256": "7906d4fc6c3a9075645e3c45b344a2cb297291321207c57f438fa410d43a117f"
+   "bytes": 3642,
+   "sha256": "7c4268f78246617c04c1f45b99f960714eb7c0a29ca550d4314e7c4ee11568a9"
   },
   {
    "file": "src/StarterPlayer/StarterPlayerScripts/PairTestClient.client.luau",

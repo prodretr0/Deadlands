@@ -18,7 +18,8 @@ type Arm = { upper: BasePart, lower: BasePart, upperC1: CFrame, lowerC1: CFrame,
 local view: Model? = nil
 local arms: { Arm } = {}
 local owner: Instance? = nil
-local stride, kick, sway, dip = 0, 0, Vector2.zero, 0
+local kick, sway, dip = 0, Vector2.zero, 0
+local moving = 0
 local lastLook = CFrame.identity
 local magazine: Weld?, magazineHome = nil, CFrame.identity
 local dot: BasePart? = nil
@@ -75,10 +76,15 @@ local function update(dt: number)
 	local function number(name: string): number return (root:GetAttribute(name) or 0) :: number end
 	local aim, speed = number("AimBlend"), State.speed(root)
 	local calm = 1 - 0.92 * aim
-	stride += speed * dt * 1.45
-	local walk = math.clamp(speed / 17, 0, 1)
-	local bob = Vector3.new(math.sin(stride) * 0.05, -math.abs(math.cos(stride)) * 0.05, 0) * walk * calm
-	local tired = 1 - State.stamina(root) / 100
+	local stance = root:GetAttribute("Stance")
+	local step, still = Weight.stride(), stance == "Slide" or stance == "Dive"
+	local walk = if still then 0 else math.clamp(speed / 17, 0, 1) * (1 + 0.5 * Weight.tactical())
+	moving += (walk - moving) * (1 - math.exp(-10 * dt))
+	-- drops onto each footfall and springs back off it, tipping from side to side
+	local hop = math.abs(math.sin(step)) - 0.6
+	local bob = Vector3.new(math.sin(step) * 0.065, hop * 0.095, 0) * moving * calm
+	local tip = CFrame.Angles(hop * 0.03 * moving * calm, 0, -math.sin(step) * 0.035 * moving * calm)
+	local tired = 1 - State.fresh(root)
 	local clock = os.clock()
 	local breath = Vector2.new(math.sin(clock * 0.9), math.sin(clock * 1.7)) * (0.004 + 0.01 * tired) * calm
 	local turned = lastLook:ToObjectSpace(camera.CFrame).LookVector
@@ -93,8 +99,8 @@ local function update(dt: number)
 	wasGrounded = grounded
 	dip *= math.exp(-8 * dt)
 
-	local eye = camera.CFrame * CFrame.new(bob - Vector3.new(0, dip * calm, 0) + Weight.push * calm) * CFrame.Angles(breath.Y + sway.Y, breath.X - sway.X, 0)
-	local gun, right, left = Hold.pose(root, eye, eye * CFrame.new(0, -1, 0.9), dt)
+	local eye = camera.CFrame * CFrame.new(bob - Vector3.new(0, dip * calm, 0) + Weight.push * calm) * CFrame.Angles(breath.Y + sway.Y, breath.X - sway.X, 0) * tip
+	local gun, right, left = Hold.pose(root, eye, eye * CFrame.new(0, -1, 0.9), dt, math.sin(step))
 	-- straight back when aiming, so the dot stays in the middle
 	local push = CFrame.new(0, 0, 0.09 * kick) * CFrame.Angles(math.rad(1.6) * kick * (1 - aim), 0, 0)
 	local moved = gun * push

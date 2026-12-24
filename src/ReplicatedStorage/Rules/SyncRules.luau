@@ -8,8 +8,8 @@ local Rules = {}
 Rules.PITCH_RATE = 20 -- times a second. Poses smooth it out.
 
 -- Stamina now, from what it was at `at`. Sent only when sprinting starts or stops, or something costs stamina.
-function Rules.stamina(value: number, at: number, sprinting: boolean, tiredAt: number, now: number): number
-	if sprinting then return math.max(value - Config.SprintDrain * math.max(now - at, 0), 0) end
+function Rules.stamina(value: number, at: number, sprinting: boolean, tiredAt: number, now: number, tactical: boolean?): number
+	if sprinting then return math.max(value - (if tactical then Config.TacDrain else Config.SprintDrain) * math.max(now - at, 0), 0) end
 	local rested = now - math.max(at, tiredAt + Config.StaminaRest)
 	return math.min(value + Config.StaminaRegain * math.max(rested, 0), Config.StaminaMax)
 end

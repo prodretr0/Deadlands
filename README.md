@@ -9,6 +9,8 @@ A boots-on-the-ground squad shooter for Roblox that mixes first and third person
 ## What works now
 
 - **Movement:** walk, sprint with stamina, crouch, lie down, slide, jump, lean, and climb over low walls
+- **Tactical sprint and dolphin dive:** a faster run with the rifle held up, and a leap from a sprint straight to the ground
+- **Shooting on the move:** fire and aim during a slide
 - **Momentum:** jumps keep their speed, landings cost some, and running at a wall carries you over it faster
 - **Two cameras:** over the shoulder while moving, down the sights when aiming, or first person all the time
 - **Fair corners:** in third person, an enemy your soldier could not see is hidden on your screen
@@ -22,6 +24,10 @@ A boots-on-the-ground squad shooter for Roblox that mixes first and third person
 |---|---|
 | ![The rifle in first person beside a wall](art/first-person.jpg) | ![Two loose bodies draped over steps](art/bodies.jpg) |
 
+| Tactical sprint | A dolphin dive, start to finish |
+|---|---|
+| ![The rifle held up in one arm while the other swings](art/tactical-sprint.jpg) | ![One soldier shown at seven moments of a dive](art/dive.jpg) |
+
 | The view when you die |
 |---|
 | ![A body on the ground with red screen edges](art/death.jpg) |
@@ -34,8 +40,9 @@ Keyboard and mouse only for now.
 |---|---|
 | W A S D | Move |
 | Shift | Sprint |
+| Shift twice, then hold | Tactical sprint |
 | C | Crouch, or slide while sprinting |
-| Z | Lie down |
+| Z | Lie down, or dive while sprinting |
 | Space | Jump, climb a low wall, or stand up |
 | Q / E | Lean |
 | Right mouse | Aim |

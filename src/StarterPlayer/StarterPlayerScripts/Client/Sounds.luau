@@ -97,7 +97,7 @@ local function follow(other: Player, dt: number)
 			memory.air = false
 			step(1)
 		end
-		if stance ~= "Slide" then
+		if stance ~= "Slide" and stance ~= "Dive" then
 			memory.far += speed * dt
 			local length = if stance == "Prone" then 1.4 elseif speed > 11 then 3.47 else 2.4
 			if speed > 0.5 and memory.far >= length then
