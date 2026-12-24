@@ -17,6 +17,7 @@ Newest first. For the retired arcade game, see [its own changelog](https://githu
 **Fixed**
 - One frame of zero length could leave the camera stuck for good, even after coming back to life
 - Loose bodies jumped when the server corrected the player
+- The free arm jittered during a tactical sprint, because its elbow flipped on every stride
 
 ## 2026-12-24: loading screen and lighter networking
 

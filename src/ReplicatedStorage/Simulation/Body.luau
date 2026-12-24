@@ -57,6 +57,18 @@ end
 Body.LEG = { upper = 1.196, lower = 1.224 }
 Body.ARM = { upper = 0.918, lower = 1.15, side = 0.18 }
 
+-- Where the elbow of a swinging arm goes: behind it, whichever way the arm points. `across` is the body's right.
+function Body.behind(shoulder: Vector3, hand: Vector3, across: Vector3): Vector3
+	return (hand - shoulder).Unit:Cross(across)
+end
+
+-- The left hand of a swinging arm, on an arc round the shoulder so the elbow keeps its bend.
+-- `swing` is 1 forward, -1 back. `middle` is the angle halfway, in degrees up from hanging straight down.
+function Body.freeHand(shoulder: Vector3, level: CFrame, middle: number, swing: number): Vector3
+	local angle = math.rad(middle + 48 * swing)
+	return shoulder + level:VectorToWorldSpace(Vector3.new(0.1 + 0.12 * swing, -math.cos(angle), -math.sin(angle)) * 1.55)
+end
+
 -- Arms hang a little outside the shoulder joint, so the elbow is found twice to allow for it.
 -- Returns frames at the shoulder and elbow joints.
 function Body.arm(shoulder: Vector3, hand: Vector3, sign: number, pole: Vector3): (CFrame, CFrame)

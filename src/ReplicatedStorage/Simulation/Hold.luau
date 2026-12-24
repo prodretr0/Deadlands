@@ -33,8 +33,8 @@ local raised: { [Instance]: number } = Keep.new()
 
 -- `view` is the eye looking along the aim, `chest` the upper torso, both in the same space.
 -- `swing` is the free arm in a tactical sprint: 1 forward, -1 back.
--- Returns the rifle's frame and where the right and left hands go.
-function Hold.pose(root: Instance, view: CFrame, chest: CFrame, dt: number, swing: number): (CFrame, Vector3, Vector3)
+-- Returns the rifle's frame, where the right and left hands go, and how free the left arm is (0 to 1).
+function Hold.pose(root: Instance, view: CFrame, chest: CFrame, dt: number, swing: number): (CFrame, Vector3, Vector3, number)
 	local now = time()
 	local aim = smooth((root:GetAttribute("AimBlend") or 0) :: number)
 	local moving = root:GetAttribute("Sprinting") == true or now < ((root:GetAttribute("VaultEndsAt") or -99) :: number)
@@ -69,11 +69,9 @@ function Hold.pose(root: Instance, view: CFrame, chest: CFrame, dt: number, swin
 	local inside = chest:PointToObjectSpace(gun.Position)
 	if inside.Z > -0.45 then gun += chest.LookVector * (inside.Z + 0.45) end
 	local support = gun:PointToWorldSpace(hand)
-	-- the free arm swings against the main one
-	support = support:Lerp(level:PointToWorldSpace(Vector3.new(-0.66, -1.2, -0.5) + Vector3.new(0.12, 0.34, -0.75) * swing), up * smooth(away))
 	-- climbing: the left hand goes down onto the wall
 	support = support:Lerp(level:PointToWorldSpace(Vector3.new(-0.5, -1.45, -1.2)), smooth(Body.climb(root)))
-	return gun, gun:PointToWorldSpace(Hold.GRIP), support
+	return gun, gun:PointToWorldSpace(Hold.GRIP), support, up * smooth(away)
 end
 
 -- How far the magazine is from its place in the rifle.
