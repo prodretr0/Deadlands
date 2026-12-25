@@ -3,9 +3,9 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
-local Rifle = require(ReplicatedStorage:WaitForChild("Config"):WaitForChild("Rifle"))
 local State = require(ReplicatedStorage:WaitForChild("Simulation"):WaitForChild("State"))
 local Weapon = require(ReplicatedStorage:WaitForChild("Simulation"):WaitForChild("Weapon"))
+local Gun = require(ReplicatedStorage:WaitForChild("Simulation"):WaitForChild("Gun"))
 
 local player = Players.LocalPlayer
 local Hud = {}
@@ -16,6 +16,7 @@ local FONT = Font.fromEnum(Enum.Font.BuilderSansMedium)
 local KEYS = {
 	{ "W A S D", "Move" }, { "Shift", "Sprint" }, { "Shift twice", "Tactical sprint" }, { "C", "Crouch, or slide while sprinting" }, { "Z", "Lie down, or dive while sprinting" },
 	{ "Space", "Jump, climb a low wall, or stand up" }, { "Q / E", "Lean" }, { "Right mouse", "Aim" }, { "Left mouse", "Fire" },
+	{ "1 / 2", "Main gun or pistol" }, { "B", "Attachments" },
 	{ "R", "Reload" }, { "X", "Automatic or single shots" }, { "V", "First or third person" }, { "F1", "Show or hide this list" },
 }
 
@@ -43,12 +44,13 @@ function Hud.Start()
 	local track = make("Frame", { Name = "Stamina", AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, 32, 1, -32), Size = UDim2.fromOffset(150, 4), BackgroundColor3 = Color3.new(), BackgroundTransparency = 0.5 }, status)
 	local fill = make("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = WHITE }, track)
 
-	-- bottom right: magazines and fire mode
+	-- bottom right: gun, fire mode and magazines
+	local title = label("", 20, { Name = "Gun", AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, -32, 1, -88) }, status)
 	local mode = label("Auto", 20, { Name = "Mode", AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, -32, 1, -64) }, status)
 	local pouch = make("Frame", { Name = "Pouch", AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, -32, 1, -32), Size = UDim2.fromOffset(120, 24), BackgroundTransparency = 1 }, status)
 	make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Right, Padding = UDim.new(0, 5), SortOrder = Enum.SortOrder.LayoutOrder }, pouch)
 	local slots = {}
-	for i = 1, Rifle.Spares do
+	for i = 1, 6 do
 		local slot = make("Frame", { LayoutOrder = i, Size = UDim2.fromOffset(12, 24), BackgroundColor3 = Color3.new(), BackgroundTransparency = 0.5 }, pouch)
 		slots[i] = { slot = slot, fill = make("Frame", { AnchorPoint = Vector2.new(0, 1), Position = UDim2.fromScale(0, 1), Size = UDim2.fromScale(1, 1), BackgroundColor3 = WHITE }, slot) }
 	end
@@ -107,26 +109,28 @@ function Hud.Start()
 		local pose = (root:GetAttribute("Stance") or "Stand") :: string
 		local fresh, ammo, reloading = State.fresh(root), number("Ammo"), number("ReloadEndsAt") > 0
 		local bag = (root:GetAttribute("Pouch") or "") :: string
-		local auto = root:GetAttribute("Auto") ~= false
+		local gun = Gun.stats(root)
+		local auto = gun.Auto and root:GetAttribute("Auto") ~= false
 
 		-- anything that changes wakes the HUD for a few seconds
-		local key = pose .. bag .. tostring(auto) .. tostring(fresh >= 0.999) .. ammo .. tostring(reloading)
+		local key = gun.Name .. pose .. bag .. tostring(auto) .. tostring(fresh >= 0.999) .. ammo .. tostring(reloading)
 		if key ~= last or fresh < 0.999 then last, changedAt = key, now end
 		status.GroupTransparency = math.clamp((now - changedAt - QUIET_AFTER) / 0.5, 0, 1)
 		stance.Text = if pose == "Stand" then "Standing" elseif pose == "Crouch" then "Crouched" elseif pose == "Prone" then "Lying down" elseif pose == "Dive" then "Diving" else "Sliding"
 		fill.Size = UDim2.fromScale(fresh, 1)
 		fill.BackgroundColor3 = if fresh < 0.25 then WARN else WHITE
+		title.Text = gun.Title
 		mode.Text = if auto then "Auto" else "Single"
 		local list = string.split(bag, ",")
 		for i, item in slots do
 			local rounds = tonumber(list[i])
 			item.slot.Visible = rounds ~= nil
-			item.fill.Size = UDim2.fromScale(1, (rounds or 0) / Rifle.Magazine)
+			item.fill.Size = UDim2.fromScale(1, (rounds or 0) / gun.Magazine)
 		end
-		hint.Text = if reloading then "" elseif ammo == 0 then (if bag == "" then "No magazines left" else "Empty. Press R") elseif ammo <= 8 then "Magazine nearly empty" else ""
+		hint.Text = if reloading then "" elseif ammo == 0 then (if bag == "" then "No magazines left" else "Empty. Press R") elseif ammo <= gun.Magazine * 0.27 then "Magazine nearly empty" else ""
 
 		local aim = number("AimBlend")
-		local show = aim < 0.5 and root:GetAttribute("Sprinting") ~= true and pose ~= "Dive" and not reloading
+		local show = aim < 0.5 and root:GetAttribute("Sprinting") ~= true and pose ~= "Dive" and not reloading and not Gun.swapping(root)
 		local camera = workspace.CurrentCamera
 		local gap = math.tan(math.rad(Weapon.spread(root))) / math.tan(math.rad(camera.FieldOfView / 2)) * camera.ViewportSize.Y / 2 + 4
 		for _, item in ticks do

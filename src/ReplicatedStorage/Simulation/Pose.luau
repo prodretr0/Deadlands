@@ -11,6 +11,7 @@ local Config = require(ReplicatedStorage:WaitForChild("Config"):WaitForChild("Mo
 local Body = require(script.Parent:WaitForChild("Body"))
 local Keep = require(ReplicatedStorage:WaitForChild("Rules"):WaitForChild("Keep"))
 local Hold = require(script.Parent:WaitForChild("Hold"))
+local Gun = require(script.Parent:WaitForChild("Gun"))
 local Sync = require(ReplicatedStorage.Rules:WaitForChild("SyncRules"))
 local Footing = require(script.Parent:WaitForChild("Footing"))
 local Clips = ReplicatedStorage:WaitForChild("Animations"):WaitForChild("Movement")
@@ -72,7 +73,7 @@ end
 ---------------------------------------------------------------- everything else, after the clips
 
 type Rig = {
-	root: BasePart, joints: { [string]: Motor6D }, base: { [Motor6D]: CFrame }, wrote: { [Motor6D]: CFrame },
+	root: BasePart, joints: { [string]: Motor6D }, base: { [Motor6D]: CFrame }, wrote: { [Motor6D]: CFrame }, grips: { [Motor6D]: CFrame },
 	yaw: number, back: number, crawl: number, footing: Footing.State, pitch: number, skipped: number, waited: number,
 	clip: { [string]: Vector3 }, jump: { [string]: Vector3 },
 }
@@ -102,7 +103,7 @@ local function rigFor(character: Model): Rig?
 		if not joint then return nil end
 		joints[name] = joint
 	end
-	local rig: Rig = { root = character:FindFirstChild("HumanoidRootPart") :: BasePart, joints = joints, base = {}, wrote = {}, yaw = 0, back = 1, crawl = 0, footing = Footing.new(), clip = {}, jump = {}, pitch = 0, skipped = 99, waited = 0 }
+	local rig: Rig = { root = character:FindFirstChild("HumanoidRootPart") :: BasePart, joints = joints, base = {}, wrote = {}, grips = {}, yaw = 0, back = 1, crawl = 0, footing = Footing.new(), clip = {}, jump = {}, pitch = 0, skipped = 99, waited = 0 }
 	rigs[character] = rig
 	return rig
 end
@@ -232,12 +233,12 @@ local function pose(character: Model, dt: number)
 	local headTurn = joints.Head.C0.Rotation
 	T.Head = headTurn:Inverse() * bent * headTurn
 
-	-- arms and rifle
+	-- arms and guns
 	-- the arms work against the legs, and the rifle bounces with each step
 	local swing = math.clamp((feet.Left.Position.Z - feet.Right.Position.Z) / 3.5, -1, 1) * (1 - drop)
 	local bounce = math.clamp(velocity.Magnitude / Config.Sprint, 0, 1) * (1 - 0.9 * attribute("AimBlend")) * (1 - slide)
 	local view = CFrame.new(Body.eyeLocal(root) + Vector3.new(0.05 * swing, 0.03 - 0.08 * math.abs(swing), 0) * bounce) * look
-	local gun, right, left, free = Hold.pose(root, view, chestPart, dt, swing)
+	local gun, right, left, free, over = Hold.pose(root, view, chestPart, dt, swing, pelvis)
 	for _, item in { { "Right", right, 1 }, { "Left", left, -1 } } :: { any } do
 		local side, hand, sign = item[1], item[2], item[3]
 		local shoulder = (chestPart * joints[side .. "Shoulder"].C0).Position
@@ -245,13 +246,21 @@ local function pose(character: Model, dt: number)
 		if sign < 0 then
 			hand = hand:Lerp(Body.freeHand(shoulder, CFrame.identity, 20, swing), free)
 			elbow = elbow:Lerp(Body.behind(shoulder, hand, Vector3.xAxis), free)
+		else
+			elbow = elbow:Lerp(Vector3.new(0.8, 1, -0.4), over) -- up and out, to reach the back
 		end
 		local upper, lower = Body.arm(shoulder, hand, sign, elbow)
 		solve(chestPart, side .. "Shoulder", upper)
 		solve(part(upper, side .. "Shoulder"), side .. "Elbow", lower)
 	end
-	local grip = joints.Waist.Part1 and joints.Waist.Part1:FindFirstChild("Hold")
-	if grip and grip:IsA("Motor6D") then grip.Transform = chestPart:ToObjectSpace(gun) end
+	local inHands = Gun.hands(root)
+	for slot in Gun.SLOTS do
+		local grip = joints.Waist.Part1 and joints.Waist.Part1:FindFirstChild("Hold" .. slot)
+		if grip and grip:IsA("Motor6D") then
+			grip.Transform = chestPart:ToObjectSpace(if slot == inHands then gun else Hold.stowed(slot, chestPart, pelvis))
+			rig.grips[grip] = grip.Transform
+		end
+	end
 
 	for name, joint in joints do
 		joint.Transform = T[name]
@@ -309,14 +318,17 @@ local function dressed(character: Model)
 		if root then root.Anchored = true end
 		if solid then for _, part in solid:GetChildren() do (part :: BasePart).CanCollide = false end end
 	end)
-	local rifle = ReplicatedStorage.Models.Rifle:Clone()
-	local joint = Instance.new("Motor6D")
-	joint.Name = "Hold"
-	joint.Part0 = chest :: BasePart
-	joint.Part1 = rifle.PrimaryPart
-	rifle:PivotTo((chest :: BasePart).CFrame)
-	rifle.Parent = character
-	joint.Parent = chest
+	local player = Players:GetPlayerFromCharacter(character)
+	for slot, name in Gun.SLOTS do
+		local model = Gun.build(name, Gun.fit(player, slot))
+		local joint = Instance.new("Motor6D")
+		joint.Name = "Hold" .. slot
+		joint.Part0 = chest :: BasePart
+		joint.Part1 = model.PrimaryPart
+		model:PivotTo((chest :: BasePart).CFrame)
+		model.Parent = character
+		joint.Parent = chest
+	end
 end
 
 function group.Start()
@@ -343,7 +355,13 @@ function group.Start()
 		for _, player in Players:GetPlayers() do
 			local character = player.Character
 			local humanoid = character and character:FindFirstChildOfClass("Humanoid")
-			if character and humanoid and humanoid.Health > 0 and character:IsDescendantOf(workspace) then update(player, character, dt) end
+			if not character or not humanoid or not character:IsDescendantOf(workspace) then continue end
+			if humanoid.Health > 0 then
+				update(player, character, dt)
+			elseif rigs[character] then
+				for joint, last in rigs[character].wrote do joint.Transform = last end
+				for joint, last in rigs[character].grips do joint.Transform = last end
+			end
 		end
 	end, Enum.StepFrequency.Hz60, 4000)
 end

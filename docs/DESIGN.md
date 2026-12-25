@@ -141,7 +141,7 @@ Each step ends with something you can play, and your OK before the next.
 - Climbing a low wall takes 0.62 seconds from standing and 0.42 at a sprint, and you leave with 85% of the speed you came in with.
 - Above walking speed, speeding up and stopping are slower than below it, so a sprint has weight.
 - The camera moves with the body: steps, landings, climbs and turns. It shifts and rolls the picture but never turns the aim, and is almost still while aiming. `Config.Camera.Weight` sets how much.
-- Dead soldiers become loose bodies made on each player's own machine. They carry on the way they were moving, plus the bullet's push, and drop the rifle. They block nothing: not players, not bullets. Six at most, gone after 20 seconds.
+- Dead soldiers become loose bodies made on each player's own machine. They carry on the way they were moving, plus the bullet's push, and drop the gun in their hands. They block nothing: not players, not bullets. Six at most, gone after 20 seconds.
 - Bodies fall under less than half of the game's gravity, which is tuned for quick jumps and dropped them too fast to see.
 - Hits show red edges and a mark toward the shooter. The edges stay while health is low.
 - The camera moves by drawing frames between steps, on every machine, so strafing is smooth.
@@ -153,6 +153,10 @@ Each step ends with something you can play, and your OK before the next.
 - Stamina: 150 in total. A normal sprint costs 5 a second, a jump 8, a slide 8, a dive 15.
 - Dolphin dive: the prone key while sprinting. It leaves at 26 studs a second and is over in half a second, with lighter gravity of its own, then slides down to crawling speed. Holding Shift does not get you up from prone, a new press does.
 - Loose bodies are left out of Roblox's prediction, because a correction from the server would throw them back to where they fell from.
+- Bullets are slow enough to see: 900 studs a second for the rifle, 600 for the pistol. Moving targets have to be led.
+- Two slots, rifle and pistol. The one not in hand rides on the back or hip, and swapping reaches for it. Reloading and swapping work while sprinting.
+- Attachments are fitted from a menu and last until the player leaves. The rifle starts with iron sights.
+- Bodies fall from the first hit of the fight. They stagger, hold the wound, reach for the ground, then give out. A hit to the head drops them at once.
 - Test results: `docs/TESTING.md`. Two-player test: `ServerScriptService.PairTest`.
 
 ## Yours to decide later

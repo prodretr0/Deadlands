@@ -1,9 +1,14 @@
 --!strict
 -- When a soldier dies, a loose copy of their body falls on this player's machine, and the real one is hidden.
+-- It falls from where it was first hit, and fights it for a moment (Reflex).
 -- The copy is only for looks: nothing on the server knows about it, and soldiers walk through it.
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local Keep = require(game:GetService("ReplicatedStorage"):WaitForChild("Rules"):WaitForChild("Keep"))
+local Gun = require(game:GetService("ReplicatedStorage"):WaitForChild("Simulation"):WaitForChild("Gun"))
+local Hold = require(game:GetService("ReplicatedStorage"):WaitForChild("Simulation"):WaitForChild("Hold"))
+
+local Reflex = require(script.Parent:WaitForChild("Reflex"))
 
 local Ragdoll = {}
 local noise = Instance.new("BindableEvent")
@@ -24,7 +29,7 @@ local HINGES: { { any } } = {
 }
 local DOWN = CFrame.Angles(0, 0, -math.pi / 2) -- turns an attachment so its axis points along the limb
 
-type Fallen = { model: Model, torso: BasePart, born: number, landed: boolean, still: boolean }
+type Fallen = { model: Model, torso: BasePart, born: number, landed: boolean, still: boolean, reflex: Reflex.State? }
 local fallen: { Fallen } = {}
 local of: { [Model]: Fallen } = Keep.new()
 
@@ -85,9 +90,34 @@ local function fall(character: Model, root: BasePart)
 		local item = copy:FindFirstChild(name)
 		if item then item:Destroy() end
 	end
+	-- the hit that began it. The last one still counts: it may have been to the head.
+	local shot = time() - ((character:GetAttribute("HurtAt") or -99) :: number) < 0.5
+	local where = if shot then (character:GetAttribute("FirstPart") or character:GetAttribute("HurtPart")) :: string else nil
+	local push = if shot then (character:GetAttribute("FirstPush") or character:GetAttribute("HurtPush") or Vector3.zero) :: Vector3 else root.CFrame.LookVector * 0.5
+	local spot = if shot then (character:GetAttribute("FirstSpot") or Vector3.zero) :: Vector3 else Vector3.zero
+	local low = ((root:GetAttribute("Drop") or 0) :: number) > 0.4 or ((root:GetAttribute("SlideBlend") or 0) :: number) > 0.5
+	local reflex = Reflex.new(copy, where, spot, push, if shot then character:GetAttribute("HurtPart") :: string? else nil, low, GRAVITY)
 	loosen(copy)
-	local hold = torso:FindFirstChild("Hold")
-	if hold then hold:Destroy() end
+	-- the gun in the hands is dropped. The other one stays on the body.
+	local inHands = Gun.hands(root)
+	local hips, arm = (copy:FindFirstChild("LowerTorso") or torso) :: BasePart, (copy:FindFirstChild("RightLowerArm") or torso) :: BasePart
+	for slot, name in Gun.SLOTS do
+		local hold, model = torso:FindFirstChild("Hold" .. slot), copy:FindFirstChild(name) :: Model?
+		if hold then hold:Destroy() end
+		local gun = model and model.PrimaryPart
+		if not model or not gun then continue end
+		if (gun.Position - torso.Position).Magnitude < 0.2 then -- never posed here: it would start inside the chest
+			local place = if slot == inHands then arm.CFrame * CFrame.new(0, -0.6, 0) else Hold.stowed(slot, torso.CFrame, hips.CFrame)
+			model:PivotTo(place * gun.CFrame:ToObjectSpace(model:GetPivot()))
+		end
+		if slot ~= inHands then
+			local weld = Instance.new("Weld")
+			local on = if slot == 1 then torso else hips
+			weld.Part0, weld.Part1, weld.C0 = on, gun, on.CFrame:ToObjectSpace(gun.CFrame)
+			weld.Parent = gun
+		end
+	end
+	local dropped = copy:FindFirstChild(Gun.SLOTS[inHands])
 	local heavy = PhysicalProperties.new(1, 0.9, 0.02, 1, 1)
 	for _, item in copy:GetDescendants() do
 		if item:IsA("Humanoid") or item:IsA("LuaSourceContainer") or item:IsA("Animator") then
@@ -96,7 +126,7 @@ local function fall(character: Model, root: BasePart)
 			item.Anchored, item.CanTouch, item.LocalTransparencyModifier = false, false, 0
 			item.CollisionGroup = "Fallen"
 			local limb = string.find(item.Name, "Upper") or string.find(item.Name, "Lower") or string.find(item.Name, "Foot") or item.Name == "Head"
-			local gun = item:FindFirstAncestor("Rifle") and math.max(item.Size.X, item.Size.Y, item.Size.Z) > 0.4
+			local gun = dropped and item.Parent == dropped and math.max(item.Size.X, item.Size.Y, item.Size.Z) > 0.4
 			item.CanCollide = (limb and not string.find(item.Name, "Joint") or gun) and true or false
 			item.CanQuery = false
 			item.CustomPhysicalProperties = heavy
@@ -104,7 +134,7 @@ local function fall(character: Model, root: BasePart)
 	end
 	-- hold some of the weight up, on every limb that is its own piece now
 	for _, item in copy:GetDescendants() do
-		if item:IsA("BasePart") and (item.CanCollide and not item:FindFirstAncestor("Rifle") or item.Name == "Root") then
+		if item:IsA("BasePart") and (item.CanCollide and not Gun.isPart(item) or item.Name == "Root" and item.Parent == dropped) then
 			local middle = Instance.new("Attachment")
 			local lift = Instance.new("VectorForce")
 			lift.Attachment0, lift.RelativeTo, lift.ApplyAtCenterOfMass = middle, Enum.ActuatorRelativeTo.World, true
@@ -125,23 +155,25 @@ local function fall(character: Model, root: BasePart)
 
 	-- keep moving the way they were going, then the bullet's push
 	local velocity = ((root:GetAttribute("Velocity") or Vector3.zero) :: Vector3) - Vector3.new(0, (root:GetAttribute("Fall") or 0) :: number, 0)
-	local shot = time() - ((root:GetAttribute("HurtAt") or -99) :: number) < 0.5
-	local push = if shot then (root:GetAttribute("HurtPush") or Vector3.zero) :: Vector3 else root.CFrame.LookVector * 0.5
-	local where = if shot then root:GetAttribute("HurtPart") else "UpperTorso"
 	for _, item in copy:GetDescendants() do
-		if item:IsA("BasePart") then item.AssemblyLinearVelocity = velocity + push * 5 end
+		if item:IsA("BasePart") then item.AssemblyLinearVelocity = velocity + push * 3 end
 	end
-	local struck = copy:FindFirstChild(tostring(where)) :: BasePart?
-	if struck then struck.AssemblyLinearVelocity += push * 22 end
-	torso.AssemblyLinearVelocity += push * 8
-	local rifle = copy:FindFirstChild("Rifle")
-	local gun = rifle and rifle:IsA("Model") and rifle.PrimaryPart
+	torso.AssemblyLinearVelocity += push * 6
+	-- pushed at the very spot, so a shot to the shoulder turns the body and one to the shin takes the leg away
+	local struck = copy:FindFirstChild(where or "UpperTorso") :: BasePart?
+	if struck then struck:ApplyImpulseAtPosition(push * struck.AssemblyMass * 20, struck.CFrame:PointToWorldSpace(spot)) end
+	if shot then
+		local last = copy:FindFirstChild(tostring(character:GetAttribute("HurtPart"))) :: BasePart?
+		if last and last ~= struck then last.AssemblyLinearVelocity += ((character:GetAttribute("HurtPush") or Vector3.zero) :: Vector3) * 10 end
+	end
+	if reflex then Reflex.begin(reflex) end
+	local gun = dropped and dropped:IsA("Model") and dropped.PrimaryPart
 	if gun then
-		gun.AssemblyLinearVelocity = velocity * 0.8 + root.CFrame.RightVector * (2 + math.random() * 4) + Vector3.new(0, 10, 0) + push * 4
-		gun.AssemblyAngularVelocity = Vector3.new(math.random() - 0.5, math.random() - 0.5, math.random() - 0.5) * 14
+		gun.AssemblyLinearVelocity = velocity * 0.8 + root.CFrame.RightVector * (2 + math.random() * 3) + Vector3.new(0, 3, 0) + push * 3
+		gun.AssemblyAngularVelocity = Vector3.new(math.random() - 0.5, math.random() - 0.5, math.random() - 0.5) * 9
 	end
 
-	local body: Fallen = { model = copy, torso = torso, born = os.clock(), landed = false, still = false }
+	local body: Fallen = { model = copy, torso = torso, born = os.clock(), landed = false, still = false, reflex = reflex }
 	table.insert(fallen, body)
 	of[character] = body
 	while #fallen > MOST do remove(1) end
@@ -166,7 +198,8 @@ local function update()
 			remove(i)
 			continue
 		end
-		if not body.landed and age > 0.2 and math.abs(body.torso.AssemblyLinearVelocity.Y) < 3 then
+		if body.reflex and not body.still then Reflex.update(body.reflex) end
+		if not body.landed and age > 0.2 and (not body.reflex or body.reflex.floor == nil or body.torso.Position.Y - body.reflex.floor < 1.3) and math.abs(body.torso.AssemblyLinearVelocity.Y) < 3 then
 			body.landed = true
 			noise:Fire("Cloth", body.torso.Position, 1.5)
 			noise:Fire("Step", body.torso.Position, 1)

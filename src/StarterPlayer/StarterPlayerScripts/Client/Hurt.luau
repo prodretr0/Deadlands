@@ -64,7 +64,7 @@ function Hurt.Start()
 		drain.Enabled = gone > 0.01 -- nothing to draw, nothing to pay for
 		drain.Saturation, drain.TintColor = -0.45 * gone, Color3.new(1, 1, 1):Lerp(Color3.fromRGB(255, 208, 200), gone)
 
-		local from, at = root and root:GetAttribute("HurtFrom"), root and root:GetAttribute("HurtAt")
+		local from, at = character and character:GetAttribute("HurtFrom"), character and character:GetAttribute("HurtAt")
 		local age = if typeof(at) == "number" then time() - at else 99
 		if typeof(from) == "Vector3" and age < MARK and root and not dead then
 			local way = workspace.CurrentCamera.CFrame:VectorToObjectSpace(from - (root :: BasePart).Position)

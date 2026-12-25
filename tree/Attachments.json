@@ -1,0 +1,896 @@
+{
+ "class": "Folder",
+ "name": "Attachments",
+ "children": [
+  {
+   "class": "Model",
+   "name": "RedDot",
+   "children": [
+    {
+     "CanQuery": false,
+     "CanCollide": false,
+     "Color": "#26282a",
+     "CFrame": [
+      0,
+      0.02,
+      0
+     ],
+     "CanTouch": false,
+     "name": "Base",
+     "Massless": true,
+     "Material": "Metal",
+     "class": "Part",
+     "Size": [
+      0.13,
+      0.05,
+      0.2
+     ]
+    },
+    {
+     "CanQuery": false,
+     "CanCollide": false,
+     "Color": "#26282a",
+     "CFrame": [
+      -0.082,
+      0.115,
+      0
+     ],
+     "CanTouch": false,
+     "name": "Left",
+     "Massless": true,
+     "Material": "Metal",
+     "class": "Part",
+     "Size": [
+      0.018,
+      0.17,
+      0.09
+     ]
+    },
+    {
+     "CanQuery": false,
+     "CanCollide": false,
+     "Color": "#26282a",
+     "CFrame": [
+      0.082,
+      0.115,
+      0
+     ],
+     "CanTouch": false,
+     "name": "Right",
+     "Massless": true,
+     "Material": "Metal",
+     "class": "Part",
+     "Size": [
+      0.018,
+      0.17,
+      0.09
+     ]
+    },
+    {
+     "CanQuery": false,
+     "CanCollide": false,
+     "Color": "#26282a",
+     "CFrame": [
+      0,
+      0.2,
+      0
+     ],
+     "CanTouch": false,
+     "name": "Top",
+     "Massless": true,
+     "Material": "Metal",
+     "class": "Part",
+     "Size": [
+      0.182,
+      0.018,
+      0.09
+     ]
+    },
+    {
+     "CanQuery": false,
+     "CanCollide": false,
+     "Color": "#9fc4c9",
+     "CFrame": [
+      0,
+      0.115,
+      0
+     ],
+     "CanTouch": false,
+     "Transparency": 0.9,
+     "name": "Glass",
+     "Massless": true,
+     "Material": "Glass",
+     "class": "Part",
+     "Size": [
+      0.146,
+      0.15,
+      0.006
+     ]
+    },
+    {
+     "CanQuery": false,
+     "CanCollide": false,
+     "Color": "#ff3c32",
+     "CFrame": [
+      0,
+      0.11,
+      -0.02
+     ],
+     "CanTouch": false,
+     "Transparency": 1,
+     "name": "Dot",
+     "Massless": true,
+     "Material": "Neon",
+     "class": "Part",
+     "Size": [
+      0.008,
+      0.008,
+      0.008
+     ]
+    }
+   ]
+  },
+  {
+   "class": "Model",
+   "name": "Scope",
+   "children": [
+    {
+     "CanQuery": false,
+     "CanCollide": false,
+     "Color": "#ff3c32",
+     "CFrame": [
+      0,
+      0.14,
+      -0.195
+     ],
+     "CanTouch": false,
+     "Transparency": 1,
+     "name": "Dot",
+     "Massless": true,
+     "Material": "Neon",
+     "class": "Part",
+     "Size": [
+      0.004,
+      0.004,
+      0.004
+     ]
+    },
+    {
+     "CanQuery": false,
+     "CanCollide": false,
+     "Color": "#000000",
+     "CFrame": [
+      0,
+      0.14,
+      -0.2
+     ],
+     "CanTouch": false,
+     "Transparency": 1,
+     "name": "LineY",
+     "attributes": {
+      "Lens": true
+     },
+     "Massless": true,
+     "Material": "Metal",
+     "class": "Part",
+     "Size": [
+      0.002,
+      0.16,
+      0.002
+     ]
+    },
+    {
+     "CanQuery": false,
+     "CanCollide": false,
+     "Color": "#000000",
+     "CFrame": [
+      0,
+      0.14,
+      -0.2
+     ],
+     "CanTouch": false,
+     "Transparency": 1,
+     "name": "LineX",
+     "attributes": {
+      "Lens": true
+     },
+     "Massless": true,
+     "Material": "Metal",
+     "class": "Part",
+     "Size": [
+      0.16,
+      0.002,
+      0.002
+     ]
+    },
+    {
+     "CanQuery": false,
+     "CanCollide": false,
+     "Color": "#46484a",
+     "CFrame": [
+      0,
+      0.27,
+      -0.05
+     ],
+     "CanTouch": false,
+     "name": "Dial",
+     "Massless": true,
+     "Material": "Metal",
+     "class": "Part",
+     "Size": [
+      0.06,
+      0.05,
+      0.07
+     ]
+    },
+    {
+     "CanQuery": false,
+     "CanCollide": false,
+     "Color": "#1c1e1f",
+     "CFrame": [
+      0,
+      0.01,
+      -0.04
+     ],
+     "CanTouch": false,
+     "name": "Mount",
+     "Massless": true,
+     "Material": "SmoothPlastic",
+     "class": "Part",
+     "Size": [
+      0.1,
+      0.05,
+      0.24
+     ]
+    },
+    {
+     "CanQuery": false,
+     "CanCollide": false,
+     "Color": "#1c1e1f",
+     "CFrame": [
+      0,
+      0.252,
+      -0.05
+     ],
+     "CanTouch": false,
+     "name": "Tube",
+     "Massless": true,
+     "Material": "SmoothPlastic",
+     "class": "Part",
+     "Size": [
+      0.064,
+      0.014,
+      0.32
+     ]
+    },
+    {
+     "CanQuery": false,
+     "CanCollide": false,
+     "Color": "#1c1e1f",
+     "CFrame": [
+      -0.056,
+      0.237,
+      -0.05,
+      0.866,
+      -0.5,
+      0,
+      0.5,
+      0.866,
+      0,
+      0,
+      0,
+      1
+     ],
+     "CanTouch": false,
+     "name": "Tube",
+     "Massless": true,
+     "Material": "SmoothPlastic",
+     "class": "Part",
+     "Size": [
+      0.064,
+      0.014,
+      0.32
+     ]
+    },
+    {
+     "CanQuery": false,
+     "CanCollide": false,
+     "Color": "#1c1e1f",
+     "CFrame": [
+      -0.097,
+      0.196,
+      -0.05,
+      0.5,
+      -0.866,
+      0,
+      0.866,
+      0.5,
+      0,
+      0,
+      0,
+      1
+     ],
+     "CanTouch": false,
+     "name": "Tube",
+     "Massless": true,
+     "Material": "SmoothPlastic",
+     "class": "Part",
+     "Size": [
+      0.064,
+      0.014,
+      0.32
+     ]
+    },
+    {
+     "CanQuery": false,
+     "CanCollide": false,
+     "Color": "#1c1e1f",
+     "CFrame": [
+      -0.112,
+      0.14,
+      -0.05,
+      0,
+      -1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "CanTouch": false,
+     "name": "Tube",
+     "Massless": true,
+     "Material": "SmoothPlastic",
+     "class": "Part",
+     "Size": [
+      0.064,
+      0.014,
+      0.32
+     ]
+    },
+    {
+     "CanQuery": false,
+     "CanCollide": false,
+     "Color": "#1c1e1f",
+     "CFrame": [
+      -0.097,
+      0.084,
+      -0.05,
+      -0.5,
+      -0.866,
+      0,
+      0.866,
+      -0.5,
+      0,
+      0,
+      0,
+      1
+     ],
+     "CanTouch": false,
+     "name": "Tube",
+     "Massless": true,
+     "Material": "SmoothPlastic",
+     "class": "Part",
+     "Size": [
+      0.064,
+      0.014,
+      0.32
+     ]
+    },
+    {
+     "CanQuery": false,
+     "CanCollide": false,
+     "Color": "#1c1e1f",
+     "CFrame": [
+      -0.056,
+      0.043,
+      -0.05,
+      -0.866,
+      -0.5,
+      0,
+      0.5,
+      -0.866,
+      0,
+      0,
+      0,
+      1
+     ],
+     "CanTouch": false,
+     "name": "Tube",
+     "Massless": true,
+     "Material": "SmoothPlastic",
+     "class": "Part",
+     "Size": [
+      0.064,
+      0.014,
+      0.32
+     ]
+    },
+    {
+     "CanQuery": false,
+     "CanCollide": false,
+     "Color": "#1c1e1f",
+     "CFrame": [
+      0,
+      0.028,
+      -0.05,
+      -1,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      1
+     ],
+     "CanTouch": false,
+     "name": "Tube",
+     "Massless": true,
+     "Material": "SmoothPlastic",
+     "class": "Part",
+     "Size": [
+      0.064,
+      0.014,
+      0.32
+     ]
+    },
+    {
+     "CanQuery": false,
+     "CanCollide": false,
+     "Color": "#1c1e1f",
+     "CFrame": [
+      0.056,
+      0.043,
+      -0.05,
+      -0.866,
+      0.5,
+      0,
+      -0.5,
+      -0.866,
+      0,
+      0,
+      0,
+      1
+     ],
+     "CanTouch": false,
+     "name": "Tube",
+     "Massless": true,
+     "Material": "SmoothPlastic",
+     "class": "Part",
+     "Size": [
+      0.064,
+      0.014,
+      0.32
+     ]
+    },
+    {
+     "CanQuery": false,
+     "CanCollide": false,
+     "Color": "#1c1e1f",
+     "CFrame": [
+      0.097,
+      0.084,
+      -0.05,
+      -0.5,
+      0.866,
+      0,
+      -0.866,
+      -0.5,
+      0,
+      0,
+      0,
+      1
+     ],
+     "CanTouch": false,
+     "name": "Tube",
+     "Massless": true,
+     "Material": "SmoothPlastic",
+     "class": "Part",
+     "Size": [
+      0.064,
+      0.014,
+      0.32
+     ]
+    },
+    {
+     "CanQuery": false,
+     "CanCollide": false,
+     "Color": "#1c1e1f",
+     "CFrame": [
+      0.112,
+      0.14,
+      -0.05,
+      0,
+      1,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "CanTouch": false,
+     "name": "Tube",
+     "Massless": true,
+     "Material": "SmoothPlastic",
+     "class": "Part",
+     "Size": [
+      0.064,
+      0.014,
+      0.32
+     ]
+    },
+    {
+     "CanQuery": false,
+     "CanCollide": false,
+     "Color": "#1c1e1f",
+     "CFrame": [
+      0.097,
+      0.196,
+      -0.05,
+      0.5,
+      0.866,
+      0,
+      -0.866,
+      0.5,
+      0,
+      0,
+      0,
+      1
+     ],
+     "CanTouch": false,
+     "name": "Tube",
+     "Massless": true,
+     "Material": "SmoothPlastic",
+     "class": "Part",
+     "Size": [
+      0.064,
+      0.014,
+      0.32
+     ]
+    },
+    {
+     "CanQuery": false,
+     "CanCollide": false,
+     "Color": "#1c1e1f",
+     "CFrame": [
+      0.056,
+      0.237,
+      -0.05,
+      0.866,
+      0.5,
+      0,
+      -0.5,
+      0.866,
+      0,
+      0,
+      0,
+      1
+     ],
+     "CanTouch": false,
+     "name": "Tube",
+     "Massless": true,
+     "Material": "SmoothPlastic",
+     "class": "Part",
+     "Size": [
+      0.064,
+      0.014,
+      0.32
+     ]
+    }
+   ]
+  },
+  {
+   "class": "Model",
+   "name": "Compensator",
+   "children": [
+    {
+     "CanQuery": false,
+     "CanCollide": false,
+     "Color": "#26282a",
+     "CFrame": [
+      0,
+      0,
+      -0.11
+     ],
+     "CanTouch": false,
+     "name": "Body",
+     "Massless": true,
+     "Material": "Metal",
+     "class": "Part",
+     "Size": [
+      0.11,
+      0.11,
+      0.22
+     ]
+    },
+    {
+     "CanQuery": false,
+     "CanCollide": false,
+     "Color": "#46484a",
+     "CFrame": [
+      0,
+      0.02,
+      -0.05
+     ],
+     "CanTouch": false,
+     "name": "Vent",
+     "Massless": true,
+     "Material": "Metal",
+     "class": "Part",
+     "Size": [
+      0.115,
+      0.05,
+      0.02
+     ]
+    },
+    {
+     "CanQuery": false,
+     "CanCollide": false,
+     "Color": "#46484a",
+     "CFrame": [
+      0,
+      0.02,
+      -0.11
+     ],
+     "CanTouch": false,
+     "name": "Vent",
+     "Massless": true,
+     "Material": "Metal",
+     "class": "Part",
+     "Size": [
+      0.115,
+      0.05,
+      0.02
+     ]
+    },
+    {
+     "CanQuery": false,
+     "CanCollide": false,
+     "Color": "#46484a",
+     "CFrame": [
+      0,
+      0.02,
+      -0.17
+     ],
+     "CanTouch": false,
+     "name": "Vent",
+     "Massless": true,
+     "Material": "Metal",
+     "class": "Part",
+     "Size": [
+      0.115,
+      0.05,
+      0.02
+     ]
+    }
+   ]
+  },
+  {
+   "class": "Model",
+   "name": "Suppressor",
+   "children": [
+    {
+     "CanQuery": false,
+     "CanCollide": false,
+     "Color": "#26282a",
+     "CFrame": [
+      0,
+      0,
+      -0.3,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "CanTouch": false,
+     "name": "Body",
+     "class": "Part",
+     "Massless": true,
+     "Material": "Metal",
+     "Shape": "Cylinder",
+     "Size": [
+      0.6,
+      0.13,
+      0.13
+     ]
+    },
+    {
+     "CanQuery": false,
+     "CanCollide": false,
+     "Color": "#46484a",
+     "CFrame": [
+      0,
+      0,
+      -0.04,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "CanTouch": false,
+     "name": "Collar",
+     "class": "Part",
+     "Massless": true,
+     "Material": "Metal",
+     "Shape": "Cylinder",
+     "Size": [
+      0.06,
+      0.14,
+      0.14
+     ]
+    }
+   ]
+  },
+  {
+   "class": "Model",
+   "name": "VerticalGrip",
+   "children": [
+    {
+     "CanQuery": false,
+     "CanCollide": false,
+     "Color": "#26282a",
+     "CFrame": [
+      0,
+      -0.02,
+      0
+     ],
+     "CanTouch": false,
+     "name": "Mount",
+     "Massless": true,
+     "Material": "Metal",
+     "class": "Part",
+     "Size": [
+      0.1,
+      0.04,
+      0.2
+     ]
+    },
+    {
+     "CanQuery": false,
+     "CanCollide": false,
+     "Color": "#26282a",
+     "CFrame": [
+      0,
+      -0.19,
+      0
+     ],
+     "CanTouch": false,
+     "name": "Handle",
+     "Massless": true,
+     "Material": "Metal",
+     "class": "Part",
+     "Size": [
+      0.1,
+      0.32,
+      0.12
+     ]
+    }
+   ]
+  },
+  {
+   "class": "Model",
+   "name": "AngledGrip",
+   "children": [
+    {
+     "CanQuery": false,
+     "CanCollide": false,
+     "Color": "#26282a",
+     "CFrame": [
+      0,
+      -0.02,
+      0
+     ],
+     "CanTouch": false,
+     "name": "Mount",
+     "Massless": true,
+     "Material": "Metal",
+     "class": "Part",
+     "Size": [
+      0.1,
+      0.04,
+      0.36
+     ]
+    },
+    {
+     "CanQuery": false,
+     "CanCollide": false,
+     "Color": "#26282a",
+     "CFrame": [
+      0,
+      -0.09,
+      0.02,
+      1,
+      0,
+      0,
+      0,
+      0.94,
+      0.342,
+      0,
+      -0.342,
+      0.94
+     ],
+     "CanTouch": false,
+     "name": "Slope",
+     "Massless": true,
+     "Material": "Metal",
+     "class": "Part",
+     "Size": [
+      0.1,
+      0.08,
+      0.36
+     ]
+    },
+    {
+     "CanQuery": false,
+     "CanCollide": false,
+     "Color": "#26282a",
+     "CFrame": [
+      0,
+      -0.09,
+      0.15
+     ],
+     "CanTouch": false,
+     "name": "Heel",
+     "Massless": true,
+     "Material": "Metal",
+     "class": "Part",
+     "Size": [
+      0.1,
+      0.12,
+      0.08
+     ]
+    }
+   ]
+  },
+  {
+   "class": "Model",
+   "name": "Magwell",
+   "children": [
+    {
+     "CanQuery": false,
+     "CanCollide": false,
+     "Color": "#46484a",
+     "CFrame": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0.97,
+      -0.242,
+      0,
+      0.242,
+      0.97
+     ],
+     "CanTouch": false,
+     "name": "Skirt",
+     "Massless": true,
+     "Material": "Metal",
+     "class": "Part",
+     "Size": [
+      0.15,
+      0.07,
+      0.22
+     ]
+    }
+   ]
+  }
+ ]
+}

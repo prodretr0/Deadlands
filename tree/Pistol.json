@@ -1,0 +1,547 @@
+{
+ "name": "Pistol",
+ "PrimaryPart": "Root",
+ "class": "Model",
+ "children": [
+  {
+   "CanQuery": false,
+   "CanCollide": false,
+   "Color": "#3a3c3f",
+   "class": "Part",
+   "CanTouch": false,
+   "Transparency": 1,
+   "name": "Root",
+   "Massless": true,
+   "Material": "Metal",
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Muzzle",
+     "CFrame": [
+      0,
+      0.16,
+      -0.72
+     ]
+    },
+    {
+     "class": "Attachment",
+     "name": "Sight",
+     "CFrame": [
+      0,
+      0.27,
+      0.02
+     ]
+    }
+   ],
+   "Size": [
+    0.1,
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "CanQuery": false,
+   "CanCollide": false,
+   "Color": "#46484a",
+   "CFrame": [
+    0,
+    0.16,
+    -0.3
+   ],
+   "CanTouch": false,
+   "class": "Part",
+   "name": "Slide",
+   "attributes": {
+    "Slide": true
+   },
+   "Massless": true,
+   "Material": "Metal",
+   "children": [
+    {
+     "Part1": "Slide",
+     "name": "Weld",
+     "Part0": "Root",
+     "class": "Weld",
+     "C0": [
+      0,
+      0.16,
+      -0.3
+     ]
+    }
+   ],
+   "Size": [
+    0.115,
+    0.14,
+    0.8
+   ]
+  },
+  {
+   "CanQuery": false,
+   "CanCollide": false,
+   "Color": "#26282a",
+   "CFrame": [
+    -0.058,
+    0.16,
+    0
+   ],
+   "CanTouch": false,
+   "class": "Part",
+   "name": "SlideGripL",
+   "attributes": {
+    "Slide": true
+   },
+   "Massless": true,
+   "Material": "Metal",
+   "children": [
+    {
+     "Part1": "SlideGripL",
+     "name": "Weld",
+     "Part0": "Root",
+     "class": "Weld",
+     "C0": [
+      -0.058,
+      0.16,
+      0
+     ]
+    }
+   ],
+   "Size": [
+    0.012,
+    0.1,
+    0.16
+   ]
+  },
+  {
+   "CanQuery": false,
+   "CanCollide": false,
+   "Color": "#26282a",
+   "CFrame": [
+    0.058,
+    0.16,
+    0
+   ],
+   "CanTouch": false,
+   "class": "Part",
+   "name": "SlideGripR",
+   "attributes": {
+    "Slide": true
+   },
+   "Massless": true,
+   "Material": "Metal",
+   "children": [
+    {
+     "Part1": "SlideGripR",
+     "name": "Weld",
+     "Part0": "Root",
+     "class": "Weld",
+     "C0": [
+      0.058,
+      0.16,
+      0
+     ]
+    }
+   ],
+   "Size": [
+    0.012,
+    0.1,
+    0.16
+   ]
+  },
+  {
+   "CanQuery": false,
+   "CanCollide": false,
+   "Color": "#26282a",
+   "CFrame": [
+    0,
+    0.165,
+    -0.7
+   ],
+   "CanTouch": false,
+   "name": "Barrel",
+   "class": "Part",
+   "Massless": true,
+   "Material": "Metal",
+   "children": [
+    {
+     "Part1": "Barrel",
+     "name": "Weld",
+     "Part0": "Root",
+     "class": "Weld",
+     "C0": [
+      0,
+      0.165,
+      -0.7
+     ]
+    }
+   ],
+   "Size": [
+    0.055,
+    0.055,
+    0.06
+   ]
+  },
+  {
+   "CanQuery": false,
+   "CanCollide": false,
+   "Color": "#26282a",
+   "CFrame": [
+    0,
+    0.055,
+    -0.27
+   ],
+   "CanTouch": false,
+   "name": "Frame",
+   "class": "Part",
+   "Massless": true,
+   "Material": "Metal",
+   "children": [
+    {
+     "Part1": "Frame",
+     "name": "Weld",
+     "Part0": "Root",
+     "class": "Weld",
+     "C0": [
+      0,
+      0.055,
+      -0.27
+     ]
+    }
+   ],
+   "Size": [
+    0.1,
+    0.08,
+    0.62
+   ]
+  },
+  {
+   "CanQuery": false,
+   "CanCollide": false,
+   "Color": "#26282a",
+   "CFrame": [
+    0,
+    -0.075,
+    -0.17
+   ],
+   "CanTouch": false,
+   "name": "Guard",
+   "class": "Part",
+   "Massless": true,
+   "Material": "Metal",
+   "children": [
+    {
+     "Part1": "Guard",
+     "name": "Weld",
+     "Part0": "Root",
+     "class": "Weld",
+     "C0": [
+      0,
+      -0.075,
+      -0.17
+     ]
+    }
+   ],
+   "Size": [
+    0.03,
+    0.02,
+    0.2
+   ]
+  },
+  {
+   "CanQuery": false,
+   "CanCollide": false,
+   "Color": "#26282a",
+   "CFrame": [
+    0,
+    -0.03,
+    -0.265
+   ],
+   "CanTouch": false,
+   "name": "GuardFront",
+   "class": "Part",
+   "Massless": true,
+   "Material": "Metal",
+   "children": [
+    {
+     "Part1": "GuardFront",
+     "name": "Weld",
+     "Part0": "Root",
+     "class": "Weld",
+     "C0": [
+      0,
+      -0.03,
+      -0.265
+     ]
+    }
+   ],
+   "Size": [
+    0.03,
+    0.09,
+    0.02
+   ]
+  },
+  {
+   "CanQuery": false,
+   "CanCollide": false,
+   "Color": "#46484a",
+   "CFrame": [
+    0,
+    -0.02,
+    -0.15,
+    1,
+    0,
+    0,
+    0,
+    0.978,
+    -0.208,
+    0,
+    0.208,
+    0.978
+   ],
+   "CanTouch": false,
+   "name": "Trigger",
+   "class": "Part",
+   "Massless": true,
+   "Material": "Metal",
+   "children": [
+    {
+     "Part1": "Trigger",
+     "name": "Weld",
+     "Part0": "Root",
+     "class": "Weld",
+     "C0": [
+      0,
+      -0.02,
+      -0.15,
+      1,
+      0,
+      0,
+      0,
+      0.978,
+      -0.208,
+      0,
+      0.208,
+      0.978
+     ]
+    }
+   ],
+   "Size": [
+    0.018,
+    0.07,
+    0.02
+   ]
+  },
+  {
+   "CanQuery": false,
+   "CanCollide": false,
+   "Color": "#786c56",
+   "CFrame": [
+    0,
+    -0.14,
+    0.045,
+    1,
+    0,
+    0,
+    0,
+    0.97,
+    -0.242,
+    0,
+    0.242,
+    0.97
+   ],
+   "CanTouch": false,
+   "name": "PistolGrip",
+   "class": "Part",
+   "Massless": true,
+   "Material": "Metal",
+   "children": [
+    {
+     "Part1": "PistolGrip",
+     "name": "Weld",
+     "Part0": "Root",
+     "class": "Weld",
+     "C0": [
+      0,
+      -0.14,
+      0.045,
+      1,
+      0,
+      0,
+      0,
+      0.97,
+      -0.242,
+      0,
+      0.242,
+      0.97
+     ]
+    }
+   ],
+   "Size": [
+    0.105,
+    0.36,
+    0.17
+   ]
+  },
+  {
+   "CanQuery": false,
+   "CanCollide": false,
+   "Color": "#26282a",
+   "CFrame": [
+    0,
+    -0.17,
+    0.055,
+    1,
+    0,
+    0,
+    0,
+    0.97,
+    -0.242,
+    0,
+    0.242,
+    0.97
+   ],
+   "CanTouch": false,
+   "name": "Magazine",
+   "class": "Part",
+   "Massless": true,
+   "Material": "Metal",
+   "children": [
+    {
+     "Part1": "Magazine",
+     "name": "Weld",
+     "Part0": "Root",
+     "class": "Weld",
+     "C0": [
+      0,
+      -0.17,
+      0.055,
+      1,
+      0,
+      0,
+      0,
+      0.97,
+      -0.242,
+      0,
+      0.242,
+      0.97
+     ]
+    }
+   ],
+   "Size": [
+    0.085,
+    0.34,
+    0.13
+   ]
+  },
+  {
+   "CanQuery": false,
+   "CanCollide": false,
+   "Color": "#26282a",
+   "CFrame": [
+    -0.027,
+    0.25,
+    0.06
+   ],
+   "CanTouch": false,
+   "class": "Part",
+   "name": "IronRearL",
+   "attributes": {
+    "Iron": true
+   },
+   "Massless": true,
+   "Material": "Metal",
+   "children": [
+    {
+     "Part1": "IronRearL",
+     "name": "Weld",
+     "Part0": "Root",
+     "class": "Weld",
+     "C0": [
+      -0.027,
+      0.25,
+      0.06
+     ]
+    }
+   ],
+   "Size": [
+    0.02,
+    0.04,
+    0.03
+   ]
+  },
+  {
+   "CanQuery": false,
+   "CanCollide": false,
+   "Color": "#26282a",
+   "CFrame": [
+    0.027,
+    0.25,
+    0.06
+   ],
+   "CanTouch": false,
+   "class": "Part",
+   "name": "IronRearR",
+   "attributes": {
+    "Iron": true
+   },
+   "Massless": true,
+   "Material": "Metal",
+   "children": [
+    {
+     "Part1": "IronRearR",
+     "name": "Weld",
+     "Part0": "Root",
+     "class": "Weld",
+     "C0": [
+      0.027,
+      0.25,
+      0.06
+     ]
+    }
+   ],
+   "Size": [
+    0.02,
+    0.04,
+    0.03
+   ]
+  },
+  {
+   "CanQuery": false,
+   "CanCollide": false,
+   "Color": "#d9d6c8",
+   "CFrame": [
+    0,
+    0.25,
+    -0.64
+   ],
+   "CanTouch": false,
+   "class": "Part",
+   "name": "IronFront",
+   "attributes": {
+    "Iron": true
+   },
+   "Massless": true,
+   "Material": "Metal",
+   "children": [
+    {
+     "Part1": "IronFront",
+     "name": "Weld",
+     "Part0": "Root",
+     "class": "Weld",
+     "C0": [
+      0,
+      0.25,
+      -0.64
+     ]
+    }
+   ],
+   "Size": [
+    0.014,
+    0.04,
+    0.03
+   ]
+  }
+ ],
+ "tags": [
+  "Gun"
+ ]
+}

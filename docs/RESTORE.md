@@ -18,7 +18,7 @@ The best backup is a place file. In Studio, use **File > Save to File** and keep
 
 ## Parts
 
-`tree/` describes what the scripts expect: the character, the rifle, the animation ids, the practice range and a few settings. Shapes made with Studio's union tool, such as the head and chest, are listed by size only.
+`tree/` describes what the scripts expect: the character, the guns and attachments (`ReplicatedStorage.Models`), the animation ids, the practice range and a few settings. Shapes made with Studio's union tool, such as the head and chest, are listed by size only.
 
 `StarterCharacter` needs a folder named `Collider` with three invisible, massless cylinders 1.2 studs wide, each welded to `HumanoidRootPart`:
 

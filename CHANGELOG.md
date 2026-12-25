@@ -2,6 +2,20 @@
 
 Newest first. For the retired arcade game, see [its own changelog](https://github.com/prodretr0/Deadlands/blob/dbcc338/CHANGELOG.md).
 
+## 2026-12-24: bullets, attachments, a pistol and falling bodies
+
+**Added**
+- A pistol in a second slot, with its own ammo, holds and sound. Keys 1 and 2 swap guns.
+- The gun you are not using rides on the back (rifle) or hip (pistol). Swapping reaches for it.
+- An attachments menu on B: red dot, 3x scope, compensator, suppressor, vertical and angled grip, and a pistol magwell. Choices last until you leave the game.
+- Dying soldiers fall from the first hit. They stagger, hold the wound, reach for the ground and give out. A hit to the head drops them at once.
+- Reloading and swapping while sprinting
+
+**Changed**
+- Bullets fly slower, so you see them and lead your target: 900 studs a second for the rifle, down from 2200, and 600 for the pistol
+- The rifle starts with iron sights. Its built-in sight and muzzle brake are gone.
+- Hit details are kept on the character model instead of its root, which was close to Roblox's limit for attributes
+
 ## 2026-12-24: tactical sprint and dolphin dive
 
 **Added**

@@ -2,6 +2,7 @@
 -- Each entry: asset id, where to start in seconds (skips silence), volume (evens out how loud the files are, at most 3).
 return {
 	Shot = { { 9113176321, 0, 1.1 }, { 9113176384, 0.04, 0.85 } },
+	PistolShot = { { 9114720234, 0, 2.2 }, { 9114714178, 0, 2.2 } },
 	MagazineOut = { { 9114702107, 0, 0.8 } },
 	MagazineIn = { { 9113104176, 0.24, 0.6 } },
 	Bolt = { { 9116348211, 0.42, 0.6 } },
