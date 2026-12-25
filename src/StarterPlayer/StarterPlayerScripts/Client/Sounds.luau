@@ -7,7 +7,7 @@ local Debris = game:GetService("Debris")
 local ContentProvider = game:GetService("ContentProvider")
 local Keep = require(game:GetService("ReplicatedStorage"):WaitForChild("Rules"):WaitForChild("Keep"))
 local Config = require(ReplicatedStorage:WaitForChild("Config"):WaitForChild("Sounds")) :: { [string]: { { number } } }
-local Rifle = require(ReplicatedStorage.Config:WaitForChild("Rifle"))
+local Gun = require(ReplicatedStorage:WaitForChild("Simulation"):WaitForChild("Gun"))
 local State = require(ReplicatedStorage:WaitForChild("Simulation"):WaitForChild("State"))
 local ShotEffects = require(script.Parent:WaitForChild("ShotEffects"))
 local Ragdoll = require(script.Parent:WaitForChild("Ragdoll"))
@@ -24,11 +24,12 @@ output.Parent = folder
 
 local NEAR = { [0] = 1, [15] = 0.5, [60] = 0.06, [110] = 0 }
 local FAR = { [0] = 1, [40] = 0.7, [200] = 0.3, [700] = 0.08, [1500] = 0 }
+local QUIET = { [0] = 1, [20] = 0.4, [80] = 0.05, [160] = 0 }
 local SOFT = { [Enum.Material.Grass] = true, [Enum.Material.Ground] = true, [Enum.Material.Mud] = true, [Enum.Material.Sand] = true, [Enum.Material.LeafyGrass] = true }
 local WOOD = { [Enum.Material.Wood] = true, [Enum.Material.WoodPlanks] = true }
 
--- Without a position it plays straight to the player's ears.
-function Sounds.play(name: string, position: Vector3?, volume: number?, far: boolean?)
+-- Without a position it plays straight to the player's ears. `muffled` is a shot through a suppressor.
+function Sounds.play(name: string, position: Vector3?, volume: number?, far: boolean?, muffled: boolean?)
 	local choices = Config[name]
 	local pick = choices[math.random(#choices)]
 	local source = Instance.new("AudioPlayer")
@@ -37,13 +38,21 @@ function Sounds.play(name: string, position: Vector3?, volume: number?, far: boo
 	source.PlaybackSpeed = 0.96 + math.random() * 0.08
 	local wire = Instance.new("Wire")
 	wire.SourceInstance = source
+	if muffled then
+		local filter = Instance.new("AudioFilter")
+		filter.FilterType, filter.Frequency, filter.Q = Enum.AudioFilterType.Lowpass12dB, 1100, 0.7
+		local first = Instance.new("Wire")
+		first.SourceInstance, first.TargetInstance = source, filter
+		first.Parent, filter.Parent = source, source
+		wire.SourceInstance = filter
+	end
 	local holder: Instance = source
 	if position then
 		local part = Instance.new("Part")
 		part.Anchored, part.CanCollide, part.CanQuery, part.CanTouch, part.Transparency = true, false, false, false, 1
 		part.Size, part.CFrame = Vector3.one * 0.1, CFrame.new(position)
 		local emitter = Instance.new("AudioEmitter")
-		emitter:SetDistanceAttenuation(if far then FAR else NEAR)
+		emitter:SetDistanceAttenuation(if muffled then QUIET elseif far then FAR else NEAR)
 		emitter.Parent = part
 		wire.TargetInstance = emitter
 		source.Parent = part
@@ -58,7 +67,7 @@ function Sounds.play(name: string, position: Vector3?, volume: number?, far: boo
 	Debris:AddItem(holder, 3.5)
 end
 
-type Steps = { far: number, stance: string, reload: number, stage: number, air: boolean }
+type Steps = { far: number, stance: string, reload: number, stage: number, air: boolean, inHands: number }
 local steps: { [BasePart]: Steps } = Keep.new()
 
 local function follow(other: Player, dt: number)
@@ -72,7 +81,7 @@ local function follow(other: Player, dt: number)
 	local memory = steps[root]
 	local stance = (root:GetAttribute("Stance") or "Stand") :: string
 	if not memory then
-		memory = { far = 0, stance = stance, reload = 0, stage = 0, air = false }
+		memory = { far = 0, stance = stance, reload = 0, stage = 0, air = false, inHands = 1 }
 		steps[root] = memory
 	end
 	if stance ~= memory.stance then
@@ -108,18 +117,24 @@ local function follow(other: Player, dt: number)
 	end
 
 	-- hands
+	local inHands = Gun.hands(root)
+	if inHands ~= memory.inHands then
+		memory.inHands = inHands
+		Sounds.play("Cloth", at, 0.7)
+		Sounds.play("MagazineIn", at, 0.35)
+	end
 	local ends = (root:GetAttribute("ReloadEndsAt") or 0) :: number
 	if ends ~= memory.reload then
 		memory.reload, memory.stage = ends, 0
 	end
 	if ends > 0 then
-		local total = (root:GetAttribute("ReloadTime") or Rifle.Reload) :: number
+		local total = (root:GetAttribute("ReloadTime") or Gun.stats(root).Reload) :: number
 		local t = 1 - (ends - time()) / total
 		local names = { { 0.2, "MagazineOut" }, { 0.66, "MagazineIn" }, { 0.84, "Bolt" } }
 		local next = names[memory.stage + 1]
 		if next and t >= (next[1] :: number) then
 			memory.stage += 1
-			if next[2] ~= "Bolt" or total == Rifle.ReloadEmpty then Sounds.play(next[2] :: string, at) end
+			if next[2] ~= "Bolt" or total == Gun.stats(root).ReloadEmpty then Sounds.play(next[2] :: string, at) end
 		end
 	end
 end
@@ -136,7 +151,10 @@ function Sounds.Start()
 		end
 		ContentProvider:PreloadAsync(list)
 	end)
-	ShotEffects.Fired:Connect(function(from, _, muzzle) Sounds.play("Shot", if from == player then nil else muzzle, 1, true) end)
+	ShotEffects.Fired:Connect(function(from, root, muzzle)
+		local gun = Gun.stats(root)
+		Sounds.play(gun.Sound, if from == player then nil else muzzle, if gun.Quiet then 0.45 else 1, true, gun.Quiet)
+	end)
 	Ragdoll.Noise:Connect(function(name, position, volume) Sounds.play(name, position, volume) end)
 	ShotEffects.Impact:Connect(function(position, material) Sounds.play(if WOOD[material] then "ImpactWood" else "Impact", position, 1, true) end)
 	ShotEffects.NearMiss:Connect(function(position) Sounds.play("Whiz", position, 1, true) end)

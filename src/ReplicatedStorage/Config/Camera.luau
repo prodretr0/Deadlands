@@ -1,7 +1,7 @@
 -- Camera tuning. Offsets are studs from the eye: right, up, back.
 return {
 	Offset = Vector3.new(1.6, 0.8, 6.5),
-	Fov = 75, AimFov = 55,
+	Fov = 75, -- each gun says how much aiming zooms in
 	MouseTurn = 0.0035, -- radians for each mouse count
 	StickTurn = 3.2, -- radians a second at full stick
 	MaxPitch = 80,

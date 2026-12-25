@@ -8,6 +8,7 @@ local Rules = require(ReplicatedStorage:WaitForChild("Rules"):WaitForChild("Move
 local Momentum = require(ReplicatedStorage.Rules:WaitForChild("MomentumRules"))
 local Sync = require(ReplicatedStorage.Rules:WaitForChild("SyncRules"))
 local State = require(script.Parent:WaitForChild("State"))
+local Gun = require(script.Parent:WaitForChild("Gun"))
 local GROUP = "Soldier" -- queries hit what a soldier would, so nobody trips over the fallen
 
 local group = {}
@@ -161,7 +162,7 @@ function group.SimulatePlayer(player: Player, humanoid: Humanoid, root: BasePart
 		root.AssemblyLinearVelocity = Vector3.zero
 		root:SetAttribute("Velocity", flat * ((root:GetAttribute("VaultSpeed") or Config.Aim) :: number))
 		root:SetAttribute("Fall", 0)
-		root:SetAttribute("AimBlend", toward((root:GetAttribute("AimBlend") or 0) :: number, 0, dt / Config.AimTime))
+		root:SetAttribute("AimBlend", toward((root:GetAttribute("AimBlend") or 0) :: number, 0, dt / Gun.stats(root).AimTime))
 		return
 	end
 
@@ -225,7 +226,7 @@ function group.SimulatePlayer(player: Player, humanoid: Humanoid, root: BasePart
 	local slideBlend = toward((root:GetAttribute("SlideBlend") or 0) :: number, if sliding then 1 else 0, dt / 0.15)
 
 	-- 5. aiming and leaning
-	local aiming = state(context, "AimAction") == true and not diving and (drop == 0 or drop == 1) and (root:GetAttribute("ReloadEndsAt") or 0) == 0
+	local aiming = state(context, "AimAction") == true and not diving and (drop == 0 or drop == 1) and (root:GetAttribute("ReloadEndsAt") or 0) == 0 and not Gun.swapping(root)
 	sprinting = sprintHeld and grounded and drop == 0 and Rules.canSprint(stance, move.Y, stamina, aiming, sprinting)
 	tactical = tacWanted and Rules.canTac(sprinting, stamina, tactical)
 	if tacBefore and sprinting and not tactical then tacWanted = false end -- run out: tap twice again once rested
@@ -341,7 +342,7 @@ function group.SimulatePlayer(player: Player, humanoid: Humanoid, root: BasePart
 	root:SetAttribute("TiredAt", tiredAt)
 	root:SetAttribute("Lean", leaned)
 	root:SetAttribute("Aiming", aiming)
-	root:SetAttribute("AimBlend", toward((root:GetAttribute("AimBlend") or 0) :: number, if aiming then 1 else 0, dt / Config.AimTime))
+	root:SetAttribute("AimBlend", toward((root:GetAttribute("AimBlend") or 0) :: number, if aiming then 1 else 0, dt / Gun.stats(root).AimTime))
 	if Sync.due(now, dt, Sync.PITCH_RATE) then root:SetAttribute("Pitch", math.round(math.asin(math.clamp(look.Y, -1, 1)) * 500) / 500) end
 end
 

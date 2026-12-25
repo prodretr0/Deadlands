@@ -8,7 +8,7 @@ Press Play in Studio, then run this on the server from the command bar:
 print(game:GetService("HttpService"):JSONEncode(require(game.ServerStorage.UnitTest.RunUnitTest)()))
 ```
 
-Last run, 2026-12-24: 57 passed, 0 failed.
+Last run, 2026-12-24: 69 passed, 0 failed.
 
 ## Checked by playing alone in Studio, 2026-12-24
 
@@ -28,6 +28,15 @@ Last run, 2026-12-24: 57 passed, 0 failed.
 | Shooting in a slide | First shot after 0.12 s, 7 shots in one slide |
 | Sprint, dive, 120 ms of simulated lag, 6 runs | No flicker between states. Largest jump 0.72 studs. |
 | Camera after a frame of zero length | Keeps following. Before the fix it stuck for good. |
+| Bullet flight | At 137 studs: rifle 0.15 s and 0.5 studs of drop, pistol 0.23 s and 1.05 |
+| Moving target | Leading it hit 5 of 6 shots, aiming straight at it hit 1 of 6 |
+| Reload while sprinting | Done in 2.25 s at full speed. No shots fire until the sprint ends. |
+| Swapping | Each gun keeps its ammo, no flicker at 120 ms of simulated lag |
+| Attachments menu | Opens with the real key, and each click fits the part. Made-up requests to the server were refused. |
+| Attachments and dying | Still fitted after coming back |
+| First hit | Shot in the leg, then killed by a chest shot: the leg is kept. A new fight starts again after 4 s. |
+| Falling | Standing hits from the front, back, side and belly: down in 1.2 to 2 s. A hit to the head: about 0.4 s. Also tried sprinting, crouched and lying. |
+| Bodies at rest | No shaking in three measured falls, and still within 5 s |
 | Loose bodies during server corrections | At most one jump, of 1.3 studs. Before the fix: up to 6.2 studs, 9 to 16 times. |
 | 120 ms of simulated lag, 12 runs each | The server corrected the player 15 times with the old code and 23 with the new, too noisy to tell apart. One earlier run jumped 5 studs once and it did not come back. |
 
@@ -44,7 +53,7 @@ Fifteen test parts carrying the same data as sprinting soldiers went from 11.3 t
 
 ## Not tested yet
 
-- Anything with two players since the cylinder body was added: how other soldiers' movement (tactical sprints and dives too), deaths and hits look over a real connection
+- Anything with two players since the cylinder body was added: how other soldiers' movement (tactical sprints and dives too), swaps, attachments, deaths and hits look over a real connection
 - How often distant soldiers are posed, and drawing two shots that arrive together. Both need a second player.
 - Real slow connections. Only simulated lag was tried.
 - Phones and gamepads. The feel test does not support them.

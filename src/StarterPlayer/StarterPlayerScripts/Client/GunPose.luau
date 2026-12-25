@@ -1,12 +1,13 @@
 --!strict
--- Your own arms and rifle in first person. They follow the camera exactly, so the sight never lags behind it.
--- Everyone else's rifle, and yours over the shoulder, is posed in Simulation.Pose.
+-- Your own arms and guns in first person. They follow the camera exactly, so the sight never lags behind it.
+-- Everyone else's guns, and yours over the shoulder, are posed in Simulation.Pose.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local Simulation = ReplicatedStorage:WaitForChild("Simulation")
 local Body = require(Simulation:WaitForChild("Body"))
 local Hold = require(Simulation:WaitForChild("Hold"))
+local Gun = require(Simulation:WaitForChild("Gun"))
 local State = require(Simulation:WaitForChild("State"))
 local Weight = require(script.Parent:WaitForChild("Weight"))
 local CameraController = require(script.Parent:WaitForChild("CameraController"))
@@ -14,6 +15,8 @@ local CameraController = require(script.Parent:WaitForChild("CameraController"))
 local player = Players.LocalPlayer
 local GunPose = {}
 
+-- `slides` are the parts that jump back with each shot. `glass` is what shows only when the eye is behind the sight.
+type Held = { model: Model, root: BasePart, magazine: Weld?, magazineHome: CFrame, slides: { { weld: Weld, home: CFrame } }, glass: { BasePart } }
 type Arm = { upper: BasePart, lower: BasePart, upperC1: CFrame, lowerC1: CFrame, sign: number }
 local view: Model? = nil
 local arms: { Arm } = {}
@@ -21,23 +24,41 @@ local owner: Instance? = nil
 local kick, sway, dip = 0, Vector2.zero, 0
 local moving = 0
 local lastLook = CFrame.identity
-local magazine: Weld?, magazineHome = nil, CFrame.identity
-local dot: BasePart? = nil
+local guns: { Held } = {}
+local shown = 1
 local wasGrounded, lastY = true, 0
 
 function GunPose.muzzle(): Vector3?
-	if view and view.Parent and view.PrimaryPart then return view.PrimaryPart.CFrame:PointToWorldSpace(Hold.MUZZLE) end
+	local gun = guns[shown]
+	if view and view.Parent and gun then return (gun.root :: any).Muzzle.WorldPosition end
 	return nil
 end
 
 function GunPose.kick() kick = math.min(kick + 1, 1.6) end
 
+local function make(slot: number)
+	if guns[slot] then guns[slot].model:Destroy() end
+	local model = Gun.build(Gun.SLOTS[slot], Gun.fit(player, slot))
+	local root = model.PrimaryPart :: BasePart
+	root.Anchored = true
+	local held: Held = { model = model, root = root, magazine = nil, magazineHome = CFrame.identity, slides = {}, glass = {} }
+	for _, part in model:GetChildren() do
+		if not part:IsA("BasePart") then continue end
+		part.CastShadow = false
+		local weld = part:FindFirstChildOfClass("Weld")
+		if weld and part.Name == "Magazine" then held.magazine, held.magazineHome = weld, weld.C0 end
+		if weld and part:GetAttribute("Slide") then table.insert(held.slides, { weld = weld, home = weld.C0 }) end
+		if part.Name == "Dot" or part:GetAttribute("Lens") then table.insert(held.glass, part) end
+	end
+	guns[slot] = held
+end
+
 local function build(character: Model)
 	if view then view:Destroy() end
 	arms, owner = {}, character
-	local model = ReplicatedStorage:WaitForChild("Models"):WaitForChild("Rifle"):Clone()
+	local model = Instance.new("Model")
 	model.Name = "FirstPerson"
-	model.PrimaryPart.Anchored = true
+	for slot in Gun.SLOTS do make(slot) end
 	for _, side in { "Left", "Right" } do
 		local made = {}
 		for _, name in { "UpperArm", "LowerArm" } do
@@ -57,9 +78,6 @@ local function build(character: Model)
 	for _, part in model:GetDescendants() do
 		if part:IsA("BasePart") then part.CastShadow = false end
 	end
-	magazine = model:WaitForChild("Magazine"):FindFirstChildOfClass("Weld")
-	if magazine then magazineHome = magazine.C0 end
-	dot = model:FindFirstChild("Dot") :: BasePart?
 	view = model
 end
 
@@ -100,21 +118,31 @@ local function update(dt: number)
 	dip *= math.exp(-8 * dt)
 
 	local eye = camera.CFrame * CFrame.new(bob - Vector3.new(0, dip * calm, 0) + Weight.push * calm) * CFrame.Angles(breath.Y + sway.Y, breath.X - sway.X, 0) * tip
-	local gun, right, left, free = Hold.pose(root, eye, eye * CFrame.new(0, -1, 0.9), dt, math.sin(step))
+	local gun, right, left, free, over = Hold.pose(root, eye, eye * CFrame.new(0, -1, 0.9), dt, math.sin(step))
+	shown = Gun.hands(root)
+	for slot, item in guns do
+		local parent = if slot == shown then view else nil
+		if item.model.Parent ~= parent then item.model.Parent = parent end
+	end
+	local held = guns[shown]
+	local elbows = Gun.stats(root, shown).Elbows
 	-- straight back when aiming, so the dot stays in the middle
 	local push = CFrame.new(0, 0, 0.09 * kick) * CFrame.Angles(math.rad(1.6) * kick * (1 - aim), 0, 0)
 	local moved = gun * push
-	view.PrimaryPart.CFrame = moved
-	if magazine then magazine.C0 = CFrame.new(Hold.magazineOffset(root)) * magazineHome end
-	if dot then dot.Transparency = 1 - math.clamp((aim - 0.6) / 0.4, 0, 1) end
+	held.root.CFrame = moved
+	if held.magazine then held.magazine.C0 = CFrame.new(Hold.magazineOffset(root)) * held.magazineHome end
+	for _, item in held.slides do item.weld.C0 = item.home + Vector3.new(0, 0, 0.13 * math.min(kick, 1)) end
+	for _, part in held.glass do part.Transparency = 1 - math.clamp((aim - 0.6) / 0.4, 0, 1) end
 	for _, arm in arms do
 		local hand = moved * gun:PointToObjectSpace(if arm.sign > 0 then right else left)
 		local shoulder = camera.CFrame:PointToWorldSpace(Vector3.new(0.62 * arm.sign, -0.85, 0.25))
-		local elbow = camera.CFrame:VectorToWorldSpace(Vector3.new(0.6 * arm.sign, -1, 0.1))
+		local elbow = camera.CFrame:VectorToWorldSpace(Vector3.new(elbows * arm.sign, -1, 0.1))
 		if arm.sign < 0 then
 			-- held higher than others see it, so it comes into view
 			hand = hand:Lerp(Body.freeHand(shoulder, camera.CFrame.Rotation, 45, math.sin(step)), free)
 			elbow = elbow:Lerp(Body.behind(shoulder, hand, camera.CFrame.RightVector), free)
+		else
+			elbow = elbow:Lerp(camera.CFrame:VectorToWorldSpace(Vector3.new(1, 0.6, -0.3)), over)
 		end
 		local upper, lower = Body.arm(shoulder, hand, arm.sign, elbow)
 		arm.upper.CFrame = upper * arm.upperC1:Inverse()
@@ -125,6 +153,9 @@ end
 function GunPose.Start()
 	player.CharacterAdded:Connect(build)
 	if player.Character then task.spawn(build, player.Character) end
+	for slot in Gun.SLOTS do
+		player:GetAttributeChangedSignal("Fit" .. slot):Connect(function() if view then make(slot) end end)
+	end
 	RunService:BindToRenderStep("SoldierGun", Enum.RenderPriority.Camera.Value + 2, update)
 end
 

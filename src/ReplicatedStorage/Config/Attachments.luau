@@ -1,0 +1,25 @@
+-- What can be fitted to the guns. Each one gives something and costs something.
+-- Times multiplies a number from the gun's own config. Set replaces it. The parts are in ReplicatedStorage.Models.Attachments.
+return {
+	{ Id = "RedDot", Slot = "Sight", Name = "Red dot", Fits = { Rifle = true, Pistol = true },
+		Good = "Clear, slightly closer view", Bad = "A little slower to aim",
+		Above = 0.11, Times = { AimTime = 1.1, AimFov = 0.9 } },
+	{ Id = "Scope", Slot = "Sight", Name = "3x scope", Fits = { Rifle = true },
+		Good = "Three times closer", Bad = "Slowest to aim, worse from the hip",
+		Above = 0.14, Times = { AimTime = 1.4, HipSpread = 1.2 }, Set = { AimFov = 20 } },
+	{ Id = "Compensator", Slot = "Muzzle", Name = "Compensator", Fits = { Rifle = true, Pistol = true },
+		Good = "Less recoil", Bad = "Worse from the hip",
+		Times = { RecoilUp = 0.8, RecoilSide = 0.7, HipSpread = 1.2 }, Set = { Length = 0.22 } },
+	{ Id = "Suppressor", Slot = "Muzzle", Name = "Suppressor", Fits = { Rifle = true, Pistol = true },
+		Good = "Much quieter, hardly any flash", Bad = "Slower bullets, less damage far away",
+		Times = { BulletSpeed = 0.85, FullRange = 0.8, LongRange = 0.8 }, Set = { Quiet = true, Length = 0.6 } },
+	{ Id = "VerticalGrip", Slot = "Grip", Name = "Vertical grip", Fits = { Rifle = true },
+		Good = "Climbs less while firing", Bad = "Slower to aim",
+		Times = { RecoilUp = 0.78, AimTime = 1.15 }, Set = { Support = Vector3.new(0, -0.16, -1) } },
+	{ Id = "AngledGrip", Slot = "Grip", Name = "Angled grip", Fits = { Rifle = true },
+		Good = "Faster to aim", Bad = "Pulls more to the sides",
+		Times = { AimTime = 0.8, RecoilSide = 1.3 }, Set = { Support = Vector3.new(0, -0.07, -1.05) } },
+	{ Id = "Magwell", Slot = "Grip", Name = "Wide magwell", Fits = { Pistol = true },
+		Good = "Faster to reload", Bad = "Slower to draw",
+		Times = { Reload = 0.78, ReloadEmpty = 0.78, Swap = 1.3 } },
+}

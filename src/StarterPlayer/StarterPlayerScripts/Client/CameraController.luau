@@ -7,7 +7,7 @@ local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 local Config = require(ReplicatedStorage:WaitForChild("Config"):WaitForChild("Camera"))
 local Movement = require(ReplicatedStorage.Config:WaitForChild("Movement"))
-local Rifle = require(ReplicatedStorage.Config:WaitForChild("Rifle"))
+local Gun = require(ReplicatedStorage:WaitForChild("Simulation"):WaitForChild("Gun"))
 local Body = require(ReplicatedStorage:WaitForChild("Simulation"):WaitForChild("Body"))
 local Glide = require(script.Parent:WaitForChild("Glide"))
 local Weight = require(script.Parent:WaitForChild("Weight"))
@@ -26,6 +26,8 @@ local correct = Vector2.zero -- turn left to do so aiming keeps the same target
 local wasAiming = false
 local ray = Ray.new(Vector3.zero, -Vector3.zAxis)
 local currentRoot: BasePart? = nil
+local aimFov = 55
+local pointer = false -- a menu is using the mouse
 local dying: { at: number, from: CFrame, focus: Vector3 }? = nil
 
 function Controller.isFirstPerson(): boolean
@@ -34,6 +36,11 @@ end
 
 function Controller.getAimRay(): Ray
 	return ray
+end
+
+-- Gives the mouse to a menu, or takes it back.
+function Controller.setPointer(on: boolean)
+	pointer = on
 end
 
 function Controller.kick(amount: Vector2)
@@ -57,10 +64,11 @@ local function send(context: Instance?, name: string, direction: Vector3)
 end
 
 local function turn(context: Instance?, dt: number, fov: number)
-	if UserInputService.MouseBehavior ~= Enum.MouseBehavior.LockCenter then UserInputService.MouseBehavior = Enum.MouseBehavior.LockCenter end
-	UserInputService.MouseIconEnabled = false
+	local behavior = if pointer then Enum.MouseBehavior.Default else Enum.MouseBehavior.LockCenter
+	if UserInputService.MouseBehavior ~= behavior then UserInputService.MouseBehavior = behavior end
+	UserInputService.MouseIconEnabled = pointer
 	local zoom = math.tan(math.rad(fov / 2)) / math.tan(math.rad(Config.Fov / 2))
-	local mouse = UserInputService:GetMouseDelta() * Config.MouseTurn * zoom
+	local mouse = if pointer then Vector2.zero else UserInputService:GetMouseDelta() * Config.MouseTurn * zoom
 	local stick = context and context:FindFirstChild("LookStick") :: InputAction?
 	local push = if stick then stick:GetState() :: any else nil
 	if typeof(push) == "Vector2" and push.Magnitude > 0.1 then
@@ -71,7 +79,7 @@ local function turn(context: Instance?, dt: number, fov: number)
 	-- pulling down against recoil counts as having given it back
 	if mouse.Y > 0 then climb = math.max(climb - math.deg(mouse.Y), 0) end
 	if climb > 0 and os.clock() - lastKick > 0.15 then
-		local step = math.min(Rifle.RecoilRecover * dt, climb)
+		local step = math.min((if currentRoot then Gun.stats(currentRoot).RecoilRecover else 9) * dt, climb)
 		climb -= step
 		pitch -= math.rad(step)
 	end
@@ -84,7 +92,7 @@ end
 local function hideHead(character: Instance, hide: boolean)
 	for _, part in character:GetDescendants() do
 		if part:IsA("BasePart") then
-			local arm = string.find(part.Name, "Arm") or part:FindFirstAncestor("Rifle")
+			local arm = string.find(part.Name, "Arm") or Gun.isPart(part)
 			local torso = string.find(part.Name, "Leg") or string.find(part.Name, "Foot") or part.Name == "LowerTorso"
 			part.LocalTransparencyModifier = if hide and (arm or not torso) then 1 else 0
 		end
@@ -151,6 +159,8 @@ local function update(dt: number)
 	local context = player:FindFirstChild("GameplayContext")
 	local aim = smooth((root:GetAttribute("AimBlend") or 0) :: number)
 	local aiming = root:GetAttribute("Aiming") == true
+	local stats = Gun.stats(root)
+	aimFov += (stats.AimFov - aimFov) * (if aim < 0.01 then 1 else 1 - math.exp(-14 * dt)) -- no jump when the gun changes while aiming
 
 	-- when aiming starts from over the shoulder, turn a little so the same spot stays in the middle
 	if aiming and not wasAiming and eased < 0.2 then
@@ -160,12 +170,12 @@ local function update(dt: number)
 	end
 	wasAiming = aiming
 	if correct.Magnitude > 1e-5 then
-		local part = correct * math.min(dt / Movement.AimTime * 2, 1)
+		local part = correct * math.min(dt / stats.AimTime * 2, 1)
 		yaw += part.X
 		pitch += part.Y
 		correct -= part
 	end
-	turn(context, dt, Config.Fov + (Config.AimFov - Config.Fov) * aim)
+	turn(context, dt, Config.Fov + (aimFov - Config.Fov) * aim)
 
 	first = math.clamp(first + (if wantsFirst then dt else -dt) / Config.SwitchTime, 0, 1)
 	eased = math.max(smooth(first), aim)
@@ -195,7 +205,7 @@ local function update(dt: number)
 	camera.Focus = CFrame.new(eye)
 	local watch = RunService:IsStudio() and player:GetAttribute("TestCamera") -- lets a test look from elsewhere
 	if typeof(watch) == "CFrame" then camera.CFrame = watch end
-	camera.FieldOfView = Config.Fov + (Config.AimFov - Config.Fov) * aim + (Config.SprintFov * Weight.running() + Config.TacFov * Weight.tactical()) * (1 - aim)
+	camera.FieldOfView = Config.Fov + (aimFov - Config.Fov) * aim + (Config.SprintFov * Weight.running() + Config.TacFov * Weight.tactical()) * (1 - aim)
 
 	-- where a bullet from the eye has to go to land under the middle of the screen
 	local direction = look.LookVector
